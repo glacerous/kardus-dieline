@@ -1,4 +1,5 @@
 import { loadMillFlutes, quoteCorrugatedBox, resetMillOverrides, saveMillOverrides } from "./mill-data.js";
+import { renderMillHero } from "./mill-art.js";
 
 export class App {
   static page = {
@@ -60,6 +61,7 @@ function renderSwatches(flutes) {
       selectedFlute = btn.dataset.swatch;
       el.querySelectorAll(".swatch-card").forEach((c) => c.classList.toggle("selected", c.dataset.swatch === selectedFlute));
       document.querySelectorAll("#mill-tbody tr").forEach((tr) => tr.classList.toggle("selected", tr.dataset.rowFlute === selectedFlute));
+      renderMillHero(document.querySelector("#mill-hero-canvas"), selectedFlute);
     });
   });
 }
@@ -94,6 +96,10 @@ async function renderCatalog() {
 }
 
 if (typeof document !== "undefined") {
+  const heroCanvas = document.querySelector("#mill-hero-canvas");
+  const drawHero = () => renderMillHero(heroCanvas, selectedFlute);
+  drawHero();
+  window.addEventListener("resize", drawHero);
   renderCatalog();
   document.querySelector("#btn-save-mill")?.addEventListener("click", async () => {
     const status = document.querySelector("#rule-status");

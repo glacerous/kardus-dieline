@@ -1,4 +1,5 @@
 import { evaluateDimCliff, loadCarrierTariffs, resetCarrierOverrides, saveCarrierOverrides } from "./carrier-data.js";
+import { renderCarrierHero } from "./carrier-art.js";
 
 export class App {
   static page = {
@@ -63,12 +64,17 @@ function renderCliffChart(carriers) {
   </svg>`;
 }
 
+let lastDhlDivisor = 5000;
+
 async function renderTariffs() {
   const tbody = document.querySelector("#carrier-tbody");
   const status = document.querySelector("#rule-status");
   const liveBadge = document.querySelector("#wb-live-badge");
   if (!tbody) return;
   const loaded = await loadCarrierTariffs();
+  const dhlRow = loaded.carriers.find((c) => c.id === "dhl");
+  if (dhlRow) lastDhlDivisor = dhlRow.divisorCm3PerKg;
+  renderCarrierHero(document.querySelector("#carrier-hero-canvas"), lastDhlDivisor);
   tbody.innerHTML = loaded.carriers.map(
     (c) => `<tr>
       <td><strong>${c.name}</strong></td>
@@ -90,6 +96,10 @@ async function renderTariffs() {
 }
 
 if (typeof document !== "undefined") {
+  const heroCanvas = document.querySelector("#carrier-hero-canvas");
+  const drawHero = () => renderCarrierHero(heroCanvas, lastDhlDivisor);
+  drawHero();
+  window.addEventListener("resize", drawHero);
   renderTariffs();
   document.querySelector("#btn-save-carrier")?.addEventListener("click", async () => {
     const status = document.querySelector("#rule-status");

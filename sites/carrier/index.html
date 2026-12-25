@@ -38,18 +38,25 @@
     }
     button, input { font-family: inherit; }
 
-    /* Full-bleed Lonser royal-cobalt horizon fading seamlessly into warm sand */
+    /* Full-bleed Lonser royal-cobalt stippled parcel-freight horizon */
     .hero-horizon {
+      position: relative;
       width: 100%;
+      min-height: 248px;
       background-color: var(--cobalt);
-      background-image:
-        linear-gradient(180deg, rgba(11, 61, 145, 0.86) 0%, rgba(11, 61, 145, 0.62) 54%, #F5EFE4 100%),
-        url("./assets/carrier-stipple.webp");
-      background-size: cover;
-      background-position: center 46%;
       color: #FFFFFF;
+      overflow: hidden;
+    }
+    .hero-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      pointer-events: none;
     }
     .topbar {
+      position: relative; z-index: 2;
       display: flex; justify-content: space-between; align-items: center; gap: 12px;
       padding: 0 36px; height: 56px;
       max-width: 1440px; margin: 0 auto;
@@ -58,30 +65,32 @@
     nav { display: flex; gap: 18px; }
     nav a {
       font-size: 13px; font-weight: 500; text-decoration: none;
-      color: rgba(255, 255, 255, 0.88);
+      color: rgba(255, 255, 255, 0.9);
       transition: color 150ms ease;
     }
     nav a:hover { color: #FFFFFF; }
 
     .hero-inner {
+      position: relative; z-index: 2;
       max-width: 1440px;
       margin: 0 auto;
-      padding: 16px 36px 38px;
+      padding: 20px 36px 52px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 10px;
     }
     .hero-inner h2 {
       font-family: "Instrument Serif", Georgia, serif;
-      font-size: 46px;
+      font-size: 50px;
       font-weight: 400;
-      line-height: 1.03;
+      line-height: 1.02;
       margin: 0;
       color: #FFFFFF;
-      letter-spacing: -0.01em;
+      letter-spacing: -0.015em;
+      max-width: 520px;
     }
     .hero-inner h2 em { font-style: italic; color: #F5EFE4; }
-    .hero-meta { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; font-size: 13px; color: rgba(255, 255, 255, 0.92); }
+    .hero-meta { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; font-size: 13.5px; color: rgba(255, 255, 255, 0.96); max-width: 520px; text-shadow: 0 1px 10px rgba(11, 61, 145, 0.65); }
     .status-text { font-size: 12px; font-weight: 600; color: #FFFFFF; }
 
     /* Open flat 2-column workspace directly on warm sand */
@@ -90,7 +99,7 @@
       grid-template-columns: minmax(0, 1.55fr) minmax(320px, 380px);
       max-width: 1440px;
       margin: 0 auto;
-      min-height: calc(100vh - 220px);
+      min-height: calc(100vh - 248px);
       border-top: 1px solid var(--line);
     }
 
@@ -168,14 +177,15 @@
       .topbar, .hero-inner, .col-main, .assistant-pane { padding-left: 20px; padding-right: 20px; }
       main { grid-template-columns: 1fr; }
       .col-main { border-right: 0; border-bottom: 1px solid var(--line); }
-      .hero-inner h2 { font-size: 34px; }
+      .hero-inner h2 { font-size: 36px; }
     }
   </style>
-  <script type="module" src="./js/app.js?v=4"></script>
-  <script type="module" src="./site.js?v=4"></script>
+  <script type="module" src="./js/app.js"></script>
+  <script type="module" src="./site.js"></script>
 </head>
 <body>
   <section class="hero-horizon">
+    <canvas id="carrier-hero-canvas" class="hero-canvas" aria-hidden="true"></canvas>
     <header class="topbar">
       <div class="brand">
         <h1>Kardus Freight</h1>
@@ -186,7 +196,7 @@
       </nav>
     </header>
     <div class="hero-inner">
-      <h2>Volumetric tiers across <em>five carriers.</em></h2>
+      <h2>Volumetric tiers<br />across <em>five carriers.</em></h2>
       <div class="hero-meta">
         <span>Reference DIM-weight divisors and live billing cliffs evaluated by Kardus Studio.</span>
         <span id="wb-live-badge" class="status-text">Standard divisors</span>

@@ -36,7 +36,7 @@
     "reason": "Static bundle; public reads are exposed through bridge/bridge-actions.js."
   },
   "theme": {
-    "primary": "#B83A24"
+    "primary": "#475946"
   },
   "linking": {
     "protocol": "kardus-studio-link/v1",
