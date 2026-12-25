@@ -1,5 +1,5 @@
 import { loadMillFlutes, quoteCorrugatedBox, resetMillOverrides, saveMillOverrides } from "./mill-data.js";
-import { renderMillHero } from "./mill-art.js?v=2";
+import { renderMillHero } from "./mill-art.js?v=3";
 
 export class App {
   static page = {

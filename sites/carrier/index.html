@@ -47,6 +47,13 @@
       background-color: var(--cobalt);
       color: #FFFFFF;
     }
+    .hero-seam {
+      display: block;
+      width: 100%;
+      height: 26px;
+      pointer-events: none;
+    }
+    .hero-seam path, .hero-seam line { vector-effect: non-scaling-stroke; }
     .topbar {
       position: relative; z-index: 2;
       display: flex; justify-content: space-between; align-items: center; gap: 12px;
@@ -137,8 +144,6 @@
     .iso-face-text { fill: var(--anatomy-mid); font-family: var(--anatomy-mono); letter-spacing: 0.04em; }
     .iso-face-text[data-tone="hi"] { fill: var(--anatomy-hi); }
     .iso-face-text[data-tone="lo"] { fill: #5A4E3B; }
-    #carrier-parcel { transition: transform 260ms cubic-bezier(.32, .72, 0, 1); }
-    @media (prefers-reduced-motion: reduce) { #carrier-parcel { transition: none; } }
 
     /* Open flat 2-column workspace directly on warm sand */
     main {
@@ -146,8 +151,7 @@
       grid-template-columns: minmax(0, 1.55fr) minmax(320px, 380px);
       max-width: 1440px;
       margin: 0 auto;
-      min-height: calc(100vh - 248px);
-      border-top: 1px solid var(--line);
+      min-height: calc(100vh - 274px);
     }
 
     .col-main {
@@ -229,7 +233,7 @@
       .hero-figure { justify-self: center; max-width: 440px; }
     }
   </style>
-  <script type="module" src="./js/app.js?v=8"></script>
+  <script type="module" src="./js/app.js?v=9"></script>
   <script type="module" src="./site.js"></script>
 </head>
 <body>
@@ -253,6 +257,16 @@
       </div>
       <div id="carrier-hero-figure" class="hero-figure iso iso-cobalt"></div>
     </div>
+    <svg class="hero-seam" viewBox="0 0 1440 26" preserveAspectRatio="none" aria-hidden="true">
+      <rect width="1440" height="26" fill="#0B3D91"/>
+      <path d="M0 26 L0 19 L740 19 L740 13 L950 13 L950 7 L1160 7 L1160 1 L1440 1 L1440 26 Z" fill="#F5EFE4"/>
+      <path d="M0 19 L740 19 L740 13 L950 13 L950 7 L1160 7 L1160 1 L1440 1" fill="none" stroke="rgba(11,61,145,0.28)" stroke-width="1" stroke-dasharray="3 5"/>
+      <g stroke="#D14933" stroke-width="1.6" stroke-linecap="square">
+        <line x1="740" y1="11" x2="740" y2="17"/>
+        <line x1="950" y1="5" x2="950" y2="11"/>
+        <line x1="1160" y1="0" x2="1160" y2="5"/>
+      </g>
+    </svg>
   </section>
 
   <main>

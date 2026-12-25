@@ -1,5 +1,5 @@
 import { evaluateDimCliff, loadCarrierTariffs, resetCarrierOverrides, saveCarrierOverrides } from "./carrier-data.js";
-import { renderCarrierHero } from "./carrier-art.js?v=3";
+import { renderCarrierHero } from "./carrier-art.js?v=4";
 
 export class App {
   static page = {
