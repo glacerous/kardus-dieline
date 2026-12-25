@@ -15,11 +15,13 @@
     <div class="brand">
       <h1>Kardus</h1>
       <span>FEFCO dieline CAD &amp; DIM-weight cliff studio</span>
+      <span class="peer-badge">Live: mill · carrier · router</span>
     </div>
     <div class="preset-bar">
       <button type="button" class="btn" data-preset="ceramic-mug">Ceramic Mug</button>
       <button type="button" class="btn" data-preset="cold-brew-12">Cold-Brew 12pk</button>
       <button type="button" class="btn" data-preset="mech-keyboard">Keyboard Kit</button>
+      <button type="button" id="btn-reset" class="btn">Reset</button>
       <button type="button" id="btn-shave" class="btn btn-primary">Shave Cliff</button>
     </div>
   </header>
@@ -30,17 +32,26 @@
         <div class="field"><label for="inp-l">L (mm)</label><input id="inp-l" type="number" min="40" max="1200" /></div>
         <div class="field"><label for="inp-w">W (mm)</label><input id="inp-w" type="number" min="30" max="1000" /></div>
         <div class="field"><label for="inp-h">H (mm)</label><input id="inp-h" type="number" min="20" max="1000" /></div>
-        <div class="field"><label for="inp-style">FEFCO</label><select id="inp-style"><option value="0427">0427 Mailer</option><option value="0201">0201 RSC</option></select></div>
+        <div class="field"><label for="inp-style">FEFCO</label><select id="inp-style"><option value="0427">0427 Mailer</option><option value="0421">0421 REFT</option><option value="0201">0201 RSC</option></select></div>
         <div class="field"><label for="inp-flute">Flute</label><select id="inp-flute"><option value="E">E (1.5 mm)</option><option value="B">B (3.0 mm)</option><option value="C">C (4.0 mm)</option></select></div>
         <div class="field"><label for="inp-carrier">Carrier</label><select id="inp-carrier"><option value="usps">USPS</option><option value="ups">UPS</option><option value="dhl">DHL</option><option value="jne">JNE</option><option value="pos_id">Pos ID</option></select></div>
       </div>
 
+      <div id="delta-banner" class="delta-banner">—</div>
+
       <div class="dieline-stage">
         <div class="stage-header">
           <span id="sheet-meta">FEFCO 0427 · E-Flute</span>
-          <span>Cut #B83A24 · Crease #1F568B</span>
+          <div class="stage-actions">
+            <label class="fold-ctrl">Fold <input id="inp-fold" type="range" min="0" max="1" step="0.05" value="0.92" /></label>
+            <button type="button" id="btn-svg" class="btn btn-sm">SVG</button>
+            <button type="button" id="btn-dxf" class="btn btn-sm">DXF</button>
+          </div>
         </div>
-        <div id="dieline-mount"></div>
+        <div class="cad-split">
+          <div id="dieline-mount" aria-label="2D FEFCO dieline SVG"></div>
+          <div id="iso-mount" aria-label="2.5D isometric folding box"></div>
+        </div>
       </div>
 
       <div class="metrics-strip">
@@ -54,6 +65,10 @@
     <aside id="assistant" class="assistant-pane" aria-labelledby="assistant-heading">
       <h2 id="assistant-heading">Kardus Agent</h2>
       <p id="assistant-status" role="status">Connecting assistant...</p>
+      <div class="chip-row">
+        <button type="button" class="chip" data-chip="Inspect this box, check DIM cliffs on Carrier Rates, and ask Mill for a 500-unit quote.">Optimize with Mill &amp; Carrier</button>
+        <button type="button" class="chip" data-chip="Optimize the box dimensions to drop one shipping tier and apply the new spec.">Trim &amp; Apply Spec</button>
+      </div>
       <div id="commit-log"></div>
       <div id="agent-app">
         <div data-ns-slot="header"></div>

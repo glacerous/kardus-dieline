@@ -8,9 +8,8 @@
       "description": "Parametric FEFCO dieline CAD & DIM-weight cliff studio consulting independent mill and carrier agent peers.",
       "tags": ["cad", "packaging", "fefco", "dim-weight"],
       "sample_queries": [
-        "Inspect the current box and check if trimming mm drops a carrier billing tier.",
-        "Ask Kardus Mill to quote 500 E-flute boxes for the current dimensions.",
-        "Ask Kardus Carrier to evaluate DIM cliffs for the current box on DHL."
+        "Optimize this box using Mill & Carrier peers and show savings.",
+        "Evaluate DIM cliff on DHL and quote 500 E-flute boxes."
       ]
     }
   ],
@@ -49,10 +48,7 @@
         "url": "kardus_studio"
       }
     ],
-    "imports": [
-      { "url": "https://mill.azzaky.web.id/kardus_mill", "label": "Kardus Mill" },
-      { "url": "https://carrier.azzaky.web.id/kardus_carrier", "label": "Kardus Carrier Rates" }
-    ],
+    "imports": [],
     "link_updates": { "mode": "browser-local" }
   },
   "deployment": {
@@ -67,6 +63,6 @@
     "version": 1,
     "module": "./site-actions.js",
     "bridge": "./bridge/action-bridge.html",
-    "agentTools": ["inspect_box", "apply_box_spec", "commit_production_spec"]
+    "agentTools": ["inspect_box", "optimize_dim_cliff", "apply_box_spec", "commit_production_spec"]
   }
 }

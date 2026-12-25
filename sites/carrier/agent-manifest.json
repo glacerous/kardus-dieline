@@ -9,7 +9,7 @@
       "tags": ["shipping", "logistics", "dim-weight"],
       "sample_queries": [
         "Show the volumetric divisors for UPS, DHL, and JNE.",
-        "Evaluate DIM cliff for 356x220x100 mm at 1.1 kg on DHL."
+        "Evaluate DIM cliff for 364x178x80 mm at 0.85 kg on DHL."
       ]
     }
   ],
