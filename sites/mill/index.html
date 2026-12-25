@@ -9,8 +9,8 @@
     @font-face { font-family: "BDO Grotesk"; src: url("./fonts/BDOGrotesk-Medium.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
     @font-face { font-family: "BDO Grotesk"; src: url("./fonts/BDOGrotesk-DemiBold.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
     @font-face { font-family: "BDO Grotesk"; src: url("./fonts/BDOGrotesk-Bold.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
-    @font-face { font-family: "Minipax"; src: url("./fonts/minipax-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
-    @font-face { font-family: "Minipax"; src: url("./fonts/minipax-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+    @font-face { font-family: "Nyght Serif"; src: url("./fonts/nyght-serif-latin-300-normal.woff2") format("woff2"); font-weight: 300; font-style: normal; font-display: swap; }
+    @font-face { font-family: "Nyght Serif"; src: url("./fonts/nyght-serif-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
     :root {
       --bg: #FFFFFF;
       --ink: #161A17;
@@ -50,7 +50,7 @@
       padding: 0 36px; height: 56px; background: var(--bg);
       max-width: 1440px; margin: 0 auto;
     }
-    .brand h1 { font-size: 18px; font-weight: 700; margin: 0; letter-spacing: -0.045em; color: var(--ink); }
+    .brand h1 { font-size: 17px; font-weight: 600; margin: 0; letter-spacing: -0.035em; color: var(--ink); }
     nav { display: flex; gap: 18px; }
     nav a {
       font-size: 13px; font-weight: 500; text-decoration: none; color: var(--muted);
@@ -58,47 +58,89 @@
     }
     nav a:hover { color: var(--ink); }
 
-    /* Full-bleed zero-seam procedural sculpture hero */
+    /* Collision-proof 2-column hero with anatomy-crafted isometric caliper rig */
     .hero-band {
       position: relative;
       width: 100%;
-      min-height: 252px;
       border-bottom: 1px solid var(--line);
       background: #FFFFFF;
-      overflow: hidden;
-    }
-    .hero-canvas {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      display: block;
-      pointer-events: none;
     }
     .hero-inner {
-      position: relative;
-      z-index: 2;
       max-width: 1440px;
       margin: 0 auto;
-      min-height: 252px;
-      padding: 34px 36px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      gap: 10px;
+      padding: 18px 36px 20px;
+      display: grid;
+      grid-template-columns: minmax(280px, 1fr) minmax(360px, 500px);
+      align-items: center;
+      gap: 28px;
     }
+    .hero-copy { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+    .hero-figure { width: 100%; max-width: 500px; justify-self: end; }
     .hero-inner h2 {
-      font-family: "Minipax", Georgia, serif;
-      font-size: 44px;
-      font-weight: 500;
+      font-family: "Nyght Serif", Georgia, serif;
+      font-size: 40px;
+      font-weight: 300;
       line-height: 1.08;
       margin: 0;
-      letter-spacing: -0.025em;
+      letter-spacing: -0.02em;
       color: var(--ink);
-      max-width: 560px;
+      max-width: 460px;
     }
     .hero-inner h2 .accent-word { color: var(--sage); }
-    .hero-meta { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; font-size: 13.5px; color: var(--muted); max-width: 500px; }
+    .hero-meta { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; font-size: 13.5px; color: var(--muted); max-width: 460px; }
+
+    /* Scoped anatomy isometric SVG theme tuned to #FFFFFF paper + sage accent */
+    .iso.iso-mill {
+      --anatomy-paper: #FFFFFF;
+      --anatomy-face: #FFFFFF;
+      --anatomy-top: #FFFFFF;
+      --anatomy-shade-0: #DCDCD6;
+      --anatomy-shade-1: #E5E5E0;
+      --anatomy-shade-2: #EEEEEA;
+      --anatomy-shade-3: #F5F5F2;
+      --anatomy-lit-top: #FFFFFF;
+      --anatomy-lit-shade: #E5EAE3;
+      --anatomy-hi: #222923;
+      --anatomy-mid: #7F8981;
+      --anatomy-lo: #AEB6AF;
+      --anatomy-faint: #D3D8D3;
+      --anatomy-lit: #3E4F3D;
+      --anatomy-halo: #6E766F;
+      --anatomy-halo-opacity: 0.24;
+      --anatomy-dot: #384039;
+      --anatomy-weight: 0.65px;
+      --anatomy-mono: "BDO Grotesk", system-ui, sans-serif;
+    }
+    .iso-svg { display: block; width: 100%; height: auto; overflow: visible; }
+    .iso-svg path, .iso-svg circle { vector-effect: non-scaling-stroke; }
+    .iso-fill { fill: var(--anatomy-paper); stroke: none; }
+    .iso-solid[data-lit] > .iso-fill { fill: var(--anatomy-face); }
+    .iso-shade, .iso-top { stroke: none; }
+    .iso-shade[data-shade="0"] { fill: var(--anatomy-shade-0); }
+    .iso-shade[data-shade="1"] { fill: var(--anatomy-shade-1); }
+    .iso-shade[data-shade="2"] { fill: var(--anatomy-shade-2); }
+    .iso-shade[data-shade="3"] { fill: var(--anatomy-shade-3); }
+    .iso-top { fill: var(--anatomy-top); }
+    .iso-solid[data-lit] > .iso-top { fill: var(--anatomy-lit-top); }
+    .iso-solid[data-lit] > .iso-shade { fill: var(--anatomy-lit-shade); }
+    .iso-solid[data-lit] > .iso-edge { stroke: var(--anatomy-lit); }
+    .iso-halo { fill: var(--anatomy-halo); stroke: none; filter: blur(8px); opacity: var(--anatomy-halo-opacity); transform: translateY(3px); }
+    .iso-line { fill: none; stroke: var(--anatomy-lo); stroke-width: var(--anatomy-weight); stroke-linecap: round; stroke-linejoin: round; }
+    .iso-line[data-tone="hi"] { stroke: var(--anatomy-hi); }
+    .iso-line[data-tone="mid"] { stroke: var(--anatomy-mid); }
+    .iso-line[data-tone="lo"] { stroke: var(--anatomy-lo); }
+    .iso-line[data-tone="faint"] { stroke: var(--anatomy-faint); }
+    .iso-line[data-tone="lit"] { stroke: var(--anatomy-lit); }
+    .iso-wire-end { fill: var(--anatomy-paper); stroke: var(--anatomy-lo); stroke-width: var(--anatomy-weight); }
+    .iso-wire[data-tone="lit"] .iso-wire-end { stroke: var(--anatomy-lit); }
+    .iso-dots circle { fill: var(--anatomy-dot); stroke: none; opacity: 0.34; }
+    .iso-dots[data-tone="hi"] circle { opacity: 0.85; }
+    .iso-dots[data-tone="lo"] circle { opacity: 0.24; }
+    .iso-face-text { fill: var(--anatomy-mid); font-family: var(--anatomy-mono); letter-spacing: 0.04em; }
+    .iso-face-text[data-tone="hi"] { fill: var(--anatomy-hi); }
+    .iso-face-text[data-tone="lo"] { fill: var(--anatomy-lo); }
+    #mill-carriage, #mill-plunger { transition: transform 260ms cubic-bezier(.32, .72, 0, 1); }
+    @media (prefers-reduced-motion: reduce) { #mill-carriage, #mill-plunger { transition: none; } }
     .status-text { font-size: 12px; font-weight: 600; color: var(--sage); }
     .status-text.live { color: var(--ok-ink); }
 
@@ -218,11 +260,12 @@
       .col-main { border-right: 0; border-bottom: 1px solid var(--line); }
       .swatch-grid { grid-template-columns: 1fr; }
       .swatch-card { border-right: 0; border-bottom: 1px solid var(--line); padding: 12px 0; }
-      .hero-inner h2 { font-size: 36px; }
-      .hero-canvas { opacity: 0.25; }
+      .hero-inner { grid-template-columns: 1fr; padding: 20px; }
+      .hero-inner h2 { font-size: 32px; }
+      .hero-figure { justify-self: center; max-width: 440px; }
     }
   </style>
-  <script type="module" src="./js/app.js?v=6"></script>
+  <script type="module" src="./js/app.js?v=7"></script>
   <script type="module" src="./site.js"></script>
 </head>
 <body>
@@ -237,13 +280,15 @@
   </header>
 
   <section class="hero-band">
-    <canvas id="mill-hero-canvas" class="hero-canvas" aria-hidden="true"></canvas>
     <div class="hero-inner">
-      <h2>Corrugated stock, <span class="accent-word">priced</span><br />straight at the mill.</h2>
-      <div class="hero-meta">
-        <span>Compare E, B, and C flute profiles and publish live rates read across origins by Kardus Studio.</span>
-        <span id="mill-stamp" class="status-text">Standard rates</span>
+      <div class="hero-copy">
+        <h2>Corrugated stock, <span class="accent-word">priced</span><br />straight at the mill.</h2>
+        <div class="hero-meta">
+          <span>Compare E, B, and C flute profiles and publish live rates read across origins by Kardus Studio.</span>
+          <span id="mill-stamp" class="status-text">Standard rates</span>
+        </div>
       </div>
+      <div id="mill-hero-figure" class="hero-figure iso iso-mill" data-theme="light"></div>
     </div>
   </section>
 

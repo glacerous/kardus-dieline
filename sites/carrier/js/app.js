@@ -1,5 +1,5 @@
 import { evaluateDimCliff, loadCarrierTariffs, resetCarrierOverrides, saveCarrierOverrides } from "./carrier-data.js";
-import { renderCarrierHero } from "./carrier-art.js?v=2";
+import { renderCarrierHero } from "./carrier-art.js?v=3";
 
 export class App {
   static page = {
@@ -74,7 +74,7 @@ async function renderTariffs() {
   const loaded = await loadCarrierTariffs();
   const dhlRow = loaded.carriers.find((c) => c.id === "dhl");
   if (dhlRow) lastDhlDivisor = dhlRow.divisorCm3PerKg;
-  renderCarrierHero(document.querySelector("#carrier-hero-canvas"), lastDhlDivisor);
+  renderCarrierHero(document.querySelector("#carrier-hero-figure"), lastDhlDivisor);
   tbody.innerHTML = loaded.carriers.map(
     (c) => `<tr>
       <td><strong>${c.name}</strong></td>
@@ -96,10 +96,8 @@ async function renderTariffs() {
 }
 
 if (typeof document !== "undefined") {
-  const heroCanvas = document.querySelector("#carrier-hero-canvas");
-  const drawHero = () => renderCarrierHero(heroCanvas, lastDhlDivisor);
-  drawHero();
-  window.addEventListener("resize", drawHero);
+  const heroEl = document.querySelector("#carrier-hero-figure");
+  renderCarrierHero(heroEl, lastDhlDivisor);
   renderTariffs();
   document.querySelector("#btn-save-carrier")?.addEventListener("click", async () => {
     const status = document.querySelector("#rule-status");
