@@ -22,19 +22,19 @@ export class App {
 let selectedFlute = "E";
 
 function fluteProfileSvg(id) {
-  const amp = id === "C" ? 13 : id === "B" ? 9 : 4.5;
+  const amp = id === "C" ? 11 : id === "B" ? 8 : 4;
   const step = id === "C" ? 14 : id === "B" ? 11 : 7;
-  const cy = 24;
-  const topY = cy - amp - 3;
+  const cy = 21;
+  const topY = cy - amp - 2.5;
   const botY = cy + amp + 1.5;
-  let d = `M 4 ${cy + amp}`;
-  for (let x = 4; x < 172; x += step) {
-    d += ` Q ${x + step / 2} ${cy - amp - (id === "E" ? 1 : 3)} ${x + step} ${cy + amp}`;
+  let d = `M 8 ${cy + amp}`;
+  for (let x = 8; x < 168; x += step) {
+    d += ` Q ${x + step / 2} ${cy - amp - (id === "E" ? 0.8 : 2.2)} ${x + step} ${cy + amp}`;
   }
-  return `<svg viewBox="0 0 180 48" class="swatch-svg" aria-hidden="true">
-    <rect x="4" y="${topY - 3}" width="172" height="3.5" fill="#D4A877" stroke="#5A391B" stroke-width="0.9"/>
-    <path d="${d}" fill="none" stroke="#7A4F28" stroke-width="${id === "C" ? 2.1 : id === "B" ? 1.8 : 1.4}" stroke-linejoin="round"/>
-    <rect x="4" y="${botY}" width="172" height="3.5" fill="#B88A5B" stroke="#5A391B" stroke-width="0.9"/>
+  return `<svg viewBox="0 0 180 42" class="swatch-svg" aria-hidden="true">
+    <line x1="8" y1="${topY}" x2="172" y2="${topY}" stroke="#8C6D4B" stroke-width="1.3"/>
+    <path d="${d}" fill="none" stroke="#B88A5B" stroke-width="${id === "C" ? 1.5 : id === "B" ? 1.3 : 1.1}" stroke-linejoin="round"/>
+    <line x1="8" y1="${botY}" x2="172" y2="${botY}" stroke="#8C6D4B" stroke-width="1.3"/>
   </svg>`;
 }
 
@@ -46,11 +46,11 @@ function renderSwatches(flutes) {
     const active = f.id === selectedFlute ? " selected" : "";
     return `<button type="button" class="swatch-card${active}" data-swatch="${f.id}">
       <div class="swatch-top">
-        <span class="swatch-grade">${f.id}-FLUTE</span>
+        <span class="swatch-grade">${f.id}-Flute</span>
         <span class="swatch-caliper">${f.thicknessMm.toFixed(1)} mm</span>
       </div>
       ${fluteProfileSvg(f.id)}
-      <div class="swatch-meta">${f.ect} · kerf ${f.kerfMm} mm · MOQ ${f.minOrderQty}</div>
+      <div class="swatch-meta">${f.ect} · ${f.kerfMm} mm kerf · MOQ ${f.minOrderQty}</div>
       <div class="swatch-quote">500× mug: $${q.unitUsd.toFixed(3)}/ea · $${q.totalUsd.toFixed(0)}</div>
     </button>`;
   }).join("");
@@ -83,13 +83,13 @@ async function renderCatalog() {
   ).join("");
 
   if (stamp) {
-    stamp.textContent = loaded.live ? "LIVE OVERRIDE" : "STANDARD MILL RATES";
+    stamp.textContent = loaded.live ? "Live override" : "Standard rates";
     stamp.classList.toggle("live", loaded.live);
   }
   if (status) {
     status.textContent = loaded.live
-      ? `Live override active (${loaded.updatedAt.slice(0, 19)}Z) — Kardus Studio pulls these rates on its next call.`
-      : "Standard public mill rates active. Edit values and click Publish to push live across origins.";
+      ? `Live override active (${loaded.updatedAt.slice(0, 19)}Z) — Kardus Studio reads these rates on its next call.`
+      : "Standard public mill rates active. Edit values and click Publish rules to update across origins.";
   }
 }
 

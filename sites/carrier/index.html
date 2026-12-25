@@ -3,299 +3,225 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Kardus Freight — Thermal Waybill &amp; DIM-Weight Divisors</title>
+  <title>Kardus Freight — Volumetric Tiers &amp; Divisors</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Chivo+Mono:wght@400;600;700&family=Familjen+Grotesk:wght@400;500;600;700&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" />
   <style>
     :root {
-      --conveyor: #16171A;
-      --ink: #0A0A0A;
-      --thermal: #FFFFFF;
-      --yellow: #FFD400;
-      --cliff: #E12D1E;
-      --muted: #454545;
-      --ns-primary: #0A0A0A;
-      --ns-accent: #E12D1E;
-      --ns-bg: #FFFFFF;
-      --ns-panelbg: #FFFFFF;
-      --ns-fg: #0A0A0A;
-      --ns-muted: #454545;
-      --ns-border: #0A0A0A;
+      --cobalt: #0B3D91;
+      --cobalt-top: #1553BD;
+      --sand: #F5EFE4;
+      --ink: #111A2B;
+      --muted: #526079;
+      --line: rgba(11, 61, 145, 0.12);
+      --line-strong: rgba(11, 61, 145, 0.28);
+      --ns-primary: #0B3D91;
+      --ns-accent: #0B3D91;
+      --ns-bg: transparent;
+      --ns-panelbg: transparent;
+      --ns-fg: #111A2B;
+      --ns-muted: #526079;
+      --ns-border: rgba(11, 61, 145, 0.12);
       --ns-msgbg: transparent;
-      --ns-user-bg: #0A0A0A;
+      --ns-user-bg: #0B3D91;
       --ns-user-fg: #FFFFFF;
-      --ns-radius: 0px;
-      --ns-font: "Chivo Mono", monospace;
+      --ns-radius: 10px;
+      --ns-font: "Plus Jakarta Sans", system-ui, sans-serif;
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
+      background: var(--sand);
       color: var(--ink);
-      font-family: "Familjen Grotesk", sans-serif;
-      background-color: var(--conveyor);
-      background-image: repeating-linear-gradient(
-        -45deg,
-        rgba(255, 255, 255, 0.03) 0 4px,
-        transparent 4px 14px
-      );
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    button, input { font-family: inherit; }
+
+    /* Full-bleed Lonser royal-cobalt horizon fading seamlessly into warm sand */
+    .hero-horizon {
+      width: 100%;
+      background-color: var(--cobalt);
+      background-image:
+        linear-gradient(180deg, rgba(11, 61, 145, 0.86) 0%, rgba(11, 61, 145, 0.62) 54%, #F5EFE4 100%),
+        url("./assets/carrier-stipple.webp");
+      background-size: cover;
+      background-position: center 46%;
+      color: #FFFFFF;
     }
     .topbar {
-      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
-      padding: 0 20px; min-height: 52px; background: var(--ink); color: #FFFFFF;
-      border-bottom: 3px solid var(--yellow);
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      padding: 0 36px; height: 56px;
+      max-width: 1440px; margin: 0 auto;
     }
-    .brand { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-    .brand h1 { font-family: "Archivo Black", sans-serif; font-size: 20px; margin: 0; letter-spacing: 0.02em; color: #FFFFFF; }
-    .zone-stamp {
-      font-family: "Chivo Mono", monospace; font-size: 11px; font-weight: 700;
-      background: var(--yellow); color: var(--ink); padding: 2px 7px;
-    }
-    nav { display: flex; gap: 8px; }
+    .brand h1 { font-size: 17px; font-weight: 700; margin: 0; letter-spacing: -0.03em; color: #FFFFFF; }
+    nav { display: flex; gap: 18px; }
     nav a {
-      font-family: "Chivo Mono", monospace; font-size: 11px; font-weight: 700; text-decoration: none;
-      color: #FFFFFF; border: 1.5px solid #555961; padding: 5px 10px;
+      font-size: 13px; font-weight: 500; text-decoration: none;
+      color: rgba(255, 255, 255, 0.88);
+      transition: color 150ms ease;
     }
-    nav a:hover { border-color: var(--yellow); color: var(--yellow); }
+    nav a:hover { color: #FFFFFF; }
 
-    main {
-      display: grid;
-      grid-template-columns: minmax(0, 1.55fr) minmax(330px, 390px);
-      gap: 20px;
-      padding: 20px;
-      max-width: 1460px;
+    .hero-inner {
+      max-width: 1440px;
       margin: 0 auto;
-      align-items: start;
-    }
-
-    /* 4x6 Direct-Thermal Monochrome Freight Waybill */
-    .waybill {
-      background: var(--thermal);
-      border: 3px solid var(--ink);
-      box-shadow: 6px 6px 0 #000000;
+      padding: 16px 36px 38px;
       display: flex;
       flex-direction: column;
+      gap: 8px;
     }
-    .wb-banner {
-      background: var(--ink); color: #FFFFFF;
-      padding: 9px 16px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
-      font-family: "Chivo Mono", monospace; font-size: 11px; font-weight: 700; letter-spacing: 0.04em;
+    .hero-inner h2 {
+      font-family: "Instrument Serif", Georgia, serif;
+      font-size: 46px;
+      font-weight: 400;
+      line-height: 1.03;
+      margin: 0;
+      color: #FFFFFF;
+      letter-spacing: -0.01em;
     }
-    .wb-banner .live-ind { color: var(--yellow); }
-    .wb-route {
-      display: grid; grid-template-columns: 110px 1fr; border-bottom: 3px solid var(--ink); align-items: center;
-    }
-    .wb-zone-box {
-      padding: 10px 12px; border-right: 3px solid var(--ink); text-align: center; background: var(--yellow);
-    }
-    .wb-zone-box small { display: block; font-family: "Chivo Mono", monospace; font-size: 9px; font-weight: 700; }
-    .wb-zone-box strong { font-family: "Archivo Black", sans-serif; font-size: 26px; line-height: 1; }
-    .wb-barcode-cell { padding: 8px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-    .wb-track { font-family: "Chivo Mono", monospace; font-size: 12px; font-weight: 700; }
-    .wb-track small { display: block; font-size: 10px; font-weight: 400; color: var(--muted); }
+    .hero-inner h2 em { font-style: italic; color: #F5EFE4; }
+    .hero-meta { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; font-size: 13px; color: rgba(255, 255, 255, 0.92); }
+    .status-text { font-size: 12px; font-weight: 600; color: #FFFFFF; }
 
-    .wb-zone { padding: 12px 16px; border-bottom: 2.5px solid var(--ink); }
-    .wb-zone h2 { font-family: "Archivo Black", sans-serif; font-size: 12.5px; margin: 0 0 8px; letter-spacing: 0.02em; }
-    .chart-svg { width: 100%; height: auto; display: block; border: 1.5px solid var(--ink); background: #FFFFFF; }
+    /* Open flat 2-column workspace directly on warm sand */
+    main {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(320px, 380px);
+      max-width: 1440px;
+      margin: 0 auto;
+      min-height: calc(100vh - 220px);
+      border-top: 1px solid var(--line);
+    }
 
-    table { width: 100%; border-collapse: collapse; font-family: "Chivo Mono", monospace; font-size: 12px; font-variant-numeric: tabular-nums; }
-    th, td { text-align: left; padding: 7px 8px; border: 1.5px solid var(--ink); }
-    th { font-size: 10px; text-transform: uppercase; background: #EFEFEF; font-weight: 700; }
+    .col-main {
+      padding: 24px 36px 32px;
+      border-right: 1px solid var(--line);
+      min-width: 0;
+    }
+    .zone-title { font-size: 13.5px; font-weight: 600; margin: 0 0 10px; letter-spacing: -0.02em; color: var(--ink); }
+    .chart-svg { width: 100%; height: auto; display: block; background: transparent; }
+
+    .table-zone { margin-top: 22px; padding-top: 20px; border-top: 1px solid var(--line); }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+    th, td { text-align: left; padding: 10px 6px; border-bottom: 1px solid var(--line); }
+    th { font-size: 11px; font-weight: 600; color: var(--muted); }
     td input {
-      width: 86px; padding: 4px 6px; border: 2px solid var(--ink); background: #FFFFFF;
-      color: var(--ink); font-family: "Chivo Mono", monospace; font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums;
+      width: 82px; padding: 4px 2px; border: 0; border-bottom: 1.5px solid var(--line-strong); border-radius: 0;
+      background: transparent; color: var(--ink); font-size: 13.5px; font-weight: 600; font-variant-numeric: tabular-nums;
     }
-    td input:focus { outline: none; background: #FFF8CC; }
-    .actions { display: flex; gap: 10px; margin-top: 12px; align-items: center; flex-wrap: wrap; }
+    td input:focus { outline: none; border-bottom-color: var(--cobalt); }
+    .actions { display: flex; gap: 14px; margin-top: 16px; align-items: center; flex-wrap: wrap; }
     .btn-primary {
-      font-family: "Chivo Mono", monospace; font-size: 11.5px; font-weight: 700;
-      padding: 7px 14px; border: 2.5px solid var(--ink); background: var(--yellow); color: var(--ink);
-      box-shadow: 3px 3px 0 var(--ink); cursor: pointer;
+      font-size: 12.5px; font-weight: 600; padding: 8px 18px;
+      border: 0; border-radius: 8px;
+      background: linear-gradient(180deg, var(--cobalt-top) 0%, var(--cobalt) 100%);
+      color: #FFFFFF; cursor: pointer;
     }
-    .btn-primary:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+    .btn-primary:hover { filter: brightness(1.06); }
     .btn-ghost {
-      font-family: "Chivo Mono", monospace; font-size: 11.5px; font-weight: 700;
-      padding: 7px 12px; border: 2px solid var(--ink); background: #FFFFFF; color: var(--ink); cursor: pointer;
+      font-size: 12.5px; font-weight: 500; padding: 8px 4px;
+      border: 0; background: transparent; color: var(--muted); cursor: pointer;
     }
-    .btn-ghost:hover { background: #EFEFEF; }
-    #rule-status { font-family: "Chivo Mono", monospace; font-size: 10.5px; color: var(--muted); margin: 10px 0 0; }
+    .btn-ghost:hover { color: var(--ink); }
+    #rule-status { font-size: 12px; color: var(--muted); margin: 12px 0 0; }
 
-    /* Zone D: ISO 780 Cardboard Stencil Handling Footer */
-    .wb-iso {
-      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
-      padding: 9px 16px; background: #FFFFFF;
-    }
-    .iso-icons { display: flex; align-items: center; gap: 14px; }
-    .iso-note { font-family: "Chivo Mono", monospace; font-size: 10px; font-weight: 700; color: var(--ink); }
-
-    /* Perforated Thermal Dispatch Receipt (Right Pane) */
-    .receipt-wrap { filter: drop-shadow(5px 5px 0 rgba(0, 0, 0, 0.55)); }
-    .tear-edge {
-      height: 10px;
-      background:
-        linear-gradient(-45deg, #FFFFFF 5px, transparent 0),
-        linear-gradient(45deg, #FFFFFF 5px, transparent 0);
-      background-repeat: repeat-x;
-      background-size: 10px 10px;
-    }
+    /* Seamless container-free Agent column directly on warm sand */
     .assistant-pane {
-      background: var(--thermal);
-      border-left: 2.5px solid var(--ink);
-      border-right: 2.5px solid var(--ink);
-      border-bottom: 2.5px solid var(--ink);
-      padding: 10px 13px 13px;
+      padding: 20px 32px 24px 28px;
       display: flex;
       flex-direction: column;
       gap: 6px;
+      min-width: 0;
     }
-    .aside-head { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 2px dashed var(--ink); padding-bottom: 6px; }
-    .aside-head h2 { font-family: "Archivo Black", sans-serif; font-size: 14.5px; margin: 0; color: var(--ink); }
-    .desk-note { font-family: "Chivo Mono", monospace; font-size: 10px; font-weight: 700; color: var(--ink); }
-    #assistant-status { font-family: "Chivo Mono", monospace; font-size: 10.5px; color: var(--muted); margin: 0; }
+    #assistant-status { font-size: 11.5px; color: var(--muted); margin: 0 0 2px; }
 
-    /* Official WWAW runtime reskin — ZERO border-left anywhere */
-    #agent-app { display: flex; flex-direction: column; gap: 6px; font-family: "Chivo Mono", monospace; }
-    #agent-app .ns-header { border-bottom: 1.5px dashed var(--ink) !important; padding: 3px 0 5px !important; }
-    #agent-app .ns-title { font-family: "Archivo Black", sans-serif !important; font-size: 12.5px !important; }
-    #agent-app .ns-llmbadge, #agent-app .ns-llmbadge.pending, #agent-app .ns-llmbadge.real, #agent-app .ns-llmbadge.mock {
-      background: transparent !important; color: var(--ink) !important; border: 1.5px solid var(--ink) !important;
-      border-radius: 0 !important; font-family: "Chivo Mono", monospace !important; font-size: 9px !important; padding: 2px 5px !important;
+    /* Strip ALL nested borders/boxes inside official WWAW runtime */
+    #agent-app { display: flex; flex-direction: column; gap: 8px; font-family: "Plus Jakarta Sans", system-ui, sans-serif; }
+    #agent-app .ns-header { border-bottom: 1px solid var(--line) !important; padding: 0 0 8px !important; gap: 6px !important; }
+    #agent-app .ns-title { font-family: "Plus Jakarta Sans", system-ui, sans-serif !important; font-size: 14px !important; font-weight: 600 !important; letter-spacing: -0.02em !important; color: var(--cobalt) !important; }
+    #agent-app .ns-llmbadge, #agent-app .ns-llmbadge.pending, #agent-app .ns-llmbadge.real, #agent-app .ns-llmbadge.mock, #agent-app .ns-devtoggle {
+      border: 0 !important; background: transparent !important; padding: 2px 4px !important;
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif !important; font-size: 10.5px !important; font-weight: 500 !important; color: var(--muted) !important;
     }
-    #agent-app .ns-llmbadge.real { background: var(--yellow) !important; }
-    #agent-app .ns-devtoggle { border-radius: 0 !important; border: 1.5px solid var(--ink) !important; background: #FFFFFF !important; font-family: "Chivo Mono", monospace !important; font-size: 9.5px !important; }
+    #agent-app .ns-llmbadge.real { color: var(--cobalt) !important; font-weight: 600 !important; }
     #agent-app [data-ns-slot="chat"] > .ns-chat {
-      min-height: 290px !important; max-height: 410px !important;
-      border: 2px solid var(--ink) !important; border-radius: 0 !important; background: #FFFFFF !important;
+      min-height: 260px !important; max-height: 390px !important;
+      border: 0 !important; border-radius: 0 !important; background: transparent !important;
     }
-    #agent-app #ns-msgs { background: #FFFFFF !important; padding: 8px !important; gap: 7px !important; }
-    #agent-app .ns-msg { border-radius: 0 !important; border-left: 0 !important; font-size: 11.5px !important; line-height: 1.45 !important; max-width: 100% !important; }
-    #agent-app .ns-msg.bot {
-      width: 100% !important; background: transparent !important; color: var(--ink) !important;
-      border: 0 !important; border-bottom: 1px dotted var(--ink) !important; padding: 4px 0 8px !important;
-    }
-    #agent-app .ns-msg.user { background: var(--ink) !important; color: #FFFFFF !important; border: 0 !important; padding: 6px 8px !important; max-width: 92% !important; }
-    #agent-app .ns-inputbar { border-top: 2px solid var(--ink) !important; background: #F5F5F5 !important; padding: 7px !important; }
-    #agent-app #ns-input { border-radius: 0 !important; border: 2px solid var(--ink) !important; background: #FFFFFF !important; font-size: 11.5px !important; font-family: "Chivo Mono", monospace !important; }
-    #agent-app #ns-send { border-radius: 0 !important; background: var(--yellow) !important; color: var(--ink) !important; border: 2px solid var(--ink) !important; font-family: "Chivo Mono", monospace !important; font-size: 11px !important; font-weight: 700 !important; }
-    #agent-app .ns-agents { border-radius: 0 !important; background: #FFFFFF !important; border: 1.5px solid var(--ink) !important; padding: 7px !important; }
-    #agent-app .ns-anode { border-radius: 0 !important; background: #F5F5F5 !important; border: 1px solid var(--ink) !important; padding: 5px 7px !important; }
+    #agent-app #ns-msgs { background: transparent !important; padding: 10px 0 !important; gap: 8px !important; }
+    #agent-app .ns-msg { border: 0 !important; border-left: 0 !important; font-size: 13px !important; line-height: 1.5 !important; }
+    #agent-app .ns-msg.bot { background: transparent !important; color: var(--ink) !important; padding: 4px 0 !important; max-width: 100% !important; border-radius: 0 !important; }
+    #agent-app .ns-msg.user { background: var(--cobalt) !important; color: #FFFFFF !important; padding: 7px 12px !important; border-radius: 14px !important; max-width: 88% !important; }
+    #agent-app .ns-inputbar { border-top: 1px solid var(--line) !important; background: transparent !important; padding: 10px 0 4px !important; gap: 6px !important; }
+    #agent-app #ns-input { border: 1px solid var(--line-strong) !important; border-radius: 8px !important; background: rgba(255, 255, 255, 0.72) !important; font-size: 12.5px !important; padding: 7px 10px !important; }
+    #agent-app #ns-send { border: 0 !important; border-radius: 8px !important; background: linear-gradient(180deg, var(--cobalt-top) 0%, var(--cobalt) 100%) !important; color: #FFFFFF !important; font-family: "Plus Jakarta Sans", system-ui, sans-serif !important; font-size: 12px !important; font-weight: 600 !important; padding: 7px 14px !important; }
+    #agent-app .ns-clear { border: 0 !important; background: transparent !important; color: var(--muted) !important; font-size: 11.5px !important; padding: 4px 6px !important; }
+    #agent-app .ns-agents { border: 0 !important; border-top: 1px solid var(--line) !important; border-radius: 0 !important; background: transparent !important; padding: 12px 0 0 !important; gap: 4px !important; }
+    #agent-app .ns-agents h3 { font-family: "Plus Jakarta Sans", system-ui, sans-serif !important; font-size: 10.5px !important; font-weight: 600 !important; letter-spacing: 0.03em !important; color: var(--muted) !important; }
+    #agent-app .ns-anode { border: 0 !important; border-radius: 0 !important; background: transparent !important; padding: 5px 0 !important; }
     #agent-app .ns-aicon { display: none !important; }
-    #agent-app .ns-settings summary { font-family: "Chivo Mono", monospace !important; font-size: 10px !important; }
+    #agent-app .ns-settings { border-top: 1px solid var(--line) !important; }
+    #agent-app .ns-settings summary { font-family: "Plus Jakarta Sans", system-ui, sans-serif !important; font-size: 11px !important; padding: 6px 0 !important; }
 
     @media (max-width: 960px) {
-      main { grid-template-columns: 1fr; padding: 14px; }
-      .wb-route { grid-template-columns: 1fr; }
-      .wb-zone-box { border-right: 0; border-bottom: 2.5px solid var(--ink); }
+      .topbar, .hero-inner, .col-main, .assistant-pane { padding-left: 20px; padding-right: 20px; }
+      main { grid-template-columns: 1fr; }
+      .col-main { border-right: 0; border-bottom: 1px solid var(--line); }
+      .hero-inner h2 { font-size: 34px; }
     }
   </style>
-  <script type="module" src="./js/app.js"></script>
-  <script type="module" src="./site.js"></script>
+  <script type="module" src="./js/app.js?v=4"></script>
+  <script type="module" src="./site.js?v=4"></script>
 </head>
 <body>
-  <header class="topbar">
-    <div class="brand">
-      <h1>KARDUS FREIGHT</h1>
-      <span class="zone-stamp">DIM // 5000–6000</span>
+  <section class="hero-horizon">
+    <header class="topbar">
+      <div class="brand">
+        <h1>Kardus Freight</h1>
+      </div>
+      <nav>
+        <a href="https://kardus.azzaky.web.id/">Studio</a>
+        <a href="https://mill.azzaky.web.id/">Mill stock</a>
+      </nav>
+    </header>
+    <div class="hero-inner">
+      <h2>Volumetric tiers across <em>five carriers.</em></h2>
+      <div class="hero-meta">
+        <span>Reference DIM-weight divisors and live billing cliffs evaluated by Kardus Studio.</span>
+        <span id="wb-live-badge" class="status-text">Standard divisors</span>
+      </div>
     </div>
-    <nav>
-      <a href="https://kardus.azzaky.web.id/">← Studio</a>
-      <a href="https://mill.azzaky.web.id/">Mill Spec ↗</a>
-    </nav>
-  </header>
+  </section>
+
   <main>
-    <section class="waybill">
-      <div class="wb-banner">
-        <span>VOLUMETRIC TARIFF MANIFEST</span>
-        <span id="wb-live-badge" class="live-ind">STANDARD DIVISORS</span>
-      </div>
+    <div class="col-main">
+      <h3 class="zone-title">Billing-cliff staircase (DHL vs UPS)</h3>
+      <div id="cliff-chart-mount"></div>
 
-      <div class="wb-route">
-        <div class="wb-zone-box">
-          <small>ZONE</small>
-          <strong>DIM</strong>
-        </div>
-        <div class="wb-barcode-cell">
-          <div class="wb-track">
-            KRD-DIM-5000-6000
-            <small>Public reference divisors · USPS / UPS / DHL / JNE / Pos ID</small>
-          </div>
-          <svg viewBox="0 0 184 36" width="168" height="32" aria-hidden="true">
-            <g fill="#0A0A0A">
-              <rect x="0" y="0" width="3" height="36"/><rect x="5" y="0" width="1.5" height="36"/>
-              <rect x="9" y="0" width="4" height="36"/><rect x="16" y="0" width="2" height="36"/>
-              <rect x="20" y="0" width="1" height="36"/><rect x="24" y="0" width="5" height="36"/>
-              <rect x="31" y="0" width="2" height="36"/><rect x="36" y="0" width="1.5" height="36"/>
-              <rect x="40" y="0" width="4" height="36"/><rect x="46" y="0" width="2" height="36"/>
-              <rect x="51" y="0" width="3" height="36"/><rect x="57" y="0" width="1" height="36"/>
-              <rect x="61" y="0" width="4.5" height="36"/><rect x="68" y="0" width="2" height="36"/>
-              <rect x="73" y="0" width="1.5" height="36"/><rect x="77" y="0" width="3" height="36"/>
-              <rect x="83" y="0" width="2" height="36"/><rect x="88" y="0" width="4" height="36"/>
-              <rect x="95" y="0" width="1" height="36"/><rect x="99" y="0" width="3.5" height="36"/>
-              <rect x="105" y="0" width="2" height="36"/><rect x="110" y="0" width="1.5" height="36"/>
-              <rect x="114" y="0" width="4.5" height="36"/><rect x="121" y="0" width="2" height="36"/>
-              <rect x="126" y="0" width="1" height="36"/><rect x="130" y="0" width="3.5" height="36"/>
-              <rect x="136" y="0" width="2" height="36"/><rect x="141" y="0" width="4" height="36"/>
-              <rect x="148" y="0" width="1.5" height="36"/><rect x="152" y="0" width="3" height="36"/>
-              <rect x="158" y="0" width="2" height="36"/><rect x="163" y="0" width="4" height="36"/>
-              <rect x="170" y="0" width="1.5" height="36"/><rect x="174" y="0" width="3" height="36"/>
-              <rect x="180" y="0" width="4" height="36"/>
-            </g>
-          </svg>
-        </div>
-      </div>
-
-      <div class="wb-zone">
-        <h2>BILLING-CLIFF STAIRCASE (DHL vs UPS)</h2>
-        <div id="cliff-chart-mount"></div>
-      </div>
-
-      <div class="wb-zone">
-        <h2>EDITABLE DIVISOR SCHEDULE</h2>
+      <section class="table-zone">
+        <h3 class="zone-title">Editable divisor schedule</h3>
         <table>
-          <thead><tr><th>Carrier</th><th>Divisor (cm³/kg)</th><th>Step</th><th>Base</th><th>Per Step</th></tr></thead>
+          <thead><tr><th>Carrier</th><th>Divisor (cm³/kg)</th><th>Step</th><th>Base</th><th>Per step</th></tr></thead>
           <tbody id="carrier-tbody"></tbody>
         </table>
         <div class="actions">
-          <button id="btn-save-carrier" type="button" class="btn-primary">PUBLISH DIVISORS</button>
-          <button id="btn-reset-carrier" type="button" class="btn-ghost">RESET</button>
+          <button id="btn-save-carrier" type="button" class="btn-primary">Publish divisors</button>
+          <button id="btn-reset-carrier" type="button" class="btn-ghost">Reset</button>
         </div>
         <p id="rule-status">Loading carrier divisors...</p>
-      </div>
-
-      <div class="wb-iso">
-        <div class="iso-icons" aria-label="ISO 780 cardboard handling symbols">
-          <svg viewBox="0 0 24 24" width="22" height="22" stroke="#0A0A0A" stroke-width="2" fill="none" aria-hidden="true">
-            <path d="M7 17V5M7 5L4 8M7 5l3 3M17 17V5M17 5l-3 3M17 5l3 3M3 21h18"/>
-          </svg>
-          <svg viewBox="0 0 24 24" width="22" height="22" stroke="#0A0A0A" stroke-width="1.8" fill="none" aria-hidden="true">
-            <path d="M7 3h10l-1 8a4 4 0 0 1-8 0L7 3zM12 15v6M8 21h8"/>
-          </svg>
-          <svg viewBox="0 0 24 24" width="22" height="22" stroke="#0A0A0A" stroke-width="1.8" fill="none" aria-hidden="true">
-            <path d="M4 12a8 8 0 0 1 16 0zM12 12v6a2 2 0 0 1-4 0"/>
-          </svg>
-          <svg viewBox="0 0 24 24" width="22" height="22" stroke="#0A0A0A" stroke-width="1.8" fill="none" aria-hidden="true">
-            <rect x="4" y="13" width="16" height="8"/><rect x="6" y="4" width="12" height="7"/><path d="M5 3l14 10"/>
-          </svg>
-        </div>
-        <span class="iso-note">ISO 780 · ORIGIN: carrier.azzaky.web.id</span>
-      </div>
-    </section>
-
-    <div class="receipt-wrap">
-      <div class="tear-edge" aria-hidden="true"></div>
-      <aside id="assistant" class="assistant-pane">
-        <div class="aside-head">
-          <h2>DISPATCH TERMINAL</h2>
-          <span class="desk-note">NO KEY</span>
-        </div>
-        <p id="assistant-status" role="status">Connecting terminal...</p>
-        <div id="agent-app">
-          <div data-ns-slot="header"></div>
-          <div data-ns-slot="chat"></div>
-          <div data-ns-slot="agents"></div>
-          <div data-ns-slot="settings"></div>
-        </div>
-      </aside>
+      </section>
     </div>
+
+    <aside id="assistant" class="assistant-pane">
+      <p id="assistant-status" role="status">Connecting carrier assistant...</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div data-ns-slot="chat"></div>
+        <div data-ns-slot="agents"></div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </aside>
   </main>
 </body>
 </html>

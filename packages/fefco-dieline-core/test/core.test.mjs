@@ -47,8 +47,8 @@ describe("fefco-dieline-core", () => {
       assert.equal(res.valid, true);
       assert.ok(res.svg.includes(`data-fefco="${style}"`));
       assert.ok(res.svg.includes("blank width"));
-      assert.ok(res.svg.includes("TRIMMED"));
-      assert.ok(res.svg.includes("/SHT"));
+      assert.ok(res.svg.toUpperCase().includes("TRIMMED"));
+      assert.ok(res.svg.toUpperCase().includes("/SHT"));
     }
   });
 
@@ -75,6 +75,14 @@ describe("fefco-dieline-core", () => {
     const paper = generateFefcoSvg({ style: "0427", lMm: 168, wMm: 140, hMm: 100, flute: "E" });
     assert.ok(!paper.svg.includes('data-theme="mat"'));
     assert.ok(paper.svg.includes('stroke="#C63D1F"'));
+  });
+
+  it("supports studio architectural SVG theme with charcoal cut and cobalt crease", () => {
+    const studio = generateFefcoSvg({ style: "0427", lMm: 168, wMm: 140, hMm: 100, flute: "E", theme: "studio" });
+    assert.ok(studio.svg.includes('data-theme="studio"'));
+    assert.ok(studio.svg.includes('stroke="#1C241E"'));
+    assert.ok(studio.svg.includes('stroke="#2B5EA7"'));
+    assert.ok(studio.svg.includes("Plus Jakarta Sans"));
   });
 
   it("runs 25-SKU benchmark with 100% valid geometry and sub-20ms median latency", () => {

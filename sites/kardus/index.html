@@ -3,26 +3,21 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Kardus — FEFCO Dieline CAD &amp; DIM-Weight Cliff Workbench</title>
+  <title>Kardus — FEFCO Dieline CAD &amp; DIM-Weight Optimization</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chivo+Mono:wght@400;600;700&family=Familjen+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" />
-  <link rel="stylesheet" href="./styles.css" />
-  <script type="module" src="./js/app.js"></script>
-  <script type="module" src="./site.js"></script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" />
+  <link rel="stylesheet" href="./styles.css?v=4" />
+  <script type="module" src="./js/app.js?v=4"></script>
+  <script type="module" src="./site.js?v=4"></script>
 </head>
 <body>
   <header class="topbar">
     <div class="brand">
-      <svg class="brand-mark" viewBox="0 0 28 28" width="24" height="24" aria-hidden="true">
-        <polygon points="14,3 25,9 14,15 3,9" fill="#FFD400" stroke="#111312" stroke-width="1.6" stroke-linejoin="round"/>
-        <polygon points="3,9 14,15 14,25 3,19" fill="#C69764" stroke="#111312" stroke-width="1.6" stroke-linejoin="round"/>
-        <polygon points="25,9 14,15 14,25 25,19" fill="#9D7042" stroke="#111312" stroke-width="1.6" stroke-linejoin="round"/>
-      </svg>
-      <h1>KARDUS</h1>
+      <h1>Kardus</h1>
     </div>
     <nav class="tab-bar" aria-label="Workspace views">
       <button type="button" class="tab active" data-tab="cad">Workbench</button>
-      <button type="button" class="tab" data-tab="bench">25-SKU Proof</button>
+      <button type="button" class="tab" data-tab="bench">Benchmark</button>
       <button type="button" class="tab" data-tab="arch">Network</button>
     </nav>
     <div class="preset-bar">
@@ -32,19 +27,19 @@
         <button type="button" class="seg" data-preset="mech-keyboard">Keyboard</button>
       </div>
       <button type="button" id="btn-reset" class="btn-ghost">Reset</button>
-      <button type="button" id="btn-shave" class="btn-cta">Shave Cliff</button>
+      <button type="button" id="btn-shave" class="btn-cta">Shave cliff</button>
     </div>
   </header>
 
   <main class="workspace">
     <section class="canvas-pane" aria-label="Main workbench">
-      <!-- TAB 1: OLFA CUTTING MAT WORKBENCH -->
+      <!-- TAB 1: QUIET GALLERY STUDIO -->
       <div id="tab-cad" class="tab-panel active">
         <div class="cad-toolbar">
-          <div class="cell"><label for="inp-l">L</label><div class="unit-in"><input id="inp-l" type="number" min="40" max="1200" /><span>mm</span></div></div>
-          <div class="cell"><label for="inp-w">W</label><div class="unit-in"><input id="inp-w" type="number" min="30" max="1000" /><span>mm</span></div></div>
-          <div class="cell"><label for="inp-h">H</label><div class="unit-in"><input id="inp-h" type="number" min="20" max="1000" /><span>mm</span></div></div>
-          <div class="cell"><label for="inp-style">FEFCO</label><select id="inp-style"><option value="0427">0427 Mailer</option><option value="0421">0421 REFT</option><option value="0201">0201 RSC</option></select></div>
+          <div class="cell"><label for="inp-l">Length</label><div class="unit-in"><input id="inp-l" type="number" min="40" max="1200" /><span>mm</span></div></div>
+          <div class="cell"><label for="inp-w">Width</label><div class="unit-in"><input id="inp-w" type="number" min="30" max="1000" /><span>mm</span></div></div>
+          <div class="cell"><label for="inp-h">Height</label><div class="unit-in"><input id="inp-h" type="number" min="20" max="1000" /><span>mm</span></div></div>
+          <div class="cell"><label for="inp-style">Style</label><select id="inp-style"><option value="0427">0427 Mailer</option><option value="0421">0421 REFT</option><option value="0201">0201 RSC</option></select></div>
           <div class="cell"><label for="inp-flute">Flute</label><select id="inp-flute"><option value="E">E · 1.5 mm</option><option value="B">B · 3.0 mm</option><option value="C">C · 4.0 mm</option></select></div>
           <div class="cell"><label for="inp-carrier">Carrier</label><select id="inp-carrier"><option value="usps">USPS</option><option value="ups">UPS</option><option value="dhl">DHL</option><option value="jne">JNE</option><option value="pos_id">Pos ID</option></select></div>
         </div>
@@ -52,46 +47,37 @@
         <div id="delta-banner" class="delta-banner">—</div>
 
         <div class="dieline-stage">
-          <svg class="mat-ruler" viewBox="0 0 800 18" preserveAspectRatio="none" aria-hidden="true">
-            <line x1="0" y1="17" x2="800" y2="17" stroke="#88C2B0" stroke-opacity="0.55" stroke-width="1"/>
-            <path d="M0,17 V4 M40,17 V12 M80,17 V9 M120,17 V12 M160,17 V4 M200,17 V12 M240,17 V9 M280,17 V12 M320,17 V4 M360,17 V12 M400,17 V9 M440,17 V12 M480,17 V4 M520,17 V12 M560,17 V9 M600,17 V12 M640,17 V4 M680,17 V12 M720,17 V9 M760,17 V12 M799,17 V4" stroke="#BFE4D7" stroke-opacity="0.65" stroke-width="1"/>
-            <text x="6" y="10" font-family="Chivo Mono, monospace" font-size="8" fill="#BFE4D7" opacity="0.85">0</text>
-            <text x="165" y="10" font-family="Chivo Mono, monospace" font-size="8" fill="#BFE4D7" opacity="0.85">100 mm</text>
-            <text x="325" y="10" font-family="Chivo Mono, monospace" font-size="8" fill="#BFE4D7" opacity="0.85">200 mm</text>
-            <text x="485" y="10" font-family="Chivo Mono, monospace" font-size="8" fill="#BFE4D7" opacity="0.85">300 mm</text>
-            <text x="645" y="10" font-family="Chivo Mono, monospace" font-size="8" fill="#BFE4D7" opacity="0.85">400 mm</text>
-          </svg>
           <div class="stage-header">
             <span id="sheet-meta">FEFCO 0427 · E-Flute</span>
             <div class="stage-actions">
               <label class="fold-ctrl">Fold <input id="inp-fold" type="range" min="0" max="1" step="0.05" value="0.92" /></label>
-              <button type="button" id="btn-svg" class="btn-tool">Export SVG</button>
+              <button type="button" id="btn-svg" class="btn-tool">SVG</button>
               <button type="button" id="btn-dxf" class="btn-tool">DXF</button>
-              <button type="button" id="btn-share" class="btn-tool">Copy Link</button>
+              <button type="button" id="btn-share" class="btn-tool">Copy link</button>
             </div>
           </div>
           <div class="cad-split">
-            <div id="dieline-mount" aria-label="2D FEFCO dieline cutting mat SVG"></div>
+            <div id="dieline-mount" aria-label="2D FEFCO architectural dieline SVG"></div>
             <div id="iso-mount" aria-label="Interactive 3D folding kraft cardboard box"></div>
           </div>
         </div>
 
         <div class="readout-strip">
-          <div class="rd"><span class="k">DIM Weight</span><span id="m-dim" class="v">—</span></div>
-          <div class="rd"><span class="k">Billable Tier</span><span id="m-billable" class="v">—</span></div>
-          <div class="rd"><span class="k">Est. Rate</span><span id="m-cost" class="v">—</span></div>
-          <div class="rd"><span class="k">Trim to Drop</span><span id="m-trim" class="v">—</span></div>
-          <div class="rd"><span class="k">2400×1200 Yield</span><span id="m-yield" class="v">—</span></div>
+          <div class="rd"><span class="k">DIM weight</span><span id="m-dim" class="v">—</span></div>
+          <div class="rd"><span class="k">Billable tier</span><span id="m-billable" class="v">—</span></div>
+          <div class="rd"><span class="k">Est. rate</span><span id="m-cost" class="v">—</span></div>
+          <div class="rd"><span class="k">Trim to drop</span><span id="m-trim" class="v">—</span></div>
+          <div class="rd"><span class="k">Sheet yield</span><span id="m-yield" class="v">—</span></div>
         </div>
       </div>
 
-      <!-- TAB 2: 25-SKU PROOF & BATCH -->
+      <!-- TAB 2: 25-SKU BENCHMARK & BATCH -->
       <div id="tab-bench" class="tab-panel light-sheet">
         <div id="bench-summary" class="readout-strip top-strip"></div>
         <div class="bench-block">
           <div class="bench-head">
-            <h3>25-SKU Public DIM-Cliff Benchmark</h3>
-            <span>Click any row to load onto the cutting mat</span>
+            <h3>25-SKU DIM-cliff benchmark</h3>
+            <span>Click any row to load into Workbench</span>
           </div>
           <div class="table-scroll">
             <table class="data-table">
@@ -104,14 +90,14 @@
         </div>
         <div class="bench-block">
           <div class="bench-head">
-            <h3>Batch Optimizer (CSV / JSON · max 32 KB / 50 SKUs)</h3>
+            <h3>Batch optimizer</h3>
             <div class="stage-actions">
-              <button type="button" id="btn-sample-csv" class="btn-tool light">Sample CSV</button>
-              <button type="button" id="btn-run-batch" class="btn-cta btn-sm">Optimize Batch</button>
+              <button type="button" id="btn-sample-csv" class="btn-tool">Sample CSV</button>
+              <button type="button" id="btn-run-batch" class="btn-cta btn-sm">Optimize batch</button>
             </div>
           </div>
           <textarea id="batch-input" rows="4" placeholder="sku,style,flute,l_mm,w_mm,h_mm,actual_kg,carrier_id"></textarea>
-          <p id="batch-status" class="muted-note">Runs deterministically in your browser (zero LLM calls).</p>
+          <p id="batch-status" class="muted-note">Runs deterministically in your browser (max 32 KB / 50 SKUs, zero LLM calls).</p>
           <div id="batch-out"></div>
         </div>
       </div>
@@ -119,90 +105,75 @@
       <!-- TAB 3: FEDERATION NETWORK -->
       <div id="tab-arch" class="tab-panel light-sheet">
         <div class="bench-block">
-          <h3>Three-Origin Open Agentic Web Topology</h3>
+          <h3>Three-origin Open Agentic Web topology</h3>
           <svg viewBox="0 0 760 205" class="arch-svg" role="img" aria-label="Kardus 3-origin Open Agentic Web architecture diagram">
-            <rect x="18" y="34" width="212" height="122" fill="#12342E" stroke="#111312" stroke-width="2.5"/>
-            <text x="124" y="60" text-anchor="middle" font-family="Syne, sans-serif" font-size="13.5" font-weight="800" fill="#FFD400">kardus.azzaky.web.id</text>
-            <text x="124" y="80" text-anchor="middle" font-family="Chivo Mono, monospace" font-size="10" fill="#EEF6F1">OLFA Mat CAD + 2 Agents</text>
-            <text x="124" y="99" text-anchor="middle" font-family="Chivo Mono, monospace" font-size="9.5" fill="#9BC4B7">CRUSE · WebMCP · A2A Card</text>
-            <text x="124" y="118" text-anchor="middle" font-family="Chivo Mono, monospace" font-size="10" fill="#6EE7C8">Stage 1: 28/28 PASS</text>
-            <text x="124" y="138" text-anchor="middle" font-family="Chivo Mono, monospace" font-size="9.5" fill="#FFD400">bridge: render_dieline_link</text>
+            <rect x="18" y="34" width="212" height="122" rx="10" fill="#F2F3EF" stroke="#475946" stroke-width="1.4"/>
+            <text x="124" y="60" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="13.5" font-weight="700" fill="#161A17">kardus.azzaky.web.id</text>
+            <text x="124" y="80" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="#5F6862">Studio CAD + 2-agent network</text>
+            <text x="124" y="99" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" fill="#5F6862">CRUSE · WebMCP · A2A card</text>
+            <text x="124" y="119" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600" fill="#2E6B4F">Stage 1: 28/28 pass</text>
+            <text x="124" y="139" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10" fill="#475946">Bridge: render_dieline_link</text>
 
-            <rect x="305" y="14" width="205" height="72" fill="#FFFBF2" stroke="#1B2B22" stroke-width="2"/>
-            <rect x="305" y="14" width="8" height="72" fill="#C89E6E"/>
-            <text x="411" y="38" text-anchor="middle" font-family="Syne, sans-serif" font-size="12.5" font-weight="800" fill="#1B2B22">mill.azzaky.web.id</text>
-            <text x="411" y="56" text-anchor="middle" font-family="Chivo Mono, monospace" font-size="9.5" fill="#4A4D4B">E/B/C swatch · kerf · MOQ</text>
-            <text x="411" y="73" text-anchor="middle" font-family="Chivo Mono, monospace" font-size="9.5" fill="#1B4332">DO rules · 27/27 PASS</text>
+            <rect x="305" y="14" width="205" height="72" rx="10" fill="#FAFBF9" stroke="#C5CCC4" stroke-width="1.2"/>
+            <text x="407" y="38" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700" fill="#3E4F3D">mill.azzaky.web.id</text>
+            <text x="407" y="56" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" fill="#5F6862">E/B/C stock · kerf · MOQ</text>
+            <text x="407" y="73" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="600" fill="#2E6B4F">Live rules · 27/27 pass</text>
 
-            <rect x="305" y="108" width="205" height="72" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="2.5"/>
-            <rect x="305" y="108" width="205" height="7" fill="#FFD400"/>
-            <text x="407" y="134" text-anchor="middle" font-family="Syne, sans-serif" font-size="12.5" font-weight="800" fill="#0A0A0A">carrier.azzaky.web.id</text>
-            <text x="407" y="152" text-anchor="middle" font-family="Chivo Mono, monospace" font-size="9.5" fill="#333333">Thermal waybill · 5 carriers</text>
-            <text x="407" y="169" text-anchor="middle" font-family="Chivo Mono, monospace" font-size="9.5" fill="#C63D1F">DO divisors · 27/27 PASS</text>
+            <rect x="305" y="108" width="205" height="72" rx="10" fill="#F5EFE4" stroke="#0B3D91" stroke-width="1.2"/>
+            <text x="407" y="132" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700" fill="#0B3D91">carrier.azzaky.web.id</text>
+            <text x="407" y="150" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" fill="#455066">Five-carrier DIM divisors</text>
+            <text x="407" y="167" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="600" fill="#0B3D91">Live divisors · 27/27 pass</text>
 
-            <rect x="560" y="50" width="182" height="92" fill="#F3EAD7" stroke="#111312" stroke-width="2"/>
-            <text x="651" y="74" text-anchor="middle" font-family="Syne, sans-serif" font-size="12.5" font-weight="800" fill="#111312">router.azzaky.web.id</text>
-            <text x="651" y="93" text-anchor="middle" font-family="Chivo Mono, monospace" font-size="9.5" fill="#4A4D4B">CF Worker + SQLite DO</text>
-            <text x="651" y="110" text-anchor="middle" font-family="Chivo Mono, monospace" font-size="9.5" fill="#4A4D4B">Gemini 2.5 Flash · Caps</text>
-            <text x="651" y="126" text-anchor="middle" font-family="Chivo Mono, monospace" font-size="9.5" fill="#C63D1F">Otari BYOK failover</text>
+            <rect x="560" y="50" width="182" height="92" rx="10" fill="#FFFFFF" stroke="#D1D5D1" stroke-width="1.2"/>
+            <text x="651" y="74" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700" fill="#161A17">router.azzaky.web.id</text>
+            <text x="651" y="93" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" fill="#5F6862">CF Worker + SQLite DO</text>
+            <text x="651" y="110" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10" fill="#5F6862">Gemini 2.5 Flash · Caps</text>
+            <text x="651" y="126" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10" fill="#B84A32">Otari BYOK failover</text>
 
-            <line x1="230" y1="74" x2="305" y2="50" stroke="#1B2B22" stroke-width="2"/>
-            <line x1="230" y1="116" x2="305" y2="144" stroke="#0A0A0A" stroke-width="2"/>
-            <line x1="510" y1="50" x2="560" y2="82" stroke="#4A4D4B" stroke-width="1.4" stroke-dasharray="4 3"/>
-            <line x1="510" y1="144" x2="560" y2="112" stroke="#4A4D4B" stroke-width="1.4" stroke-dasharray="4 3"/>
+            <line x1="230" y1="74" x2="305" y2="50" stroke="#475946" stroke-width="1.4"/>
+            <line x1="230" y1="116" x2="305" y2="144" stroke="#0B3D91" stroke-width="1.4"/>
+            <line x1="510" y1="50" x2="560" y2="82" stroke="#8C948E" stroke-width="1.2" stroke-dasharray="4 3"/>
+            <line x1="510" y1="144" x2="560" y2="112" stroke="#8C948E" stroke-width="1.2" stroke-dasharray="4 3"/>
           </svg>
         </div>
 
         <div class="peer-grid">
           <div class="bench-block">
-            <h3>Visit Independent Peer Sites</h3>
-            <p class="muted-note">Change board prices/MOQ on Mill or divisors on Carrier. Kardus pulls the live numbers on its next request.</p>
+            <h3>Independent peer sites</h3>
+            <p class="muted-note">Adjust board rates on Mill or divisors on Carrier. Kardus picks up live values across origins on the next query.</p>
             <div class="peer-links">
-              <a class="peer-btn mill" href="https://mill.azzaky.web.id/" target="_blank" rel="noopener">Open Kardus Mill ↗</a>
-              <a class="peer-btn carrier" href="https://carrier.azzaky.web.id/" target="_blank" rel="noopener">Open Carrier Waybill ↗</a>
+              <a class="peer-btn mill" href="https://mill.azzaky.web.id/" target="_blank" rel="noopener">Open Kardus Mill</a>
+              <a class="peer-btn carrier" href="https://carrier.azzaky.web.id/" target="_blank" rel="noopener">Open Kardus Freight</a>
             </div>
           </div>
           <div class="bench-block">
-            <h3>Reusable MIT Packages</h3>
+            <h3>Reusable MIT packages</h3>
             <ul class="clean-list">
-              <li><a href="https://github.com/glacerous/kardus-dieline/tree/main/packages/fefco-dieline-core" target="_blank" rel="noopener"><code>packages/fefco-dieline-core</code></a> — FEFCO 0201/0421/0427 SVG/DXF + Pareto cliff solver.</li>
-              <li><a href="https://github.com/glacerous/kardus-dieline/tree/main/workers/oaw-cf-router" target="_blank" rel="noopener"><code>workers/oaw-cf-router</code></a> — publisher-funded CF Worker proxy + SQLite DO caps + BYOK failover.</li>
+              <li><a href="https://github.com/glacerous/kardus-dieline/tree/main/packages/fefco-dieline-core" target="_blank" rel="noopener">packages/fefco-dieline-core</a> — FEFCO 0201/0421/0427 SVG/DXF + Pareto cliff solver.</li>
+              <li><a href="https://github.com/glacerous/kardus-dieline/tree/main/workers/oaw-cf-router" target="_blank" rel="noopener">workers/oaw-cf-router</a> — publisher-funded CF Worker proxy + SQLite DO caps + BYOK failover.</li>
             </ul>
           </div>
         </div>
 
         <div class="bench-block">
-          <h3>What's Live vs Deterministic</h3>
-          <p class="muted-note"><strong>Live:</strong> 3-origin manifests/networks/action bridges, SQLite DO peer rules, CF Worker LLM proxy (<code>gemini-2.5-flash</code>), and BYOK / Otari OAuth. <strong>Deterministic:</strong> FEFCO SVG/DXF geometry, interactive 3D box, Pareto solver, 25-SKU benchmark, and Web Crypto SHA-256 commit sealing. Carrier rates use public reference divisors, not live label booking APIs.</p>
+          <h3>Live vs deterministic</h3>
+          <p class="muted-note"><strong>Live:</strong> 3-origin manifests/networks/action bridges, SQLite DO peer rules, CF Worker LLM proxy (gemini-2.5-flash), and BYOK / Otari OAuth. <strong>Deterministic:</strong> FEFCO SVG/DXF geometry, interactive 3D box, Pareto solver, 25-SKU benchmark, and Web Crypto SHA-256 commit sealing. Carrier rates use public reference divisors, not live label booking APIs.</p>
         </div>
       </div>
     </section>
 
-    <aside id="assistant" class="assistant-pane" aria-labelledby="assistant-heading">
-      <div class="ticket">
-        <div class="binder-clip" aria-hidden="true">
-          <svg viewBox="0 0 88 20" width="88" height="20">
-            <path d="M18,18 C18,6 30,2 44,2 C58,2 70,6 70,18" fill="none" stroke="#9AA3A0" stroke-width="2.6"/>
-            <rect x="10" y="10" width="68" height="10" fill="#1F2422" stroke="#111312" stroke-width="1.2"/>
-            <line x1="16" y1="14" x2="72" y2="14" stroke="#4D5753" stroke-width="1"/>
-          </svg>
-        </div>
-        <div class="aside-head">
-          <h2 id="assistant-heading">Workshop Agent</h2>
-          <span class="free-note">No key needed</span>
-        </div>
-        <p id="assistant-status" role="status">Connecting...</p>
-        <div class="chip-row">
-          <button type="button" class="chip" data-chip="Inspect this box, check DIM cliffs on Carrier Rates, and ask Mill for a 500-unit quote.">Quote Mill &amp; Carrier</button>
-          <button type="button" class="chip" data-chip="Optimize the box dimensions to drop one shipping tier and apply the new spec.">Trim &amp; Apply Spec</button>
-        </div>
-        <div id="commit-log"></div>
-        <div id="agent-app">
-          <div data-ns-slot="header"></div>
-          <div data-ns-slot="chat"></div>
-          <div data-ns-slot="agents"></div>
-          <div data-ns-slot="settings"></div>
-        </div>
+    <aside id="assistant" class="assistant-pane" aria-label="Workshop assistant">
+      <p id="assistant-status" role="status">Connecting...</p>
+      <div class="chip-row">
+        <button type="button" class="chip" data-chip="Inspect this box, check DIM cliffs on Carrier Rates, and ask Mill for a 500-unit quote.">Quote Mill &amp; Carrier</button>
+        <button type="button" class="chip" data-chip="Optimize the box dimensions to drop one shipping tier and apply the new spec.">Trim &amp; apply spec</button>
+      </div>
+      <div id="commit-log"></div>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div data-ns-slot="chat"></div>
+        <div data-ns-slot="agents"></div>
+        <div data-ns-slot="settings"></div>
       </div>
     </aside>
   </main>

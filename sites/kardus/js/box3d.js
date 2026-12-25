@@ -1,33 +1,16 @@
 /**
  * box3d.js — Zero-dependency interactive drag-to-orbit CSS 3D folding kraft carton
- * resting on the OLFA cutting mat with ISO 780 stenciling and physical tier stamp.
+ * resting in a sunlit gallery studio with subtle architectural imprint and quiet status pill.
  */
 
-const ISO_STENCIL_SVG = (dimsText, style) => `
-<svg viewBox="0 0 120 44" class="box3d-stencil" aria-hidden="true">
-  <text x="4" y="13" font-family="Chivo Mono, monospace" font-size="9" font-weight="700" fill="#2A1D12" letter-spacing="0.06em">KARDUS · ${style}</text>
-  <text x="4" y="24" font-family="Chivo Mono, monospace" font-size="7.5" fill="#2A1D12" opacity="0.82">${dimsText}</text>
-  <!-- ISO 780: This Way Up -->
-  <g transform="translate(80,6)" fill="#2A1D12" opacity="0.82">
-    <path d="M3,12 V4 L0,7 M3,4 L6,7" stroke="#2A1D12" stroke-width="1.4" fill="none"/>
-    <path d="M11,12 V4 L8,7 M11,4 L14,7" stroke="#2A1D12" stroke-width="1.4" fill="none"/>
-    <rect x="-1" y="14" width="16" height="1.6"/>
-  </g>
-  <!-- ISO 780: Fragile Glass -->
-  <g transform="translate(102,6)" stroke="#2A1D12" stroke-width="1.2" fill="none" opacity="0.82">
-    <path d="M2,1 H9 L8,7 C7.7,9 6.6,10 5.5,10 C4.4,10 3.3,9 3,7 Z"/>
-    <line x1="5.5" y1="10" x2="5.5" y2="14.5"/>
-    <line x1="3" y1="14.5" x2="8" y2="14.5"/>
-  </g>
-  <!-- Barcode block -->
-  <g transform="translate(4,30)" fill="#2A1D12" opacity="0.72">
-    <rect x="0" y="0" width="2" height="10"/><rect x="4" y="0" width="1" height="10"/>
-    <rect x="7" y="0" width="3" height="10"/><rect x="12" y="0" width="1.5" height="10"/>
-    <rect x="16" y="0" width="2.5" height="10"/><rect x="20" y="0" width="1" height="10"/>
-    <rect x="23" y="0" width="2" height="10"/><rect x="27" y="0" width="3" height="10"/>
-    <rect x="32" y="0" width="1" height="10"/><rect x="35" y="0" width="2" height="10"/>
-    <rect x="39" y="0" width="1.5" height="10"/><rect x="43" y="0" width="2.5" height="10"/>
-    <rect x="48" y="0" width="1" height="10"/><rect x="51" y="0" width="2" height="10"/>
+const IMPRINT_SVG = (dimsText, style) => `
+<svg viewBox="0 0 120 38" class="box3d-stencil" aria-hidden="true">
+  <text x="4" y="15" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="9.5" font-weight="600" fill="#5A4028" opacity="0.62" letter-spacing="-0.01em">Kardus ${style}</text>
+  <text x="4" y="28" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="7.5" font-weight="500" fill="#5A4028" opacity="0.52">${dimsText}</text>
+  <g transform="translate(96,10)" stroke="#5A4028" stroke-width="1.2" fill="none" opacity="0.48" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3,12 V2 M0.5,4.5 L3,2 L5.5,4.5"/>
+    <path d="M10,12 V2 M7.5,4.5 L10,2 L12.5,4.5"/>
+    <line x1="-1" y1="15" x2="14" y2="15"/>
   </g>
 </svg>`;
 
@@ -38,7 +21,7 @@ export function mountInteractiveBox3d(container) {
 
   container.innerHTML = `
     <div class="box3d-viewport" role="img" aria-label="Interactive 3D folding kraft cardboard box">
-      <div class="box3d-stamp" data-stamp="ok">AT FLOOR TIER</div>
+      <div class="box3d-stamp" data-stamp="ok">Floor tier</div>
       <div class="box3d-stage">
         <div class="box3d-world">
           <div class="box3d-shadow"></div>
@@ -119,7 +102,6 @@ export function mountInteractiveBox3d(container) {
     const H = Math.max(26, Math.round(hMm * scale));
     const r = clamp(Number(foldRatio), 0, 1);
 
-    // Wall & flap fold angles (base lies in XZ plane at y = 0)
     const wallT = clamp(r / 0.55, 0, 1);
     const wallDeg = wallT * 90;
     const flapT = clamp((r - 0.42) / 0.45, 0, 1);
@@ -135,9 +117,9 @@ export function mountInteractiveBox3d(container) {
     base.style.height = `${W}px`;
     base.style.transform = `translate3d(${-L / 2}px, ${yOffset}px, ${-W / 2}px) rotateX(90deg)`;
 
-    shadow.style.width = `${L + 18}px`;
-    shadow.style.height = `${W + 18}px`;
-    shadow.style.transform = `translate3d(${-(L + 18) / 2}px, ${yOffset + 2}px, ${-(W + 18) / 2}px) rotateX(90deg)`;
+    shadow.style.width = `${L + 26}px`;
+    shadow.style.height = `${W + 26}px`;
+    shadow.style.transform = `translate3d(${-(L + 26) / 2}px, ${yOffset + 4}px, ${-(W + 26) / 2}px) rotateX(90deg)`;
 
     // Front wall hinged at bottom edge of base (y = W) -> folds UP (+Z in base local)
     front.style.width = `${L}px`;
@@ -201,21 +183,21 @@ export function mountInteractiveBox3d(container) {
     tuck.style.transformOrigin = `50% 100%`;
     tuck.style.transform = `rotateX(${-tuckDeg.toFixed(1)}deg)`;
 
-    const dimsText = `${Math.round(lMm)}×${Math.round(wMm)}×${Math.round(hMm)} mm`;
-    stencilSlot.innerHTML = ISO_STENCIL_SVG(dimsText, style);
+    const dimsText = `${Math.round(lMm)} × ${Math.round(wMm)} × ${Math.round(hMm)} mm`;
+    stencilSlot.innerHTML = IMPRINT_SVG(dimsText, style);
 
     if (shaved) {
       stamp.dataset.stamp = "saved";
-      stamp.textContent = "TIER DROPPED";
+      stamp.textContent = "Tier dropped";
     } else if (dimDriven) {
       stamp.dataset.stamp = "cliff";
-      stamp.textContent = "OVER DIM CLIFF";
+      stamp.textContent = "Over DIM cliff";
     } else {
       stamp.dataset.stamp = "ok";
-      stamp.textContent = "AT FLOOR TIER";
+      stamp.textContent = "Floor tier";
     }
 
-    caption.textContent = `${dimsText} · ${flute}-flute · Drag to orbit`;
+    caption.textContent = `${dimsText} · ${flute}-flute · Drag to rotate`;
   }
 
   return { update };

@@ -26,8 +26,8 @@ function renderCliffChart(carriers) {
   const ups = carriers.find((c) => c.id === "ups") || carriers[1];
   const maxVol = 15000;
   const maxCost = 36;
-  const sx = (v) => 56 + (v / maxVol) * 630;
-  const sy = (cost) => 126 - (cost / maxCost) * 100;
+  const sx = (v) => 52 + (v / maxVol) * 638;
+  const sy = (cost) => 124 - (cost / maxCost) * 100;
 
   const stepPath = (c) => {
     const pts = [];
@@ -40,26 +40,26 @@ function renderCliffChart(carriers) {
     return `M ${pts.join(" L ")}`;
   };
 
-  // Highlight subtle yellow bands right before DHL 0.5 kg volume cliffs
+  // Soft pale-cobalt highlight bands right before DHL 0.5 kg cliffs
   const cliffVol = dhl.divisorCm3PerKg * dhl.stepKg;
   const bands = [];
   for (let n = 1; n * cliffVol < maxVol; n++) {
     const cx = sx(n * cliffVol);
-    bands.push(`<rect x="${(cx - 10).toFixed(1)}" y="24" width="12" height="102" fill="#FFF4B8"/>`);
+    bands.push(`<rect x="${(cx - 9).toFixed(1)}" y="24" width="11" height="100" fill="#D9E4F5" fill-opacity="0.65"/>`);
   }
 
   el.innerHTML = `<svg viewBox="0 0 720 156" class="chart-svg" role="img" aria-label="Volumetric billing cliff staircase chart">
     ${bands.join("")}
-    <line x1="56" y1="24" x2="56" y2="126" stroke="#0A0A0A" stroke-width="2"/>
-    <line x1="56" y1="126" x2="686" y2="126" stroke="#0A0A0A" stroke-width="2"/>
-    <line x1="56" y1="${sy(15)}" x2="686" y2="${sy(15)}" stroke="#0A0A0A" stroke-opacity="0.25" stroke-dasharray="3 3"/>
-    <line x1="56" y1="${sy(25)}" x2="686" y2="${sy(25)}" stroke="#0A0A0A" stroke-opacity="0.25" stroke-dasharray="3 3"/>
-    <path d="${stepPath(dhl)}" fill="none" stroke="#E12D1E" stroke-width="2.6"/>
-    <path d="${stepPath(ups)}" fill="none" stroke="#0A0A0A" stroke-width="2.2" stroke-dasharray="7 4"/>
-    <text x="50" y="129" text-anchor="end" font-family="Chivo Mono, monospace" font-size="9.5" font-weight="700" fill="#0A0A0A">$0</text>
-    <text x="50" y="${sy(15) + 3}" text-anchor="end" font-family="Chivo Mono, monospace" font-size="9.5" font-weight="700" fill="#0A0A0A">$15</text>
-    <text x="50" y="${sy(25) + 3}" text-anchor="end" font-family="Chivo Mono, monospace" font-size="9.5" font-weight="700" fill="#0A0A0A">$25</text>
-    <text x="370" y="146" text-anchor="middle" font-family="Chivo Mono, monospace" font-size="9.5" font-weight="700" fill="#0A0A0A">VOLUME 0 → 15,000 cm³ · RED: DHL (/${dhl.divisorCm3PerKg}) · BLACK DASH: UPS (/${ups.divisorCm3PerKg}) · YELLOW: CLIFF ZONES</text>
+    <line x1="52" y1="24" x2="52" y2="124" stroke="#9AA8C2" stroke-width="1"/>
+    <line x1="52" y1="124" x2="690" y2="124" stroke="#9AA8C2" stroke-width="1"/>
+    <line x1="52" y1="${sy(15)}" x2="690" y2="${sy(15)}" stroke="rgba(11,61,145,0.12)" stroke-dasharray="3 4"/>
+    <line x1="52" y1="${sy(25)}" x2="690" y2="${sy(25)}" stroke="rgba(11,61,145,0.12)" stroke-dasharray="3 4"/>
+    <path d="${stepPath(dhl)}" fill="none" stroke="#D14933" stroke-width="2.2" stroke-linejoin="round"/>
+    <path d="${stepPath(ups)}" fill="none" stroke="#0B3D91" stroke-width="2" stroke-dasharray="6 4" stroke-linejoin="round"/>
+    <text x="44" y="128" text-anchor="end" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" fill="#526079">$0</text>
+    <text x="44" y="${sy(15) + 4}" text-anchor="end" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" fill="#526079">$15</text>
+    <text x="44" y="${sy(25) + 4}" text-anchor="end" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" fill="#526079">$25</text>
+    <text x="371" y="146" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="#526079">Parcel volume (0 → 15,000 cm³) · Coral: DHL (/${dhl.divisorCm3PerKg}) · Cobalt dash: UPS (/${ups.divisorCm3PerKg}) · Shaded: cliff zones</text>
   </svg>`;
 }
 
@@ -80,12 +80,12 @@ async function renderTariffs() {
   ).join("");
   renderCliffChart(loaded.carriers);
   if (liveBadge) {
-    liveBadge.textContent = loaded.live ? "LIVE OVERRIDE ACTIVE" : "STANDARD DIVISORS";
+    liveBadge.textContent = loaded.live ? "Live override" : "Standard divisors";
   }
   if (status) {
     status.textContent = loaded.live
-      ? `LIVE OVERRIDE (${loaded.updatedAt.slice(0, 19)}Z) — Kardus Studio reads these divisors on its next call.`
-      : "Default public carrier divisors active. Edit and click PUBLISH DIVISORS to push live across origins.";
+      ? `Live override active (${loaded.updatedAt.slice(0, 19)}Z) — Kardus Studio reads these divisors on its next call.`
+      : "Default public carrier divisors active. Edit values and click Publish divisors to update across origins.";
   }
 }
 

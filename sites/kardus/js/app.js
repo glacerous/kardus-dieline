@@ -112,7 +112,7 @@ function render() {
   const snap = currentSnapshot();
   const mount2d = document.querySelector("#dieline-mount");
   if (mount2d) {
-    mount2d.innerHTML = generateFefcoSvg({ ...state, ghostDims: state.ghostDims, theme: "mat" }).svg;
+    mount2d.innerHTML = generateFefcoSvg({ ...state, ghostDims: state.ghostDims, theme: "studio" }).svg;
   }
 
   if (box3d) {

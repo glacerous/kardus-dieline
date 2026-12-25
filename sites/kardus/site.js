@@ -1,7 +1,7 @@
 import { App } from "./js/app.js";
 
 export class AssistantMount {
-  static GREETING = "Drop box dimensions or click a prompt to check mill rates, carrier cliffs, and update the cutting mat.";
+  static GREETING = "Share box dimensions or pick a quick action to check mill rates, carrier tiers, and update the dieline.";
 
   static DIALOGS = {
     commit_production_spec: {

@@ -3,255 +3,256 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Kardus Mill — Corrugated Board Swatch Book &amp; Rates</title>
+  <title>Kardus Mill — Corrugated Stock &amp; Rates</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Chivo+Mono:wght@400;600;700&family=Familjen+Grotesk:wght@400;500;600;700&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" />
   <style>
     :root {
-      --kraft: #C89E6E;
-      --kraft-dark: #A87C4D;
-      --kraft-deep: #7A4F28;
-      --stock: #FFFBF2;
-      --carbon: #F6EED9;
-      --ink: #1B2B22;
-      --muted: #51463A;
-      --rule: #CBBBA0;
-      --stamp: #C63D1F;
-      --ok: #1B4332;
-      --ns-primary: #1B2B22;
-      --ns-accent: #C63D1F;
-      --ns-bg: #F6EED9;
-      --ns-panelbg: #F6EED9;
-      --ns-fg: #1B2B22;
-      --ns-muted: #51463A;
-      --ns-border: #CBBBA0;
+      --bg: #FAFBF9;
+      --ink: #161A17;
+      --muted: #5F6862;
+      --sage: #586C56;
+      --sage-bot: #3E4F3D;
+      --line: rgba(22, 26, 23, 0.09);
+      --line-strong: rgba(22, 26, 23, 0.22);
+      --ok-ink: #1F5E3F;
+      --ns-primary: #475946;
+      --ns-accent: #475946;
+      --ns-bg: transparent;
+      --ns-panelbg: transparent;
+      --ns-fg: #161A17;
+      --ns-muted: #5F6862;
+      --ns-border: rgba(22, 26, 23, 0.09);
       --ns-msgbg: transparent;
-      --ns-user-bg: #1B2B22;
-      --ns-user-fg: #FFFBF2;
-      --ns-radius: 0px;
-      --ns-font: "Familjen Grotesk", sans-serif;
+      --ns-user-bg: #3E4F3D;
+      --ns-user-fg: #FFFFFF;
+      --ns-radius: 10px;
+      --ns-font: "Plus Jakarta Sans", system-ui, sans-serif;
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
+      background: var(--bg);
       color: var(--ink);
-      font-family: "Familjen Grotesk", sans-serif;
-      background-color: var(--kraft);
-      background-image:
-        repeating-linear-gradient(90deg, rgba(122, 79, 40, 0.08) 0 2px, transparent 2px 10px),
-        repeating-linear-gradient(0deg, rgba(255, 251, 242, 0.06) 0 1px, transparent 1px 4px);
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
     }
+    button, input { font-family: inherit; }
+
+    /* Full-bleed open navbar */
     .topbar {
-      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
-      padding: 0 20px; min-height: 52px; background: var(--ink); color: var(--stock);
-      border-bottom: 3px solid var(--kraft-deep);
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      padding: 0 36px; height: 56px; background: var(--bg);
+      max-width: 1440px; margin: 0 auto;
     }
-    .brand { display: flex; align-items: baseline; gap: 12px; }
-    .brand h1 { font-family: "Archivo Black", sans-serif; font-size: 20px; margin: 0; letter-spacing: 0.02em; color: var(--stock); }
-    .brand span { font-family: "Chivo Mono", monospace; font-size: 11px; color: #DFC7A0; }
-    nav { display: flex; gap: 8px; }
+    .brand h1 { font-size: 17px; font-weight: 700; margin: 0; letter-spacing: -0.03em; color: var(--ink); }
+    nav { display: flex; gap: 18px; }
     nav a {
-      font-family: "Chivo Mono", monospace; font-size: 11px; font-weight: 600; text-decoration: none;
-      color: var(--stock); border: 1.5px solid #496654; padding: 5px 10px; background: transparent;
+      font-size: 13px; font-weight: 500; text-decoration: none; color: var(--muted);
+      transition: color 150ms ease;
     }
-    nav a:hover { border-color: var(--kraft); color: var(--kraft); }
+    nav a:hover { color: var(--ink); }
 
-    main {
-      display: grid;
-      grid-template-columns: minmax(0, 1.55fr) minmax(330px, 390px);
-      gap: 20px;
-      padding: 20px;
-      max-width: 1460px;
+    /* Full-bleed open hero band — zero border, zero box, seamless strata art */
+    .hero-band {
+      width: 100%;
+      border-bottom: 1px solid var(--line);
+      background-color: var(--bg);
+    }
+    .hero-inner {
+      max-width: 1440px;
       margin: 0 auto;
-      align-items: start;
-    }
-
-    /* Heavy paper Mill Spec Sheet */
-    .spec-sheet {
-      background: var(--stock);
-      border: 2px solid var(--ink);
-      box-shadow: 6px 6px 0 var(--ink);
+      min-height: 176px;
+      padding: 18px 36px 26px;
       display: flex;
       flex-direction: column;
+      justify-content: center;
+      gap: 8px;
+      background-image:
+        linear-gradient(180deg, #FAFBF9 0%, rgba(250, 251, 249, 0) 32%),
+        linear-gradient(90deg, #FAFBF9 0%, #FAFBF9 58%, rgba(250, 251, 249, 0.85) 70%, rgba(250, 251, 249, 0) 84%),
+        url("./assets/mill-strata.webp");
+      background-repeat: no-repeat;
+      background-position: left top, left top, right 82%;
+      background-size: 100% 100%, 100% 100%, contain;
     }
-    .sheet-head {
-      display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap;
-      padding: 16px 20px 12px;
-      border-bottom: 2.5px solid var(--ink);
+    .hero-inner h2 {
+      font-family: "Instrument Serif", Georgia, serif;
+      font-size: 44px;
+      font-weight: 400;
+      line-height: 1.04;
+      margin: 0;
+      letter-spacing: -0.01em;
+      color: var(--ink);
     }
-    .sheet-head h2 { font-family: "Archivo Black", sans-serif; font-size: 16px; margin: 0 0 2px; color: var(--ink); }
-    .sheet-head p { margin: 0; font-size: 13px; color: var(--muted); }
-    .stamp-badge {
-      font-family: "Chivo Mono", monospace;
-      font-size: 10.5px;
-      font-weight: 700;
-      padding: 4px 9px;
-      border: 2px solid var(--ok);
-      color: var(--ok);
-      transform: rotate(-3deg);
-      background: rgba(27, 67, 50, 0.06);
-      letter-spacing: 0.04em;
-    }
-    .stamp-badge.live {
-      border-color: var(--stamp);
-      color: var(--stamp);
-      background: rgba(198, 61, 31, 0.08);
+    .hero-inner h2 em { font-style: italic; color: var(--sage); }
+    .hero-meta { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; font-size: 13px; color: var(--muted); }
+    .status-text { font-size: 12px; font-weight: 600; color: var(--sage); }
+    .status-text.live { color: var(--ok-ink); }
+
+    /* Flat open 2-column workspace separated by ONE vertical hairline */
+    main {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(320px, 380px);
+      max-width: 1440px;
+      margin: 0 auto;
+      min-height: calc(100vh - 232px);
     }
 
-    /* 3 Interactive Physical Flute Swatch Cards */
+    .col-main {
+      padding: 24px 36px 32px;
+      border-right: 1px solid var(--line);
+      min-width: 0;
+    }
+
+    /* Flat borderless flute selector row */
     .swatch-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 12px;
-      padding: 16px 20px;
-      background: #F4ECDC;
-      border-bottom: 2px solid var(--ink);
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--line);
     }
     .swatch-card {
       text-align: left;
-      background: var(--stock);
-      border: 2px solid var(--ink);
-      padding: 10px 11px 11px;
+      background: transparent;
+      border: 0;
+      border-right: 1px solid var(--line);
+      border-bottom: 2px solid transparent;
+      padding: 6px 20px 14px;
       cursor: pointer;
       display: flex;
       flex-direction: column;
       gap: 7px;
-      box-shadow: 3px 3px 0 rgba(27, 43, 34, 0.2);
-      transition: transform 120ms ease, box-shadow 120ms ease;
+      transition: border-color 150ms ease;
     }
-    .swatch-card:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--ink); }
-    .swatch-card.selected { border-color: var(--stamp); box-shadow: 4px 4px 0 var(--stamp); background: #FFF8EE; }
+    .swatch-card:first-child { padding-left: 0; }
+    .swatch-card:last-child { border-right: 0; padding-right: 0; }
+    .swatch-card.selected { border-bottom-color: var(--sage-bot); }
     .swatch-top { display: flex; justify-content: space-between; align-items: baseline; }
-    .swatch-grade { font-family: "Archivo Black", sans-serif; font-size: 14px; color: var(--ink); }
-    .swatch-caliper { font-family: "Chivo Mono", monospace; font-size: 10.5px; font-weight: 700; color: var(--kraft-deep); }
-    .swatch-svg { width: 100%; height: 48px; display: block; background: #FAF3E6; border: 1px solid var(--rule); }
-    .swatch-meta { font-family: "Chivo Mono", monospace; font-size: 10px; color: var(--muted); }
-    .swatch-quote { font-family: "Chivo Mono", monospace; font-size: 12px; font-weight: 700; color: var(--ok); padding-top: 4px; border-top: 1px dashed var(--rule); }
+    .swatch-grade { font-size: 14px; font-weight: 700; color: var(--ink); letter-spacing: -0.02em; }
+    .swatch-caliper { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .swatch-svg { width: 100%; height: 42px; display: block; background: transparent; }
+    .swatch-meta { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .swatch-quote { font-size: 12.5px; font-weight: 600; color: var(--sage-bot); font-variant-numeric: tabular-nums; }
 
-    /* Factory Price Ledger */
-    .ledger { padding: 16px 20px 18px; }
-    .ledger h3 { font-family: "Archivo Black", sans-serif; font-size: 13px; margin: 0 0 10px; color: var(--ink); letter-spacing: 0.02em; }
-    table { width: 100%; border-collapse: collapse; font-family: "Chivo Mono", monospace; font-size: 12.5px; font-variant-numeric: tabular-nums; }
-    th, td { text-align: left; padding: 9px 8px; border-bottom: 1px solid var(--rule); }
-    th { font-size: 10px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); border-bottom: 2.5px solid var(--ink); }
-    tbody tr.selected { background: #FFF2E5; }
+    /* Flat borderless price schedule */
+    .ledger { padding-top: 22px; }
+    .ledger h3 { font-size: 14px; font-weight: 600; margin: 0 0 12px; letter-spacing: -0.02em; color: var(--ink); }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+    th, td { text-align: left; padding: 11px 6px; border-bottom: 1px solid var(--line); }
+    th { font-size: 11px; font-weight: 600; color: var(--muted); }
+    tbody tr.selected { background: rgba(88, 108, 86, 0.05); }
     td input {
-      width: 84px; padding: 5px 6px; border: 1.5px solid var(--ink); background: #FFFFFF;
-      color: var(--ink); font-family: "Chivo Mono", monospace; font-size: 12.5px; font-weight: 600; font-variant-numeric: tabular-nums;
+      width: 78px; padding: 4px 2px; border: 0; border-bottom: 1.5px solid var(--line-strong); border-radius: 0;
+      background: transparent; color: var(--ink); font-size: 13.5px; font-weight: 600; font-variant-numeric: tabular-nums;
     }
-    td input:focus { outline: none; border-color: var(--stamp); }
-    .actions { display: flex; gap: 10px; margin-top: 14px; align-items: center; flex-wrap: wrap; }
+    td input:focus { outline: none; border-bottom-color: var(--sage-bot); }
+    .actions { display: flex; gap: 14px; margin-top: 18px; align-items: center; flex-wrap: wrap; }
     .btn-primary {
-      font-family: "Chivo Mono", monospace; font-size: 11.5px; font-weight: 700;
-      padding: 7px 14px; border: 2px solid var(--ink); background: var(--stamp); color: var(--stock);
-      box-shadow: 3px 3px 0 var(--ink); cursor: pointer;
+      font-size: 12.5px; font-weight: 600; padding: 8px 18px;
+      border: 0; border-radius: 8px;
+      background: linear-gradient(180deg, var(--sage) 0%, var(--sage-bot) 100%);
+      color: #FFFFFF; cursor: pointer;
     }
-    .btn-primary:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+    .btn-primary:hover { filter: brightness(1.06); }
     .btn-ghost {
-      font-family: "Chivo Mono", monospace; font-size: 11.5px; font-weight: 600;
-      padding: 7px 12px; border: 1.5px solid var(--ink); background: transparent; color: var(--ink); cursor: pointer;
+      font-size: 12.5px; font-weight: 500; padding: 8px 4px;
+      border: 0; background: transparent; color: var(--muted); cursor: pointer;
     }
-    .btn-ghost:hover { background: #F4ECDC; }
-    #rule-status { font-family: "Chivo Mono", monospace; font-size: 11px; color: var(--muted); margin: 12px 0 0; }
+    .btn-ghost:hover { color: var(--ink); }
+    #rule-status { font-size: 12px; color: var(--muted); margin: 12px 0 0; }
 
-    /* Carbon-Copy Sales Pad (Right Pane) */
+    /* Seamless container-free Agent column */
     .assistant-pane {
-      background: var(--carbon);
-      border: 2px solid var(--ink);
-      border-top: 3px dashed var(--kraft-deep);
-      box-shadow: 6px 6px 0 var(--ink);
-      padding: 14px 14px 12px;
+      padding: 20px 32px 24px 28px;
       display: flex;
       flex-direction: column;
       gap: 6px;
+      min-width: 0;
     }
-    .aside-head { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 2px solid var(--ink); padding-bottom: 6px; }
-    .aside-head h2 { font-family: "Archivo Black", sans-serif; font-size: 15px; margin: 0; color: var(--ink); }
-    .desk-note { font-family: "Chivo Mono", monospace; font-size: 10px; color: var(--kraft-deep); font-weight: 700; }
-    #assistant-status { font-size: 11.5px; color: var(--muted); margin: 0; }
+    #assistant-status { font-size: 11.5px; color: var(--muted); margin: 0 0 2px; }
 
-    /* Official WWAW runtime reskin — ZERO border-left anywhere */
-    #agent-app { display: flex; flex-direction: column; gap: 6px; font-family: "Familjen Grotesk", sans-serif; }
-    #agent-app .ns-header { border-bottom: 1.5px solid var(--rule) !important; padding: 3px 0 5px !important; }
-    #agent-app .ns-title { font-family: "Familjen Grotesk", sans-serif !important; font-size: 13px !important; font-weight: 700 !important; }
-    #agent-app .ns-llmbadge, #agent-app .ns-llmbadge.pending, #agent-app .ns-llmbadge.real, #agent-app .ns-llmbadge.mock {
-      background: transparent !important; color: var(--muted) !important; border: 1px solid var(--rule) !important;
-      border-radius: 0 !important; font-family: "Chivo Mono", monospace !important; font-size: 9px !important;
-      padding: 2px 5px !important;
+    /* Strip ALL nested borders/boxes inside official WWAW runtime */
+    #agent-app { display: flex; flex-direction: column; gap: 8px; font-family: "Plus Jakarta Sans", system-ui, sans-serif; }
+    #agent-app .ns-header { border-bottom: 1px solid var(--line) !important; padding: 0 0 8px !important; gap: 6px !important; }
+    #agent-app .ns-title { font-family: "Plus Jakarta Sans", system-ui, sans-serif !important; font-size: 14px !important; font-weight: 600 !important; letter-spacing: -0.02em !important; }
+    #agent-app .ns-llmbadge, #agent-app .ns-llmbadge.pending, #agent-app .ns-llmbadge.real, #agent-app .ns-llmbadge.mock, #agent-app .ns-devtoggle {
+      border: 0 !important; background: transparent !important; padding: 2px 4px !important;
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif !important; font-size: 10.5px !important; font-weight: 500 !important; color: var(--muted) !important;
     }
-    #agent-app .ns-llmbadge.real { border-color: var(--ok) !important; color: var(--ok) !important; }
-    #agent-app .ns-devtoggle { border-radius: 0 !important; font-family: "Chivo Mono", monospace !important; font-size: 9.5px !important; background: var(--stock) !important; border: 1px solid var(--rule) !important; }
+    #agent-app .ns-llmbadge.real { color: var(--ok-ink) !important; font-weight: 600 !important; }
     #agent-app [data-ns-slot="chat"] > .ns-chat {
-      min-height: 290px !important; max-height: 410px !important;
-      border: 1.5px solid var(--ink) !important; border-radius: 0 !important; background: var(--stock) !important;
+      min-height: 260px !important; max-height: 390px !important;
+      border: 0 !important; border-radius: 0 !important; background: transparent !important;
     }
-    #agent-app #ns-msgs { background: var(--stock) !important; padding: 9px !important; gap: 7px !important; }
-    #agent-app .ns-msg { border-radius: 0 !important; border-left: 0 !important; font-size: 12.5px !important; max-width: 100% !important; }
-    #agent-app .ns-msg.bot {
-      width: 100% !important; background: transparent !important; color: var(--ink) !important;
-      border: 0 !important; border-bottom: 1px dashed var(--rule) !important; padding: 4px 0 8px !important;
-    }
-    #agent-app .ns-msg.user { background: var(--ink) !important; color: var(--stock) !important; border: 0 !important; padding: 6px 9px !important; max-width: 90% !important; }
-    #agent-app .ns-inputbar { border-top: 1.5px solid var(--ink) !important; background: var(--carbon) !important; padding: 7px !important; }
-    #agent-app #ns-input { border-radius: 0 !important; border: 1.5px solid var(--ink) !important; background: #FFFFFF !important; font-size: 12px !important; }
-    #agent-app #ns-send { border-radius: 0 !important; background: var(--ink) !important; color: var(--stock) !important; font-family: "Chivo Mono", monospace !important; font-size: 11px !important; font-weight: 700 !important; }
-    #agent-app .ns-agents { border-radius: 0 !important; background: var(--stock) !important; border: 1px solid var(--rule) !important; padding: 7px !important; }
-    #agent-app .ns-anode { border-radius: 0 !important; background: var(--carbon) !important; border: 1px solid var(--rule) !important; padding: 5px 7px !important; }
+    #agent-app #ns-msgs { background: transparent !important; padding: 10px 0 !important; gap: 8px !important; }
+    #agent-app .ns-msg { border: 0 !important; border-left: 0 !important; font-size: 13px !important; line-height: 1.5 !important; }
+    #agent-app .ns-msg.bot { background: transparent !important; color: var(--ink) !important; padding: 4px 0 !important; max-width: 100% !important; border-radius: 0 !important; }
+    #agent-app .ns-msg.user { background: var(--sage-bot) !important; color: #FFFFFF !important; padding: 7px 12px !important; border-radius: 14px !important; max-width: 88% !important; }
+    #agent-app .ns-inputbar { border-top: 1px solid var(--line) !important; background: transparent !important; padding: 10px 0 4px !important; gap: 6px !important; }
+    #agent-app #ns-input { border: 1px solid var(--line-strong) !important; border-radius: 8px !important; background: #FFFFFF !important; font-size: 12.5px !important; padding: 7px 10px !important; }
+    #agent-app #ns-send { border: 0 !important; border-radius: 8px !important; background: linear-gradient(180deg, var(--sage) 0%, var(--sage-bot) 100%) !important; color: #FFFFFF !important; font-family: "Plus Jakarta Sans", system-ui, sans-serif !important; font-size: 12px !important; font-weight: 600 !important; padding: 7px 14px !important; }
+    #agent-app .ns-clear { border: 0 !important; background: transparent !important; color: var(--muted) !important; font-size: 11.5px !important; padding: 4px 6px !important; }
+    #agent-app .ns-agents { border: 0 !important; border-top: 1px solid var(--line) !important; border-radius: 0 !important; background: transparent !important; padding: 12px 0 0 !important; gap: 4px !important; }
+    #agent-app .ns-agents h3 { font-family: "Plus Jakarta Sans", system-ui, sans-serif !important; font-size: 10.5px !important; font-weight: 600 !important; letter-spacing: 0.03em !important; color: var(--muted) !important; }
+    #agent-app .ns-anode { border: 0 !important; border-radius: 0 !important; background: transparent !important; padding: 5px 0 !important; }
     #agent-app .ns-aicon { display: none !important; }
-    #agent-app .ns-settings summary { font-family: "Chivo Mono", monospace !important; font-size: 10px !important; }
+    #agent-app .ns-settings { border-top: 1px solid var(--line) !important; }
+    #agent-app .ns-settings summary { font-family: "Plus Jakarta Sans", system-ui, sans-serif !important; font-size: 11px !important; padding: 6px 0 !important; }
 
-    @media (prefers-reduced-motion: reduce) { .swatch-card { transition: none; } }
     @media (max-width: 960px) {
-      main { grid-template-columns: 1fr; padding: 14px; }
+      .topbar, .hero-inner, .col-main, .assistant-pane { padding-left: 20px; padding-right: 20px; }
+      main { grid-template-columns: 1fr; }
+      .col-main { border-right: 0; border-bottom: 1px solid var(--line); }
       .swatch-grid { grid-template-columns: 1fr; }
+      .swatch-card { border-right: 0; border-bottom: 1px solid var(--line); padding: 12px 0; }
+      .hero-inner h2 { font-size: 34px; }
     }
   </style>
-  <script type="module" src="./js/app.js"></script>
-  <script type="module" src="./site.js"></script>
+  <script type="module" src="./js/app.js?v=4"></script>
+  <script type="module" src="./site.js?v=4"></script>
 </head>
 <body>
   <header class="topbar">
     <div class="brand">
-      <h1>KARDUS MILL</h1>
-      <span>Corrugated board swatch book &amp; MOQ sheet</span>
+      <h1>Kardus Mill</h1>
     </div>
     <nav>
-      <a href="https://kardus.azzaky.web.id/">← Studio</a>
-      <a href="https://carrier.azzaky.web.id/">Carrier Rates ↗</a>
+      <a href="https://kardus.azzaky.web.id/">Studio</a>
+      <a href="https://carrier.azzaky.web.id/">Carrier rates</a>
     </nav>
   </header>
-  <main>
-    <section class="spec-sheet">
-      <div class="sheet-head">
-        <div>
-          <h2>Corrugated Flute Swatches</h2>
-          <p>Select a board sample to inspect caliper profile and edit live mill rates read by Kardus Studio.</p>
-        </div>
-        <div id="mill-stamp" class="stamp-badge">STANDARD MILL RATES</div>
-      </div>
 
+  <section class="hero-band">
+    <div class="hero-inner">
+      <h2>Corrugated stock, <em>priced at the mill.</em></h2>
+      <div class="hero-meta">
+        <span>Compare E, B, and C flute profiles and publish live rates read across origins by Kardus Studio.</span>
+        <span id="mill-stamp" class="status-text">Standard rates</span>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <div class="col-main">
       <div id="flute-swatches" class="swatch-grid"></div>
 
-      <div class="ledger">
-        <h3>Factory Price Ledger</h3>
+      <section class="ledger">
+        <h3>Board rate schedule</h3>
         <table>
           <thead><tr><th>Flute</th><th>Strength</th><th>Kerf</th><th>Rate ($/m²)</th><th>MOQ</th></tr></thead>
           <tbody id="mill-tbody"></tbody>
         </table>
         <div class="actions">
-          <button id="btn-save-mill" type="button" class="btn-primary">Publish Mill Rules</button>
-          <button id="btn-reset-mill" type="button" class="btn-ghost">Reset Defaults</button>
+          <button id="btn-save-mill" type="button" class="btn-primary">Publish rules</button>
+          <button id="btn-reset-mill" type="button" class="btn-ghost">Reset defaults</button>
         </div>
         <p id="rule-status">Loading mill rules...</p>
-      </div>
-    </section>
+      </section>
+    </div>
 
     <aside id="assistant" class="assistant-pane">
-      <div class="aside-head">
-        <h2>Mill Sales Desk</h2>
-        <span class="desk-note">NO KEY NEEDED</span>
-      </div>
-      <p id="assistant-status" role="status">Connecting mill desk...</p>
+      <p id="assistant-status" role="status">Connecting mill assistant...</p>
       <div id="agent-app">
         <div data-ns-slot="header"></div>
         <div data-ns-slot="chat"></div>
