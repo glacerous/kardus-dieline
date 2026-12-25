@@ -82,7 +82,7 @@ describe("fefco-dieline-core", () => {
     assert.ok(studio.svg.includes('data-theme="studio"'));
     assert.ok(studio.svg.includes('stroke="#1C241E"'));
     assert.ok(studio.svg.includes('stroke="#2B5EA7"'));
-    assert.ok(studio.svg.includes("Plus Jakarta Sans"));
+    assert.ok(studio.svg.includes("BDO Grotesk"));
   });
 
   it("runs 25-SKU benchmark with 100% valid geometry and sub-20ms median latency", () => {

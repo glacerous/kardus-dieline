@@ -1,3 +1,32 @@
+@font-face {
+  font-family: "BDO Grotesk";
+  src: url("./fonts/BDOGrotesk-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "BDO Grotesk";
+  src: url("./fonts/BDOGrotesk-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "BDO Grotesk";
+  src: url("./fonts/BDOGrotesk-DemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "BDO Grotesk";
+  src: url("./fonts/BDOGrotesk-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   --bg: #FAFBF9;
   --stage: #F2F3EF;
@@ -28,7 +57,7 @@
   --ns-user-bg: #3E4F3D;
   --ns-user-fg: #FFFFFF;
   --ns-radius: 10px;
-  --ns-font: "Plus Jakarta Sans", system-ui, sans-serif;
+  --ns-font: "BDO Grotesk", system-ui, sans-serif;
 }
 
 * { box-sizing: border-box; }
@@ -37,7 +66,7 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--ink);
-  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  font-family: "BDO Grotesk", system-ui, sans-serif;
   line-height: 1.4;
   -webkit-font-smoothing: antialiased;
 }
@@ -59,10 +88,10 @@ button, select, input, textarea { font-family: inherit; }
 
 .brand { display: flex; align-items: center; gap: 8px; }
 .brand h1 {
-  font-size: 18px;
+  font-size: 19px;
   font-weight: 700;
   margin: 0;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.045em;
   color: var(--ink);
 }
 
@@ -480,13 +509,13 @@ button, select, input, textarea { font-family: inherit; }
 #commit-log { font-size: 11px; color: var(--ok); min-height: 2px; word-break: break-all; }
 
 /* Official WWAW runtime reskin — ZERO nested boxes, ZERO borders, ZERO monospace */
-#agent-app { display: flex; flex-direction: column; gap: 8px; font-family: "Plus Jakarta Sans", system-ui, sans-serif; color: var(--ink); }
+#agent-app { display: flex; flex-direction: column; gap: 8px; font-family: "BDO Grotesk", system-ui, sans-serif; color: var(--ink); }
 #agent-app .ns-header {
   border-bottom: 1px solid var(--line) !important;
   padding: 0 0 8px !important;
   gap: 6px !important;
 }
-#agent-app .ns-title { font-family: "Plus Jakarta Sans", system-ui, sans-serif !important; font-size: 13.5px !important; font-weight: 600 !important; letter-spacing: -0.02em !important; }
+#agent-app .ns-title { font-family: "BDO Grotesk", system-ui, sans-serif !important; font-size: 13.5px !important; font-weight: 600 !important; letter-spacing: -0.02em !important; }
 #agent-app .ns-llmbadge,
 #agent-app .ns-llmbadge.pending,
 #agent-app .ns-llmbadge.real,
@@ -497,7 +526,7 @@ button, select, input, textarea { font-family: inherit; }
   color: var(--muted) !important;
   border: 0 !important;
   border-radius: 0 !important;
-  font-family: "Plus Jakarta Sans", system-ui, sans-serif !important;
+  font-family: "BDO Grotesk", system-ui, sans-serif !important;
   font-size: 10.5px !important;
   font-weight: 500 !important;
   padding: 2px 4px !important;
@@ -538,7 +567,7 @@ button, select, input, textarea { font-family: inherit; }
   color: #FFFFFF !important;
   border: 0 !important;
   border-radius: 8px !important;
-  font-family: "Plus Jakarta Sans", system-ui, sans-serif !important;
+  font-family: "BDO Grotesk", system-ui, sans-serif !important;
   font-size: 12px !important;
   font-weight: 600 !important;
   padding: 7px 13px !important;
@@ -552,7 +581,7 @@ button, select, input, textarea { font-family: inherit; }
   padding: 12px 0 0 !important;
   gap: 4px !important;
 }
-#agent-app .ns-agents h3 { font-family: "Plus Jakarta Sans", system-ui, sans-serif !important; font-size: 10.5px !important; font-weight: 600 !important; letter-spacing: 0.03em !important; color: var(--muted) !important; }
+#agent-app .ns-agents h3 { font-family: "BDO Grotesk", system-ui, sans-serif !important; font-size: 10.5px !important; font-weight: 600 !important; letter-spacing: 0.03em !important; color: var(--muted) !important; }
 #agent-app .ns-anode {
   border: 0 !important;
   border-radius: 0 !important;
@@ -563,7 +592,7 @@ button, select, input, textarea { font-family: inherit; }
 #agent-app .ns-aname { font-size: 12px !important; font-weight: 600 !important; }
 #agent-app .ns-arole, #agent-app .ns-aaddr { font-size: 10.5px !important; color: var(--muted) !important; }
 #agent-app .ns-settings { border-top: 1px solid var(--line) !important; font-size: 11.5px !important; }
-#agent-app .ns-settings summary { font-family: "Plus Jakarta Sans", system-ui, sans-serif !important; font-size: 11px !important; padding: 6px 0 !important; color: var(--muted) !important; }
+#agent-app .ns-settings summary { font-family: "BDO Grotesk", system-ui, sans-serif !important; font-size: 11px !important; padding: 6px 0 !important; color: var(--muted) !important; }
 #agent-app .ns-settings-body button { border-radius: 8px !important; background: var(--accent) !important; color: #FFFFFF !important; }
 #agent-app .ns-consent { border-radius: 10px !important; border: 1px solid rgba(184, 74, 50, 0.35) !important; background: var(--alert-bg) !important; }
 

@@ -408,7 +408,7 @@ export function generateFefcoSvg(spec) {
   const pathD = g.cutPts.map(([x, y], i) => `${i === 0 ? "M" : "L"} ${x} ${y}`).join(" ") + " Z";
   const vbW = g.sheetW + g.pad * 2 + 16;
   const vbH = g.sheetH + g.pad * 2 + 40;
-  const svgFont = isStudio ? "Plus Jakarta Sans, system-ui, sans-serif" : "Chivo Mono, ui-monospace, monospace";
+  const svgFont = isStudio ? "BDO Grotesk, system-ui, sans-serif" : "Chivo Mono, ui-monospace, monospace";
 
   const p = isMat
     ? {

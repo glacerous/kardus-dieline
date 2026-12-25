@@ -5,8 +5,8 @@
 
 const IMPRINT_SVG = (dimsText, style) => `
 <svg viewBox="0 0 120 38" class="box3d-stencil" aria-hidden="true">
-  <text x="4" y="15" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="9.5" font-weight="600" fill="#5A4028" opacity="0.62" letter-spacing="-0.01em">Kardus ${style}</text>
-  <text x="4" y="28" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="7.5" font-weight="500" fill="#5A4028" opacity="0.52">${dimsText}</text>
+  <text x="4" y="15" font-family="BDO Grotesk, system-ui, sans-serif" font-size="9.5" font-weight="600" fill="#5A4028" opacity="0.62" letter-spacing="-0.01em">Kardus ${style}</text>
+  <text x="4" y="28" font-family="BDO Grotesk, system-ui, sans-serif" font-size="7.5" font-weight="500" fill="#5A4028" opacity="0.52">${dimsText}</text>
   <g transform="translate(96,10)" stroke="#5A4028" stroke-width="1.2" fill="none" opacity="0.48" stroke-linecap="round" stroke-linejoin="round">
     <path d="M3,12 V2 M0.5,4.5 L3,2 L5.5,4.5"/>
     <path d="M10,12 V2 M7.5,4.5 L10,2 L12.5,4.5"/>

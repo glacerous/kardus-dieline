@@ -1,5 +1,5 @@
 import { evaluateDimCliff, loadCarrierTariffs, resetCarrierOverrides, saveCarrierOverrides } from "./carrier-data.js";
-import { renderCarrierHero } from "./carrier-art.js";
+import { renderCarrierHero } from "./carrier-art.js?v=2";
 
 export class App {
   static page = {
@@ -57,10 +57,10 @@ function renderCliffChart(carriers) {
     <line x1="52" y1="${sy(25)}" x2="690" y2="${sy(25)}" stroke="rgba(11,61,145,0.12)" stroke-dasharray="3 4"/>
     <path d="${stepPath(dhl)}" fill="none" stroke="#D14933" stroke-width="2.2" stroke-linejoin="round"/>
     <path d="${stepPath(ups)}" fill="none" stroke="#0B3D91" stroke-width="2" stroke-dasharray="6 4" stroke-linejoin="round"/>
-    <text x="44" y="128" text-anchor="end" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" fill="#526079">$0</text>
-    <text x="44" y="${sy(15) + 4}" text-anchor="end" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" fill="#526079">$15</text>
-    <text x="44" y="${sy(25) + 4}" text-anchor="end" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" fill="#526079">$25</text>
-    <text x="371" y="146" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="#526079">Parcel volume (0 → 15,000 cm³) · Coral: DHL (/${dhl.divisorCm3PerKg}) · Cobalt dash: UPS (/${ups.divisorCm3PerKg}) · Shaded: cliff zones</text>
+    <text x="44" y="128" text-anchor="end" font-family="BDO Grotesk, system-ui, sans-serif" font-size="10.5" fill="#526079">$0</text>
+    <text x="44" y="${sy(15) + 4}" text-anchor="end" font-family="BDO Grotesk, system-ui, sans-serif" font-size="10.5" fill="#526079">$15</text>
+    <text x="44" y="${sy(25) + 4}" text-anchor="end" font-family="BDO Grotesk, system-ui, sans-serif" font-size="10.5" fill="#526079">$25</text>
+    <text x="371" y="146" text-anchor="middle" font-family="BDO Grotesk, system-ui, sans-serif" font-size="11" fill="#526079">Parcel volume (0 → 15,000 cm³) · Coral: DHL (/${dhl.divisorCm3PerKg}) · Cobalt dash: UPS (/${ups.divisorCm3PerKg}) · Shaded: cliff zones</text>
   </svg>`;
 }
 

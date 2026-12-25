@@ -131,9 +131,9 @@ export function renderCarrierHero(canvas, dhlDivisor = 5000) {
     for (let c = 0; c < cols; c++) {
       const nx = c / cols;
       // Smooth diagonal bias: keep left headline + subtitle solidly deep royal cobalt (#0B3D91)
-      const leftProtect = Math.max(0, 1 - nx / 0.56);
-      const startY = 0.36 + leftProtect * 0.52;
-      const span = 0.52 - leftProtect * 0.30;
+      const leftProtect = Math.max(0, 1 - nx / 0.62);
+      const startY = 0.36 + leftProtect * 0.58;
+      const span = 0.50 - leftProtect * 0.28;
       const density = 1 - Math.max(0, Math.min(1, (ny - startY) / span));
       if (density >= 0.99) {
         ctx.fillRect(c * cell, r * cell, cell, cell);
