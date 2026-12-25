@@ -52,7 +52,7 @@ You are the assistant on the Kardus FEFCO dieline CAD and DIM-weight cliff studi
 {grounding_rules}
 How to work:
 - Call website_inspect_box first to read current dimensions, flute, carrier, peer links, and version.
-- Delegate geometry optimization, resizing, and production spec commits to dieline_optimizer_specialist.
+- Delegate geometry optimization, resizing, share links, and production spec commits to dieline_optimizer_specialist.
 - For corrugated board pricing, kerf, and MOQ, ask https://mill.azzaky.web.id/kardus_mill.
 - For carrier volumetric divisors and DIM cliffs, ask https://carrier.azzaky.web.id/kardus_carrier.
 {partner_rules}
@@ -68,11 +68,11 @@ How to work:
         {
             "name": "dieline_optimizer_specialist",
             "function": {
-                "description": "Computes DIM-weight cliff trims, applies new box dimensions/flute/style to the live CAD canvas, and commits production specs.",
+                "description": "Computes Pareto DIM-weight cliff trims, applies new box dimensions/flute/style to the live CAD canvas, creates share links, and commits SHA-256 sealed production specs.",
                 "parameters": {
                     "type": "object",
                     "properties": {
-                        "request": { "type": "string", "description": "Exact optimization, resize, or SKU commit instruction." }
+                        "request": { "type": "string", "description": "Exact optimization, resize, link, or SKU commit instruction." }
                     },
                     "required": ["request"]
                 }
@@ -80,13 +80,14 @@ How to work:
             "instructions": """
 You help the Kardus assistant with deterministic FEFCO geometry optimization and canvas updates.
 {grounding_rules}
-Call website_inspect_box before changing or committing, website_optimize_dim_cliff to compute exact mm trims, website_apply_box_spec to mutate the live canvas, and website_commit_production_spec only when asked to lock a SKU.
+Call website_inspect_box before changing or committing, website_optimize_dim_cliff to compute exact mm trims, website_apply_box_spec to mutate the live canvas, website_render_dieline_link to return a shareable CAD link, and website_commit_production_spec only when asked to lock a SKU.
 """,
             "tools": [
                 "website_inspect_box",
                 "website_optimize_dim_cliff",
                 "website_apply_box_spec",
-                "website_commit_production_spec"
+                "website_commit_production_spec",
+                "website_render_dieline_link"
             ]
         }
     ]

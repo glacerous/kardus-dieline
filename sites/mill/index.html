@@ -16,6 +16,10 @@
     .card { background:var(--surface); border:1px solid var(--border); padding:16px; }
     table { width:100%; border-collapse:collapse; font-family:"IBM Plex Mono",monospace; font-size:13px; font-variant-numeric:tabular-nums; }
     th, td { text-align:left; padding:8px; border-bottom:1px solid var(--border); }
+    .actions { display:flex; gap:8px; margin-top:12px; align-items:center; flex-wrap:wrap; }
+    button { font-family:inherit; font-size:13px; padding:6px 12px; border:1px solid var(--border); background:var(--surface); cursor:pointer; }
+    .primary { background:var(--accent); color:#FCFBF7; border-color:var(--accent); font-weight:600; }
+    #rule-status { font-size:12px; color:var(--muted); margin:10px 0 0; }
     #assistant-status { font-size:12px; color:var(--muted); margin:6px 0; }
     @media (max-width:900px) { main { grid-template-columns:1fr; } }
   </style>
@@ -24,13 +28,18 @@
 </head>
 <body>
   <h1>Kardus Mill</h1>
-  <p class="sub">Independent corrugated board catalog, kerf allowances, and MOQ quotes (Open Agentic Web peer).</p>
+  <p class="sub">Independent corrugated board catalog, kerf allowances, and MOQ quotes (Open Agentic Web peer). <a href="https://kardus.azzaky.web.id/">Back to Kardus Studio</a></p>
   <main>
     <section class="card">
       <table>
-        <thead><tr><th>Flute</th><th>Strength</th><th>Kerf</th><th>Sheet Rate</th><th>MOQ</th></tr></thead>
+        <thead><tr><th>Flute</th><th>Strength</th><th>Kerf</th><th>Rate ($/m²)</th><th>MOQ</th></tr></thead>
         <tbody id="mill-tbody"></tbody>
       </table>
+      <div class="actions">
+        <button id="btn-save-mill" type="button" class="primary">Publish Mill Rules</button>
+        <button id="btn-reset-mill" type="button">Reset Defaults</button>
+      </div>
+      <p id="rule-status">Loading mill rules...</p>
     </section>
     <section id="assistant" class="card">
       <p id="assistant-status" role="status">Connecting mill assistant...</p>

@@ -1,4 +1,4 @@
-import { cp, rm } from "node:fs/promises";
+import { cp, mkdir, rm } from "node:fs/promises";
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
 import path from "node:path";
@@ -32,6 +32,11 @@ for (const site of SITES) {
     "--runtime",
     runtimeDest,
   ]);
+  if (site.dir === "sites/kardus") {
+    const wk = path.join(siteDir, ".well-known");
+    await mkdir(wk, { recursive: true });
+    await cp(path.join(siteDir, "static-well-known/agent-card.json"), path.join(wk, "agent-card.json"));
+  }
   console.log(`\n=== ${site.dir} ===\n${stdout.trim()}`);
   if (stderr.trim()) console.error(stderr.trim());
 }

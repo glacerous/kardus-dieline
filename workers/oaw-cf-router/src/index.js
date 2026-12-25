@@ -1,6 +1,6 @@
 /**
- * oaw-cf-router — Publisher-funded OpenAI-compatible proxy for Open Agentic Web sites.
- * Enforces SQLite Durable Object daily global + per-IP caps, model allowlist,
+ * oaw-cf-router — Publisher-funded OpenAI-compatible proxy + SQLite DO peer rules store
+ * for Open Agentic Web sites. Enforces daily global + per-IP caps, model allowlist,
  * max_tokens clamp, and CORS headers on OPTIONS and all error replies.
  */
 
@@ -21,7 +21,7 @@ function resolveAllowOrigin(origin) {
 function corsHeaders(origin) {
   const allow = resolveAllowOrigin(origin);
   const headers = {
-    "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+    "Access-Control-Allow-Methods": "GET, POST, DELETE, OPTIONS",
     "Access-Control-Allow-Headers": "Content-Type, Authorization",
     "Access-Control-Max-Age": "86400",
     Vary: "Origin",
@@ -38,6 +38,46 @@ function plainError(status, message, origin) {
       ...corsHeaders(origin),
     },
   });
+}
+
+function jsonReply(payload, status, origin) {
+  return new Response(JSON.stringify(payload), {
+    status,
+    headers: {
+      "Content-Type": "application/json",
+      ...corsHeaders(origin),
+    },
+  });
+}
+
+function sanitizePeerOverrides(peer, input) {
+  if (!input || typeof input !== "object") return null;
+  if (peer === "mill") {
+    const out = {};
+    for (const id of ["E", "B", "C"]) {
+      const row = input[id];
+      if (!row || typeof row !== "object") continue;
+      const rate = Number(row.sheetRateUsdPerM2);
+      const moq = Number(row.minOrderQty);
+      if (Number.isFinite(rate) && rate >= 0.5 && rate <= 10 && Number.isFinite(moq) && moq >= 50 && moq <= 5000) {
+        out[id] = { sheetRateUsdPerM2: Math.round(rate * 100) / 100, minOrderQty: Math.round(moq) };
+      }
+    }
+    return Object.keys(out).length ? out : null;
+  }
+  if (peer === "carrier") {
+    const out = {};
+    for (const id of ["usps", "ups", "dhl", "jne", "pos_id"]) {
+      const row = input[id];
+      if (!row || typeof row !== "object") continue;
+      const div = Number(row.divisorCm3PerKg);
+      if (Number.isFinite(div) && div >= 2000 && div <= 10000) {
+        out[id] = { divisorCm3PerKg: Math.round(div) };
+      }
+    }
+    return Object.keys(out).length ? out : null;
+  }
+  return null;
 }
 
 export class RateLimiterDO {
@@ -81,6 +121,43 @@ export class RateLimiterDO {
   }
 }
 
+export class PeerRulesDO {
+  constructor(ctx) {
+    this.ctx = ctx;
+    this.ctx.storage.sql.exec(
+      "CREATE TABLE IF NOT EXISTS peer_rules (peer TEXT PRIMARY KEY, payload TEXT NOT NULL, updated_at TEXT NOT NULL)"
+    );
+  }
+
+  async fetch(request) {
+    const url = new URL(request.url);
+    const peer = url.searchParams.get("peer") || "";
+
+    if (request.method === "GET") {
+      const rows = this.ctx.storage.sql
+        .exec("SELECT payload, updated_at FROM peer_rules WHERE peer = ?", peer)
+        .toArray();
+      if (!rows.length) return Response.json({ overrides: null, updatedAt: null });
+      return Response.json({ overrides: JSON.parse(rows[0].payload), updatedAt: rows[0].updated_at });
+    }
+
+    if (request.method === "DELETE") {
+      this.ctx.storage.sql.exec("DELETE FROM peer_rules WHERE peer = ?", peer);
+      return Response.json({ ok: true, overrides: null, updatedAt: null });
+    }
+
+    const data = await request.json();
+    const now = new Date().toISOString();
+    this.ctx.storage.sql.exec(
+      "INSERT INTO peer_rules (peer, payload, updated_at) VALUES (?, ?, ?) ON CONFLICT(peer) DO UPDATE SET payload = excluded.payload, updated_at = excluded.updated_at",
+      peer,
+      JSON.stringify(data.overrides),
+      now
+    );
+    return Response.json({ ok: true, overrides: data.overrides, updatedAt: now });
+  }
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -88,7 +165,7 @@ export default {
     // Static health check registered BEFORE CORS/auth/method guards (zero DO/upstream calls).
     if (url.pathname === "/health" && request.method === "GET") {
       return new Response(
-        JSON.stringify({ ok: true, service: "oaw-cf-router", version: "1.0.0" }),
+        JSON.stringify({ ok: true, service: "oaw-cf-router", version: "1.1.0" }),
         { status: 200, headers: { "Content-Type": "application/json" } }
       );
     }
@@ -98,18 +175,51 @@ export default {
       return new Response(null, { status: 204, headers: corsHeaders(origin) });
     }
 
+    // Live cross-origin peer rule override endpoints (mill / carrier)
+    const peerMatch = url.pathname.match(/^\/peers\/(mill|carrier)\/rules$/);
+    if (peerMatch) {
+      const peer = peerMatch[1];
+      const stub = env.PEER_RULES.get(env.PEER_RULES.idFromName("peers"));
+      if (request.method === "GET") {
+        const res = await stub.fetch(`https://peers/rules?peer=${peer}`);
+        return jsonReply(await res.json(), 200, origin);
+      }
+      if (request.method === "DELETE") {
+        const res = await stub.fetch(`https://peers/rules?peer=${peer}`, { method: "DELETE" });
+        return jsonReply(await res.json(), 200, origin);
+      }
+      if (request.method === "POST") {
+        const allow = resolveAllowOrigin(origin);
+        if (origin && !allow) return plainError(403, "Origin not permitted.", origin);
+        const text = await request.text();
+        if (text.length > 8192) return plainError(413, "Payload too large.", origin);
+        let parsed;
+        try { parsed = JSON.parse(text); } catch { return plainError(400, "Invalid JSON.", origin); }
+        const sanitized = sanitizePeerOverrides(peer, parsed?.overrides ?? parsed);
+        if (!sanitized) return plainError(400, "No valid bounded overrides provided.", origin);
+        const res = await stub.fetch(`https://peers/rules?peer=${peer}`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ overrides: sanitized }),
+        });
+        return jsonReply(await res.json(), 200, origin);
+      }
+      return plainError(405, "Method not allowed.", origin);
+    }
+
     const allowedModels = String(env.ALLOWED_MODELS || "gemini-2.5-flash")
       .split(",")
       .map((s) => s.trim())
       .filter(Boolean);
 
     if (url.pathname === "/v1/models" && request.method === "GET") {
-      return new Response(
-        JSON.stringify({
+      return jsonReply(
+        {
           object: "list",
           data: allowedModels.map((id) => ({ id, object: "model", owned_by: "kardus-router" })),
-        }),
-        { status: 200, headers: { "Content-Type": "application/json", ...corsHeaders(origin) } }
+        },
+        200,
+        origin
       );
     }
 
@@ -147,7 +257,6 @@ export default {
       );
     }
 
-    // Durable global daily + per-IP rate limit (ignores any browser Authorization header).
     const ip = request.headers.get("CF-Connecting-IP") || "unknown";
     const day = new Date().toISOString().slice(0, 10);
     const limiterId = env.RATE_LIMITER.idFromName("global");

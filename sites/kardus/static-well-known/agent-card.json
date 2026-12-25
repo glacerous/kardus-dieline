@@ -1,0 +1,26 @@
+{
+  "name": "Kardus",
+  "description": "Parametric FEFCO dieline CAD & DIM-weight cliff studio consulting independent mill and carrier agent peers.",
+  "url": "https://kardus.azzaky.web.id",
+  "version": "0.2.0",
+  "protocolVersion": "0.2",
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "browserRuntime": true,
+    "cruse": true,
+    "webmcp": true
+  },
+  "skills": [
+    {
+      "id": "inspect_box",
+      "name": "Inspect Box",
+      "description": "Read live FEFCO dimensions, flute, carrier, DIM weight, and peer links."
+    },
+    {
+      "id": "render_dieline_link",
+      "name": "Render Dieline Link",
+      "description": "Return a shareable URL opening a custom FEFCO dieline in Kardus Studio with sheet yield and DIM cliff analysis."
+    }
+  ]
+}

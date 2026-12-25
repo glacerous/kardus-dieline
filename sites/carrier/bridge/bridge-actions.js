@@ -1,4 +1,4 @@
-import { CARRIER_TARIFFS, evaluateDimCliff } from "../js/carrier-data.js";
+import { evaluateDimCliff, loadCarrierTariffs } from "../js/carrier-data.js";
 
 export function registerActions(actions) {
   actions.register({
@@ -8,7 +8,10 @@ export function registerActions(actions) {
     availability: "bridge",
     callerOrigins: ["*"],
     inputSchema: { type: "object", properties: {}, additionalProperties: false },
-    execute: () => ({ service: "Kardus Carrier Rate Engine", carriers: CARRIER_TARIFFS }),
+    execute: async () => {
+      const loaded = await loadCarrierTariffs();
+      return { service: "Kardus Carrier Rate Engine", liveOverride: loaded.live, carriers: loaded.carriers };
+    },
   });
   actions.register({
     name: "evaluate_dim_cliff",
@@ -28,6 +31,9 @@ export function registerActions(actions) {
         carrier_id: { type: "string", enum: ["usps", "ups", "dhl", "jne", "pos_id"] },
       },
     },
-    execute: (args) => evaluateDimCliff(args),
+    execute: async (args) => {
+      const loaded = await loadCarrierTariffs();
+      return { ...evaluateDimCliff(args, loaded.carriers), liveOverride: loaded.live };
+    },
   });
 }

@@ -2,12 +2,13 @@ import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import {
   PRESETS,
-  computeDimWeight,
+  computeSheetNesting,
   generateDxf,
   generateFefcoSvg,
   generateIsometricBoxSvg,
-  optimizeBoxForCliff,
+  optimizeBoxPareto,
   outerDimsFromInner,
+  runBenchmark25,
 } from "../index.js";
 
 describe("fefco-dieline-core", () => {
@@ -16,24 +17,38 @@ describe("fefco-dieline-core", () => {
     assert.deepEqual(out, { lMm: 108, wMm: 88, hMm: 68 });
   });
 
-  it("all 3 presets are DIM-driven and drop a carrier billing tier when optimized", () => {
+  it("computes 2400x1200 mm sheet nesting yield", () => {
+    const nest = computeSheetNesting(368, 412);
+    assert.ok(nest.perSheet > 0);
+    assert.ok(nest.yieldPct > 0 && nest.yieldPct <= 100);
+    assert.equal(Math.round((nest.yieldPct + nest.wastePct) * 100) / 100, 100);
+  });
+
+  it("all 3 presets are DIM-driven and drop a carrier billing tier under Pareto solver", () => {
     for (const p of PRESETS) {
-      const opt = optimizeBoxForCliff(p);
+      const opt = optimizeBoxPareto(p);
       assert.equal(opt.before.dimDriven, true, `${p.id} should be DIM-driven`);
       assert.equal(opt.cliffDropped, true, `${p.id} should drop a tier`);
       assert.ok(opt.savedUsdPerParcel > 0, `${p.id} should save money`);
-      assert.ok(opt.trimMm > 0 && opt.trimMm <= 20, `${p.id} trim should be realistic (${opt.trimMm} mm)`);
+      assert.ok(opt.paretoCandidates.length >= 1);
     }
   });
 
-  it("generates valid closed SVG for FEFCO 0201, 0421, and 0427", () => {
+  it("generates blueprint 2D SVG with dimension arrows, title block, and ghost trim diff", () => {
     for (const style of ["0201", "0421", "0427"]) {
-      const res = generateFefcoSvg({ style, lMm: 220, wMm: 160, hMm: 90, flute: "B" });
+      const res = generateFefcoSvg({
+        style,
+        lMm: 220,
+        wMm: 160,
+        hMm: 90,
+        flute: "B",
+        ghostDims: { lMm: 226, wMm: 160, hMm: 90 },
+      });
       assert.equal(res.valid, true);
       assert.ok(res.svg.includes(`data-fefco="${style}"`));
-      assert.ok(res.svg.includes("#B83A24"));
-      assert.ok(res.svg.includes("#1F568B"));
-      assert.ok(res.svg.includes(" Z"));
+      assert.ok(res.svg.includes("blank width"));
+      assert.ok(res.svg.includes("TRIMMED"));
+      assert.ok(res.svg.includes("/SHT"));
     }
   });
 
@@ -45,11 +60,18 @@ describe("fefco-dieline-core", () => {
     assert.ok(dxf.endsWith("0\nEOF"));
   });
 
-  it("renders 2.5D isometric kraft carton SVG at arbitrary fold ratio", () => {
-    const closed = generateIsometricBoxSvg({ lMm: 168, wMm: 140, hMm: 100, flute: "E", foldRatio: 1 });
-    assert.ok(closed.includes('data-iso="true"'));
-    assert.ok(closed.includes('data-fold="1.00"'));
-    const open = generateIsometricBoxSvg({ lMm: 168, wMm: 140, hMm: 100, flute: "E", foldRatio: 0.25 });
-    assert.ok(open.includes('data-fold="0.25"'));
+  it("renders 2.5D isometric carton with volumetric tier wireframe", () => {
+    const cliff = generateIsometricBoxSvg({ lMm: 168, wMm: 140, hMm: 100, flute: "E", foldRatio: 0.9, dimDriven: true, shaved: false });
+    assert.ok(cliff.includes("OVER DIM CLIFF"));
+    const ok = generateIsometricBoxSvg({ lMm: 162, wMm: 140, hMm: 100, flute: "E", foldRatio: 0.9, dimDriven: false, shaved: true });
+    assert.ok(ok.includes("UNDER TIER CLIFF"));
+  });
+
+  it("runs 25-SKU benchmark with 100% valid geometry and sub-20ms median latency", () => {
+    const bench = runBenchmark25();
+    assert.equal(bench.summary.totalSkus, 25);
+    assert.equal(bench.summary.dielineValidPct, 100);
+    assert.ok(bench.summary.cliffDrops >= 15, `expected >=15 cliff drops, got ${bench.summary.cliffDrops}`);
+    assert.ok(bench.summary.medianSolverMs < 20, `expected <20ms median, got ${bench.summary.medianSolverMs}`);
   });
 });

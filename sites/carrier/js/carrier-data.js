@@ -1,4 +1,6 @@
-export const CARRIER_TARIFFS = [
+const RULES_URL = "https://router.azzaky.web.id/peers/carrier/rules";
+
+export const DEFAULT_CARRIER_TARIFFS = [
   { id: "usps", name: "USPS Ground Advantage", divisorCm3PerKg: 6000, stepKg: 0.453592, baseUsd: 4.75, perStepUsd: 1.65 },
   { id: "ups", name: "UPS Ground", divisorCm3PerKg: 5000, stepKg: 0.453592, baseUsd: 7.4, perStepUsd: 2.15 },
   { id: "dhl", name: "DHL Express", divisorCm3PerKg: 5000, stepKg: 0.5, baseUsd: 14.5, perStepUsd: 4.2 },
@@ -6,11 +8,55 @@ export const CARRIER_TARIFFS = [
   { id: "pos_id", name: "Pos Indonesia", divisorCm3PerKg: 6000, stepKg: 1.0, baseUsd: 0.85, perStepUsd: 0.65 },
 ];
 
-export function evaluateDimCliff({ l_mm, w_mm, h_mm, weight_kg = 0.5, carrier_id = "dhl" }) {
-  const carrier = CARRIER_TARIFFS.find((c) => c.id === carrier_id) || CARRIER_TARIFFS[2];
-  const L = Math.max(10, Number(l_mm) || 132);
-  const W = Math.max(10, Number(w_mm) || 112);
-  const H = Math.max(10, Number(h_mm) || 108);
+export const CARRIER_TARIFFS = DEFAULT_CARRIER_TARIFFS;
+
+function mergeOverrides(overrides) {
+  if (!overrides) return DEFAULT_CARRIER_TARIFFS.map((c) => ({ ...c }));
+  return DEFAULT_CARRIER_TARIFFS.map((c) => {
+    const o = overrides[c.id];
+    if (!o) return { ...c };
+    return {
+      ...c,
+      divisorCm3PerKg: Number.isFinite(Number(o.divisorCm3PerKg)) ? Number(o.divisorCm3PerKg) : c.divisorCm3PerKg,
+    };
+  });
+}
+
+export async function loadCarrierTariffs() {
+  try {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 2000);
+    const res = await fetch(RULES_URL, { signal: ctrl.signal });
+    clearTimeout(timer);
+    if (!res.ok) return { carriers: DEFAULT_CARRIER_TARIFFS.map((c) => ({ ...c })), updatedAt: null, live: false };
+    const data = await res.json();
+    return { carriers: mergeOverrides(data.overrides), updatedAt: data.updatedAt || null, live: Boolean(data.overrides) };
+  } catch {
+    return { carriers: DEFAULT_CARRIER_TARIFFS.map((c) => ({ ...c })), updatedAt: null, live: false };
+  }
+}
+
+export async function saveCarrierOverrides(overrides) {
+  const res = await fetch(RULES_URL, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ overrides }),
+  });
+  if (!res.ok) throw new Error(await res.text());
+  return res.json();
+}
+
+export async function resetCarrierOverrides() {
+  const res = await fetch(RULES_URL, { method: "DELETE" });
+  if (!res.ok) throw new Error(await res.text());
+  return res.json();
+}
+
+export function evaluateDimCliff({ l_mm, w_mm, h_mm, weight_kg = 0.5, carrier_id = "dhl" }, tariffs = DEFAULT_CARRIER_TARIFFS) {
+  const carrier = tariffs.find((c) => c.id === carrier_id) || tariffs[2];
+  const L = Math.max(10, Number(l_mm) || 168);
+  const W = Math.max(10, Number(w_mm) || 140);
+  const H = Math.max(10, Number(h_mm) || 100);
   const actualKg = Math.max(0.01, Number(weight_kg) || 0.5);
 
   const volumeCm3 = (L * W * H) / 1000;

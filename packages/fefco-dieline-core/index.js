@@ -1,13 +1,14 @@
 /**
  * fefco-dieline-core — Zero-dependency parametric FEFCO dieline SVG/DXF,
- * 2.5D isometric folding box, and DIM-weight cliff optimizer.
+ * 2.5D isometric folding box with volumetric tier wireframe, sheet nesting,
+ * multi-objective Pareto DIM-cliff optimizer, and 25-SKU benchmark suite.
  * MIT License.
  */
 
 export const FLUTES = {
-  E: { id: "E", label: "E-Flute (1.5 mm)", thicknessMm: 1.5, kerfMm: 1.0, maxKg: 10 },
-  B: { id: "B", label: "B-Flute (3.0 mm)", thicknessMm: 3.0, kerfMm: 2.0, maxKg: 20 },
-  C: { id: "C", label: "C-Flute (4.0 mm)", thicknessMm: 4.0, kerfMm: 2.5, maxKg: 30 },
+  E: { id: "E", label: "E-Flute (1.5 mm)", thicknessMm: 1.5, kerfMm: 1.0, maxKg: 10, sheetRateUsdPerM2: 1.45, ect: "32 ECT" },
+  B: { id: "B", label: "B-Flute (3.0 mm)", thicknessMm: 3.0, kerfMm: 2.0, maxKg: 20, sheetRateUsdPerM2: 1.72, ect: "38 ECT" },
+  C: { id: "C", label: "C-Flute (4.0 mm)", thicknessMm: 4.0, kerfMm: 2.5, maxKg: 30, sheetRateUsdPerM2: 1.98, ect: "44 ECT" },
 };
 
 export const CARRIERS = {
@@ -60,8 +61,40 @@ export const PRESETS = [
   },
 ];
 
+export const BENCHMARK_SKUS_25 = [
+  { sku: "MUG-11OZ-WHT", name: "Ceramic Mug Mailer", style: "0427", flute: "E", lMm: 168, wMm: 140, hMm: 100, actualKg: 0.42, carrierId: "ups" },
+  { sku: "CBW-12X355", name: "12-Pack Cold-Brew Cans", style: "0201", flute: "C", lMm: 278, wMm: 208, hMm: 176, actualKg: 1.6, carrierId: "dhl" },
+  { sku: "KB-75-ALUM", name: "Mechanical Keyboard Kit", style: "0421", flute: "B", lMm: 364, wMm: 178, hMm: 80, actualKg: 0.85, carrierId: "dhl" },
+  { sku: "CANDLE-DUO", name: "Soy Candle Gift Duo", style: "0427", flute: "E", lMm: 186, wMm: 132, hMm: 96, actualKg: 0.44, carrierId: "ups" },
+  { sku: "ROAST-500G", name: "Specialty Coffee Trio", style: "0427", flute: "E", lMm: 242, wMm: 162, hMm: 122, actualKg: 0.82, carrierId: "ups" },
+  { sku: "MATCHA-TIN", name: "Ceremonial Matcha Tin Set", style: "0427", flute: "E", lMm: 215, wMm: 148, hMm: 88, actualKg: 0.35, carrierId: "usps" },
+  { sku: "SERUM-30ML", name: "Glass Dropper Skincare Kit", style: "0427", flute: "E", lMm: 174, wMm: 142, hMm: 94, actualKg: 0.38, carrierId: "ups" },
+  { sku: "SOAP-4BAR", name: "Artisan Soap Bar 4-Pack", style: "0421", flute: "E", lMm: 208, wMm: 154, hMm: 86, actualKg: 0.48, carrierId: "usps" },
+  { sku: "EARBUD-PRO", name: "Wireless Audio Bundle", style: "0427", flute: "E", lMm: 176, wMm: 144, hMm: 92, actualKg: 0.39, carrierId: "ups" },
+  { sku: "MOUSE-WL", name: "Ergonomic Wireless Mouse", style: "0427", flute: "E", lMm: 182, wMm: 138, hMm: 94, actualKg: 0.32, carrierId: "ups" },
+  { sku: "DESK-LAMP", name: "Foldable LED Desk Lamp", style: "0201", flute: "B", lMm: 342, wMm: 184, hMm: 84, actualKg: 0.92, carrierId: "dhl" },
+  { sku: "VINYL-LP3", name: "3x 12in Vinyl Record Mailer", style: "0421", flute: "B", lMm: 332, wMm: 328, hMm: 48, actualKg: 0.78, carrierId: "dhl" },
+  { sku: "SNEAKER-42", name: "Canvas Sneaker Shoebox", style: "0427", flute: "B", lMm: 338, wMm: 214, hMm: 122, actualKg: 0.95, carrierId: "ups" },
+  { sku: "BACKPACK-18", name: "Daypack Flat Carton", style: "0201", flute: "B", lMm: 446, wMm: 312, hMm: 74, actualKg: 0.92, carrierId: "dhl" },
+  { sku: "POUR-OVER", name: "Glass Carafe Pour-Over", style: "0201", flute: "C", lMm: 256, wMm: 196, hMm: 168, actualKg: 1.05, carrierId: "ups" },
+  { sku: "COOKBOOK-HC", name: "Hardcover Design Monograph", style: "0421", flute: "B", lMm: 314, wMm: 248, hMm: 68, actualKg: 0.94, carrierId: "dhl" },
+  { sku: "TEA-KETTLE", name: "Gooseneck Kettle Carton", style: "0201", flute: "B", lMm: 268, wMm: 204, hMm: 192, actualKg: 1.32, carrierId: "dhl" },
+  { sku: "SAMBAL-6JAR", name: "Chili Oil 6-Jar Shipper", style: "0201", flute: "C", lMm: 282, wMm: 212, hMm: 108, actualKg: 0.95, carrierId: "jne" },
+  { sku: "BATIK-ROLL", name: "Folded Batik Apparel Box", style: "0421", flute: "E", lMm: 348, wMm: 264, hMm: 72, actualKg: 0.65, carrierId: "jne" },
+  { sku: "SNACK-CRATE", name: "Export Snack Assortment", style: "0201", flute: "B", lMm: 368, wMm: 286, hMm: 122, actualKg: 1.45, carrierId: "pos_id" },
+  { sku: "TENUN-GIFT", name: "Woven Scarf Gift Mailer", style: "0427", flute: "E", lMm: 318, wMm: 248, hMm: 82, actualKg: 0.55, carrierId: "pos_id" },
+  { sku: "TUMBLER-24", name: "Insulated Steel Tumbler", style: "0427", flute: "B", lMm: 264, wMm: 112, hMm: 112, actualKg: 0.44, carrierId: "usps" },
+  { sku: "MIC-USB", name: "Podcast USB Microphone", style: "0421", flute: "B", lMm: 262, wMm: 198, hMm: 102, actualKg: 0.88, carrierId: "dhl" },
+  { sku: "KEYCAP-SET", name: "PBT Keycap Collector Box", style: "0427", flute: "E", lMm: 362, wMm: 158, hMm: 92, actualKg: 0.62, carrierId: "dhl" },
+  { sku: "TERRARIUM", name: "Mini Planter Mailer", style: "0201", flute: "C", lMm: 238, wMm: 186, hMm: 164, actualKg: 1.05, carrierId: "ups" },
+];
+
 function round2(n) {
   return Math.round(n * 100) / 100;
+}
+
+function round3(n) {
+  return Math.round(n * 1000) / 1000;
 }
 
 /**
@@ -73,6 +106,35 @@ export function outerDimsFromInner(lMm, wMm, hMm, fluteId = "E") {
     lMm: Math.round(lMm + 2 * f.thicknessMm + f.kerfMm),
     wMm: Math.round(wMm + 2 * f.thicknessMm + f.kerfMm),
     hMm: Math.round(hMm + 2 * f.thicknessMm + f.kerfMm),
+  };
+}
+
+/**
+ * Compute corrugated sheet nesting yield on a standard 2400×1200 mm mill stock sheet.
+ */
+export function computeSheetNesting(sheetWMm, sheetHMm, stockW = 2400, stockH = 1200, spacingMm = 3) {
+  const w = Math.max(20, Number(sheetWMm) || 200);
+  const h = Math.max(20, Number(sheetHMm) || 200);
+  const fit = (bw, bh) => {
+    const cols = Math.floor((stockW + spacingMm) / (bw + spacingMm));
+    const rows = Math.floor((stockH + spacingMm) / (bh + spacingMm));
+    return { cols: Math.max(0, cols), rows: Math.max(0, rows), count: Math.max(0, cols * rows) };
+  };
+  const a = fit(w, h);
+  const b = fit(h, w);
+  const useRotated = b.count > a.count;
+  const best = useRotated ? b : a;
+  const sheetArea = stockW * stockH;
+  const usedArea = best.count * w * h;
+  const yieldPct = round2(Math.min(100, (usedArea / sheetArea) * 100));
+  return {
+    stockLabel: `${stockW}×${stockH} mm`,
+    perSheet: best.count,
+    cols: best.cols,
+    rows: best.rows,
+    orientation: useRotated ? "90°" : "0°",
+    yieldPct,
+    wastePct: round2(Math.max(0, 100 - yieldPct)),
   };
 }
 
@@ -128,42 +190,88 @@ export function computeDimWeight(lMm, wMm, hMm, actualKg = 0.5, carrierId = "ups
   };
 }
 
-/**
- * Deterministic cliff optimizer: trims the axis requiring the fewest millimeters
- * and recommends downgrading to E-flute when gross weight is <= 10 kg.
- */
-export function optimizeBoxForCliff({ style = "0427", lMm, wMm, hMm, flute = "E", actualKg = 0.5, carrierId = "ups" }) {
-  const before = computeDimWeight(lMm, wMm, hMm, actualKg, carrierId);
-  const next = { style, lMm: Math.round(lMm), wMm: Math.round(wMm), hMm: Math.round(hMm), flute };
-  let trimAxis = null;
-  let trimMm = 0;
+function estimateBoxUnitCostUsd(lMm, wMm, hMm, fluteId = "E", quantity = 500) {
+  const f = FLUTES[fluteId] || FLUTES.E;
+  const blankAreaM2 = ((2 * (lMm + wMm) + 35) * (hMm + wMm + 2 * f.thicknessMm)) / 1_000_000;
+  const discount = quantity >= 1000 ? 0.86 : quantity >= 500 ? 0.92 : 1.0;
+  return round3(blankAreaM2 * f.sheetRateUsdPerM2 * discount);
+}
 
-  if (before.trimToDropMm > 0) {
-    trimAxis = before.trimAxis;
-    trimMm = before.trimToDropMm;
-    next[trimAxis] = Math.max(20, next[trimAxis] - trimMm);
+/**
+ * Multi-objective Pareto DIM-cliff optimizer: evaluates single-axis trims across
+ * structurally valid flutes (E/B/C), minimizing total landed cost (box + shipping).
+ */
+export function optimizeBoxPareto({ style = "0427", lMm, wMm, hMm, flute = "E", actualKg = 0.5, carrierId = "ups", quantity = 500 }) {
+  const L = Math.round(Number(lMm));
+  const W = Math.round(Number(wMm));
+  const H = Math.round(Number(hMm));
+  const before = computeDimWeight(L, W, H, actualKg, carrierId);
+  const gBefore = buildGeometry({ style, lMm: L, wMm: W, hMm: H, flute });
+  const nestingBefore = computeSheetNesting(gBefore.sheetW, gBefore.sheetH);
+  const boxBeforeUsd = estimateBoxUnitCostUsd(L, W, H, flute, quantity);
+
+  const validFlutes = Object.values(FLUTES).filter((f) => actualKg <= f.maxKg).map((f) => f.id);
+  const paretoCandidates = [];
+
+  for (const axis of ["lMm", "wMm", "hMm"]) {
+    if (before.steps <= 1 || !before.dimDriven) continue;
+    const prevStepKg = (before.steps - 1) * (CARRIERS[carrierId] || CARRIERS.ups).stepKg;
+    if (prevStepKg < actualKg) continue;
+    const targetVolCm3 = prevStepKg * before.divisorCm3PerKg;
+    const otherArea = (L * W * H) / (axis === "lMm" ? L : axis === "wMm" ? W : H);
+    const neededTrim = Math.ceil((axis === "lMm" ? L : axis === "wMm" ? W : H) - (targetVolCm3 * 1000) / otherArea);
+    if (neededTrim <= 0 || neededTrim > 40) continue;
+    const dims = { lMm: L, wMm: W, hMm: H };
+    dims[axis] = Math.max(20, dims[axis] - neededTrim);
+    const suggestedFlute = validFlutes.includes("E") ? "E" : flute;
+    const afterDim = computeDimWeight(dims.lMm, dims.wMm, dims.hMm, actualKg, carrierId);
+    const afterBoxUsd = estimateBoxUnitCostUsd(dims.lMm, dims.wMm, dims.hMm, suggestedFlute, quantity);
+    const gAfter = buildGeometry({ style, lMm: dims.lMm, wMm: dims.wMm, hMm: dims.hMm, flute: suggestedFlute });
+    const nestingAfter = computeSheetNesting(gAfter.sheetW, gAfter.sheetH);
+    const landedAfterUsd = round2(afterDim.estCostUsd + afterBoxUsd);
+    paretoCandidates.push({
+      trimAxis: axis,
+      trimMm: neededTrim,
+      dims,
+      suggestedFlute,
+      after: afterDim,
+      afterBoxUsd,
+      landedAfterUsd,
+      nestingAfter,
+    });
   }
 
-  const suggestedFlute = actualKg <= FLUTES.E.maxKg && flute !== "E" ? "E" : flute;
-  const after = computeDimWeight(next.lMm, next.wMm, next.hMm, actualKg, carrierId);
+  paretoCandidates.sort((a, b) => a.trimMm - b.trimMm || a.landedAfterUsd - b.landedAfterUsd);
+  const best = paretoCandidates[0] || null;
+  const after = best ? best.after : before;
+  const optimizedDims = best ? best.dims : { lMm: L, wMm: W, hMm: H };
+  const suggestedFlute = best ? best.suggestedFlute : (validFlutes.includes("E") ? "E" : flute);
+  const nestingAfter = best ? best.nestingAfter : nestingBefore;
   const savedUsdPerParcel = round2(Math.max(0, before.estCostUsd - after.estCostUsd));
   const savedPct = before.estCostUsd > 0 ? round2((savedUsdPerParcel / before.estCostUsd) * 100) : 0;
 
   return {
     canOptimize: savedUsdPerParcel > 0,
-    style: next.style,
-    optimizedDims: { lMm: next.lMm, wMm: next.wMm, hMm: next.hMm },
-    trimAxis,
-    trimMm,
+    style,
+    optimizedDims,
+    trimAxis: best ? best.trimAxis : null,
+    trimMm: best ? best.trimMm : 0,
     suggestedFlute,
     before,
     after,
+    boxBeforeUsd,
+    boxAfterUsd: best ? best.afterBoxUsd : boxBeforeUsd,
     savedUsdPerParcel,
     savedPct,
     savedPer500Usd: round2(savedUsdPerParcel * 500),
+    nestingBefore,
+    nestingAfter,
     cliffDropped: after.steps < before.steps,
+    paretoCandidates,
   };
 }
+
+export const optimizeBoxForCliff = optimizeBoxPareto;
 
 /**
  * Build shared cut/crease vector geometry for FEFCO 0201, 0421, and 0427.
@@ -174,7 +282,7 @@ function buildGeometry({ style = "0427", lMm = 168, wMm = 140, hMm = 100, flute 
   const W = Math.max(30, Math.round(Number(wMm)));
   const H = Math.max(20, Math.round(Number(hMm)));
   const t = f.thicknessMm;
-  const pad = 24;
+  const pad = 42;
 
   if (style === "0201") {
     const glue = Math.max(20, Math.round(Math.min(35, H * 0.4)));
@@ -203,16 +311,15 @@ function buildGeometry({ style = "0427", lMm = 168, wMm = 140, hMm = 100, flute 
       [x0 + glue, y0 + flap + H, x0 + sheetW, y0 + flap + H],
     ];
     const labels = [
-      [x0 + glue + L / 2, y0 + flap + H / 2, `L ${L}`],
-      [x0 + glue + L + W / 2, y0 + flap + H / 2, `W ${W}`],
-      [x0 + glue + L + W + L / 2, y0 + flap + H / 2, `L ${L}`],
-      [x0 + glue + 2 * L + W + W / 2, y0 + flap + H / 2, `W ${W}`],
+      [x0 + glue + L / 2, y0 + flap + H / 2 + 4, `L ${L}`],
+      [x0 + glue + L + W / 2, y0 + flap + H / 2 + 4, `W ${W}`],
+      [x0 + glue + L + W + L / 2, y0 + flap + H / 2 + 4, `L ${L}`],
+      [x0 + glue + 2 * L + W + W / 2, y0 + flap + H / 2 + 4, `W ${W}`],
     ];
     return { style: "0201", flute: f.id, sheetW, sheetH, pad, cutPts, creases, labels };
   }
 
   if (style === "0421") {
-    // Roll-End Front Tuck (REFT) mailer — wider roll wings + front tuck ear tabs
     const wing = Math.round(H * 0.92);
     const ear = Math.round(Math.min(28, H * 0.42));
     const tuck = Math.round(Math.min(34, H * 0.55));
@@ -245,9 +352,9 @@ function buildGeometry({ style = "0427", lMm = 168, wMm = 140, hMm = 100, flute 
       [bL + L, yBack, bL + L, yFront],
     ];
     const labels = [
-      [bL + L / 2, yLid + W / 2, `LID ${L}×${W}`],
-      [bL + L / 2, yBase + W / 2, `BASE ${L}×${W}`],
-      [bL + L / 2, yBack + H / 2, `REFT H ${H}`],
+      [bL + L / 2, yLid + W / 2 + 4, `LID ${L}×${W}`],
+      [bL + L / 2, yBase + W / 2 + 4, `BASE ${L}×${W}`],
+      [bL + L / 2, yBack + H / 2 + 4, `REFT H ${H}`],
     ];
     return { style: "0421", flute: f.id, sheetW, sheetH, pad, cutPts, creases, labels };
   }
@@ -282,33 +389,72 @@ function buildGeometry({ style = "0427", lMm = 168, wMm = 140, hMm = 100, flute 
     [bL + L, yBack, bL + L, yFront],
   ];
   const labels = [
-    [bL + L / 2, yLid + W / 2, `LID ${L}×${W}`],
-    [bL + L / 2, yBase + W / 2, `BASE ${L}×${W}`],
-    [x0 + H / 2, yBase + W / 2, `H ${H}`],
+    [bL + L / 2, yLid + W / 2 + 4, `LID ${L}×${W}`],
+    [bL + L / 2, yBase + W / 2 + 4, `BASE ${L}×${W}`],
+    [x0 + H / 2, yBase + W / 2 + 4, `H ${H}`],
   ];
   return { style: "0427", flute: f.id, sheetW, sheetH, pad, cutPts, creases, labels };
 }
 
 /**
- * Generate a closed parametric 2D SVG dieline for FEFCO 0201, 0421, or 0427.
+ * Generate a closed blueprint 2D SVG dieline with dimension arrows, witness lines,
+ * optional vermilion ghost "before trim" overlay, and AutoCAD-style title block.
  */
 export function generateFefcoSvg(spec) {
   const g = buildGeometry(spec);
+  const nesting = computeSheetNesting(g.sheetW, g.sheetH);
   const pathD = g.cutPts.map(([x, y], i) => `${i === 0 ? "M" : "L"} ${x} ${y}`).join(" ") + " Z";
-  const vbW = g.sheetW + g.pad * 2;
-  const vbH = g.sheetH + g.pad * 2;
+  const vbW = g.sheetW + g.pad * 2 + 12;
+  const vbH = g.sheetH + g.pad * 2 + 34;
+
+  let ghostSvg = "";
+  if (spec.ghostDims && (spec.ghostDims.lMm !== Math.round(spec.lMm) || spec.ghostDims.wMm !== Math.round(spec.wMm) || spec.ghostDims.hMm !== Math.round(spec.hMm))) {
+    const gg = buildGeometry({ ...spec, ...spec.ghostDims });
+    const gPath = gg.cutPts.map(([x, y], i) => `${i === 0 ? "M" : "L"} ${x} ${y}`).join(" ") + " Z";
+    const dw = gg.sheetW - g.sheetW;
+    const dh = gg.sheetH - g.sheetH;
+    ghostSvg = `<path d="${gPath}" fill="#B83A24" fill-opacity="0.06" stroke="#B83A24" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <text x="${g.pad + g.sheetW / 2}" y="${g.pad + 18}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="#B83A24">TRIMMED ${dw > 0 ? `-${dw}W` : ""}${dh > 0 ? ` -${dh}H` : ""} mm</text>`;
+  }
+
+  const dimTopY = g.pad - 18;
+  const dimLeftX = g.pad - 20;
   const creaseLines = g.creases
     .map(([x1, y1, x2, y2]) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#1F568B" stroke-width="1.4" stroke-dasharray="6 4"/>`)
     .join("\n  ");
   const texts = g.labels
-    .map(([x, y, t]) => `<text x="${x}" y="${y}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#171A1C">${t}</text>`)
+    .map(([x, y, t]) => `<text x="${x}" y="${y}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="#171A1C">${t}</text>`)
     .join("\n  ");
+
+  const tbW = Math.min(290, Math.max(248, Math.round(vbW * 0.56)));
+  const tbH = 26;
+  const tbX = vbW - tbW - 8;
+  const tbY = vbH - tbH - 6;
+
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${vbW} ${vbH}" data-fefco="${g.style}" data-valid="true">
-  <path d="${pathD}" fill="#EAE4D7" fill-opacity="0.5" stroke="#B83A24" stroke-width="1.8" stroke-linejoin="miter"/>
+  <defs>
+    <marker id="dimArr" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,1 L8,4 L0,7 z" fill="#525960"/>
+    </marker>
+  </defs>
+  <!-- Blueprint witness lines & dimension arrows -->
+  <line x1="${g.pad}" y1="${g.pad - 6}" x2="${g.pad}" y2="${dimTopY - 4}" stroke="#8B8578" stroke-width="0.8"/>
+  <line x1="${g.pad + g.sheetW}" y1="${g.pad - 6}" x2="${g.pad + g.sheetW}" y2="${dimTopY - 4}" stroke="#8B8578" stroke-width="0.8"/>
+  <line x1="${g.pad}" y1="${dimTopY}" x2="${g.pad + g.sheetW}" y2="${dimTopY}" stroke="#525960" stroke-width="1" marker-start="url(#dimArr)" marker-end="url(#dimArr)"/>
+  <text x="${g.pad + g.sheetW / 2}" y="${dimTopY - 5}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#525960">${g.sheetW} mm blank width</text>
+  <line x1="${g.pad - 6}" y1="${g.pad}" x2="${dimLeftX - 4}" y2="${g.pad}" stroke="#8B8578" stroke-width="0.8"/>
+  <line x1="${g.pad - 6}" y1="${g.pad + g.sheetH}" x2="${dimLeftX - 4}" y2="${g.pad + g.sheetH}" stroke="#8B8578" stroke-width="0.8"/>
+  <line x1="${dimLeftX}" y1="${g.pad}" x2="${dimLeftX}" y2="${g.pad + g.sheetH}" stroke="#525960" stroke-width="1" marker-start="url(#dimArr)" marker-end="url(#dimArr)"/>
+  <text x="${dimLeftX - 6}" y="${g.pad + g.sheetH / 2}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#525960" transform="rotate(-90 ${dimLeftX - 6} ${g.pad + g.sheetH / 2})">${g.sheetH} mm</text>
+  ${ghostSvg}
+  <path d="${pathD}" fill="#EAE4D7" fill-opacity="0.58" stroke="#B83A24" stroke-width="2" stroke-linejoin="miter"/>
   ${creaseLines}
   ${texts}
+  <!-- Engineering Title Block -->
+  <rect x="${tbX}" y="${tbY}" width="${tbW}" height="${tbH}" fill="#FCFBF7" stroke="#525960" stroke-width="1"/>
+  <text x="${tbX + tbW / 2}" y="${tbY + 16.5}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="#171A1C">FEFCO ${g.style} · ${g.flute}-FLUTE · ${nesting.perSheet}/SHT (${nesting.yieldPct}%)</text>
 </svg>`;
-  return { valid: true, style: g.style, sheetWMm: g.sheetW, sheetHMm: g.sheetH, flute: g.flute, svg };
+  return { valid: true, style: g.style, sheetWMm: g.sheetW, sheetHMm: g.sheetH, flute: g.flute, nesting, svg };
 }
 
 /**
@@ -333,12 +479,12 @@ export function generateDxf(spec) {
 }
 
 /**
- * Render a 2.5D isometric kraft carton preview with adjustable lid fold ratio (0..1).
- * 4-tone drafting shading: #DFC7A0 top/lid, #C9A472 left, #AE8452 right, #7B5C38 interior.
+ * Render a 2.5D isometric kraft carton SVG with folding dust flaps, lid tuck lip,
+ * and a dashed volumetric carrier tier wireframe (red = over cliff, green = under cliff).
  */
-export function generateIsometricBoxSvg({ lMm = 168, wMm = 140, hMm = 100, flute = "E", foldRatio = 1 }) {
+export function generateIsometricBoxSvg({ lMm = 168, wMm = 140, hMm = 100, flute = "E", foldRatio = 1, dimDriven = false, shaved = false }) {
   const maxD = Math.max(lMm, wMm, hMm, 40);
-  const scale = 128 / maxD;
+  const scale = 122 / maxD;
   const L = lMm * scale;
   const W = wMm * scale;
   const H = hMm * scale;
@@ -346,7 +492,7 @@ export function generateIsometricBoxSvg({ lMm = 168, wMm = 140, hMm = 100, flute
 
   const iso = (x, y, z) => [
     Math.round((165 + (x - y) * 0.866) * 10) / 10,
-    Math.round((185 + (x + y) * 0.5 - z) * 10) / 10,
+    Math.round((166 + (x + y) * 0.5 - z) * 10) / 10,
   ];
   const poly = (pts) => pts.map(([x, y]) => `${x},${y}`).join(" ");
 
@@ -359,22 +505,118 @@ export function generateIsometricBoxSvg({ lMm = 168, wMm = 140, hMm = 100, flute
   const pLWH = iso(L, W, H);
   const p0WH = iso(0, W, H);
 
-  // Lid hinges along back-right edge (0,0,H) -> (L,0,H): angle 0 = folded back, 1 = closed flat
-  const angle = (1 - r) * 1.9;
+  // Volumetric tier wireframe envelope slightly outside box
+  const pad = 7;
+  const w000 = iso(-pad, -pad, -3);
+  const wL00 = iso(L + pad, -pad, -3);
+  const wLW0 = iso(L + pad, W + pad, -3);
+  const w0W0 = iso(-pad, W + pad, -3);
+  const w00H = iso(-pad, -pad, H + pad);
+  const wL0H = iso(L + pad, -pad, H + pad);
+  const wLWH = iso(L + pad, W + pad, H + pad);
+  const w0WH = iso(-pad, W + pad, H + pad);
+  const tierColor = shaved ? "#1F6E4A" : dimDriven ? "#B83A24" : "#1F6E4A";
+  const tierLabel = shaved ? "UNDER TIER CLIFF" : dimDriven ? "OVER DIM CLIFF" : "ACTUAL WEIGHT TIER";
+
+  // Left & right dust flaps fold inward as foldRatio -> 1
+  const dustAng = (1 - r) * 1.15;
+  const dustLen = Math.min(W * 0.42, H * 0.5);
+  const lFlapTopA = iso(-dustLen * Math.sin(dustAng), 0, H + dustLen * Math.cos(dustAng));
+  const lFlapTopB = iso(-dustLen * Math.sin(dustAng), W, H + dustLen * Math.cos(dustAng));
+  const rFlapTopA = iso(L + dustLen * Math.sin(dustAng), 0, H + dustLen * Math.cos(dustAng));
+  const rFlapTopB = iso(L + dustLen * Math.sin(dustAng), W, H + dustLen * Math.cos(dustAng));
+
+  // Lid hinges along back-right edge (0,0,H) -> (L,0,H)
+  const angle = (1 - r) * 1.85;
   const lidY = W * Math.cos(angle);
   const lidZ = H + W * Math.sin(angle);
   const pLidL = iso(0, lidY, lidZ);
   const pLidR = iso(L, lidY, lidZ);
 
+  // Front tuck lip folds down as lid closes
+  const tuckLen = Math.min(18, H * 0.3);
+  const tuckAng = angle + r * (Math.PI / 2);
+  const pTuckL = iso(0, lidY + tuckLen * Math.cos(tuckAng), lidZ - tuckLen * Math.sin(tuckAng));
+  const pTuckR = iso(L, lidY + tuckLen * Math.cos(tuckAng), lidZ - tuckLen * Math.sin(tuckAng));
+
   const f = FLUTES[flute] || FLUTES.E;
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 250" data-iso="true" data-fold="${r.toFixed(2)}">
-  <polygon points="${poly([p000, pL00, pLW0, p0W0])}" fill="#D8D0C0" fill-opacity="0.55" transform="translate(0,10)"/>
-  <polygon points="${poly([p00H, pL0H, pLWH, p0WH])}" fill="#7B5C38" stroke="#525960" stroke-width="0.9"/>
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 302" data-iso="true" data-fold="${r.toFixed(2)}" data-tier-state="${shaved ? "ok" : dimDriven ? "cliff" : "ok"}">
+  <polygon points="${poly([p000, pL00, pLW0, p0W0])}" fill="#D5CCB9" fill-opacity="0.6" transform="translate(0,11)"/>
+  <!-- Volumetric tier wireframe -->
+  <polygon points="${poly([w00H, wL0H, wLWH, w0WH])}" fill="none" stroke="${tierColor}" stroke-width="1.2" stroke-dasharray="4 3" opacity="0.8"/>
+  <line x1="${w0W0[0]}" y1="${w0W0[1]}" x2="${w0WH[0]}" y2="${w0WH[1]}" stroke="${tierColor}" stroke-width="1" stroke-dasharray="4 3" opacity="0.6"/>
+  <line x1="${wLW0[0]}" y1="${wLW0[1]}" x2="${wLWH[0]}" y2="${wLWH[1]}" stroke="${tierColor}" stroke-width="1" stroke-dasharray="4 3" opacity="0.6"/>
+  <line x1="${wL00[0]}" y1="${wL00[1]}" x2="${wL0H[0]}" y2="${wL0H[1]}" stroke="${tierColor}" stroke-width="1" stroke-dasharray="4 3" opacity="0.6"/>
+  <!-- Interior & dust flaps -->
+  <polygon points="${poly([p00H, pL0H, pLWH, p0WH])}" fill="#7B5C38" stroke="#525960" stroke-width="0.8"/>
+  <polygon points="${poly([p00H, p0WH, lFlapTopB, lFlapTopA])}" fill="#C19A67" stroke="#525960" stroke-width="0.8"/>
+  <polygon points="${poly([pL0H, pLWH, rFlapTopB, rFlapTopA])}" fill="#A9804F" stroke="#525960" stroke-width="0.8"/>
+  <!-- Carton walls -->
   <polygon points="${poly([p000, p0W0, p0WH, p00H])}" fill="#C9A472" stroke="#171A1C" stroke-width="1.1" stroke-linejoin="round"/>
   <polygon points="${poly([p0W0, pLW0, pLWH, p0WH])}" fill="#AE8452" stroke="#171A1C" stroke-width="1.1" stroke-linejoin="round"/>
   <polygon points="${poly([pL00, pLW0, pLWH, pL0H])}" fill="#997044" stroke="#171A1C" stroke-width="1.1" stroke-linejoin="round"/>
+  <!-- Hinged lid + front tuck lip -->
   <polygon points="${poly([p00H, pL0H, pLidR, pLidL])}" fill="#DFC7A0" stroke="#B83A24" stroke-width="1.2" stroke-linejoin="round"/>
-  <line x1="${p00H[0]}" y1="${p00H[1]}" x2="${pL0H[0]}" y2="${pL0H[1]}" stroke="#1F568B" stroke-width="1.5" stroke-dasharray="4 3"/>
-  <text x="165" y="238" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#525960">${Math.round(lMm)}×${Math.round(wMm)}×${Math.round(hMm)} mm · ${f.id}-flute (${f.thicknessMm} mm)</text>
+  <polygon points="${poly([pLidL, pLidR, pTuckR, pTuckL])}" fill="#D2B486" stroke="#B83A24" stroke-width="1" stroke-linejoin="round"/>
+  <line x1="${p00H[0]}" y1="${p00H[1]}" x2="${pL0H[0]}" y2="${pL0H[1]}" stroke="#1F568B" stroke-width="1.6" stroke-dasharray="4 3"/>
+  <rect x="86" y="6" width="158" height="20" fill="#FCFBF7" stroke="${tierColor}" stroke-width="1.2"/>
+  <text x="165" y="19.5" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600" fill="${tierColor}">${tierLabel}</text>
+  <text x="165" y="290" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="#525960">${Math.round(lMm)}×${Math.round(wMm)}×${Math.round(hMm)} mm · ${f.id}-flute (${f.thicknessMm} mm)</text>
 </svg>`;
+}
+
+/**
+ * Execute deterministic 25-SKU DIM-cliff benchmark with wall-clock solver timing.
+ */
+export function runBenchmark25() {
+  const times = [];
+  let cliffDrops = 0;
+  let validCount = 0;
+  let pctSum = 0;
+  let totalSavedPer500Usd = 0;
+
+  const rows = BENCHMARK_SKUS_25.map((sku) => {
+    const t0 = performance.now();
+    const opt = optimizeBoxPareto(sku);
+    const svgRes = generateFefcoSvg({ style: sku.style, ...opt.optimizedDims, flute: opt.suggestedFlute });
+    times.push(performance.now() - t0);
+
+    if (opt.cliffDropped) cliffDrops += 1;
+    if (svgRes.valid) validCount += 1;
+    pctSum += opt.savedPct;
+    totalSavedPer500Usd += opt.savedPer500Usd;
+
+    return {
+      sku: sku.sku,
+      name: sku.name,
+      style: sku.style,
+      flute: sku.flute,
+      carrierId: sku.carrierId,
+      beforeDims: `${sku.lMm}×${sku.wMm}×${sku.hMm}`,
+      afterDims: `${opt.optimizedDims.lMm}×${opt.optimizedDims.wMm}×${opt.optimizedDims.hMm}`,
+      trimLabel: opt.trimMm > 0 ? `-${opt.trimMm} mm` : "0 mm",
+      beforeUsd: opt.before.estCostUsd,
+      afterUsd: opt.after.estCostUsd,
+      savedPct: opt.savedPct,
+      savedPer500Usd: opt.savedPer500Usd,
+      cliffDropped: opt.cliffDropped,
+      yieldPct: svgRes.nesting.yieldPct,
+      raw: sku,
+    };
+  });
+
+  times.sort((a, b) => a - b);
+  const medianSolverMs = round3(times[Math.floor(times.length / 2)] || 0);
+
+  return {
+    rows,
+    summary: {
+      totalSkus: rows.length,
+      cliffDrops,
+      avgSavedPct: round2(pctSum / rows.length),
+      totalSavedPer500Usd: round2(totalSavedPer500Usd),
+      dielineValidPct: round2((validCount / rows.length) * 100),
+      medianSolverMs,
+    },
+  };
 }

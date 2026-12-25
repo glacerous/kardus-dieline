@@ -16,6 +16,10 @@
     .card { background:var(--surface); border:1px solid var(--border); padding:16px; }
     table { width:100%; border-collapse:collapse; font-family:"IBM Plex Mono",monospace; font-size:13px; font-variant-numeric:tabular-nums; }
     th, td { text-align:left; padding:8px; border-bottom:1px solid var(--border); }
+    .actions { display:flex; gap:8px; margin-top:12px; align-items:center; flex-wrap:wrap; }
+    button { font-family:inherit; font-size:13px; padding:6px 12px; border:1px solid var(--border); background:var(--surface); cursor:pointer; }
+    .primary { background:var(--accent); color:#FCFBF7; border-color:var(--accent); font-weight:600; }
+    #rule-status { font-size:12px; color:var(--muted); margin:10px 0 0; }
     #assistant-status { font-size:12px; color:var(--muted); margin:6px 0; }
     @media (max-width:900px) { main { grid-template-columns:1fr; } }
   </style>
@@ -24,13 +28,18 @@
 </head>
 <body>
   <h1>Kardus Carrier Rates</h1>
-  <p class="sub">Independent public volumetric divisors and DIM-weight billing cliffs (Open Agentic Web peer).</p>
+  <p class="sub">Independent public volumetric divisors and DIM-weight billing cliffs (Open Agentic Web peer). <a href="https://kardus.azzaky.web.id/">Back to Kardus Studio</a></p>
   <main>
     <section class="card">
       <table>
         <thead><tr><th>Carrier</th><th>Divisor (cm³/kg)</th><th>Step</th><th>Base</th><th>Per Step</th></tr></thead>
         <tbody id="carrier-tbody"></tbody>
       </table>
+      <div class="actions">
+        <button id="btn-save-carrier" type="button" class="primary">Publish Carrier Divisors</button>
+        <button id="btn-reset-carrier" type="button">Reset Defaults</button>
+      </div>
+      <p id="rule-status">Loading carrier divisors...</p>
     </section>
     <section id="assistant" class="card">
       <p id="assistant-status" role="status">Connecting carrier assistant...</p>

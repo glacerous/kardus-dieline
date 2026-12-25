@@ -1,4 +1,4 @@
-import { MILL_FLUTES, quoteCorrugatedBox } from "../js/mill-data.js";
+import { loadMillFlutes, quoteCorrugatedBox } from "../js/mill-data.js";
 
 export function registerActions(actions) {
   actions.register({
@@ -8,7 +8,10 @@ export function registerActions(actions) {
     availability: "bridge",
     callerOrigins: ["*"],
     inputSchema: { type: "object", properties: {}, additionalProperties: false },
-    execute: () => ({ mill: "Kardus Mill", flutes: MILL_FLUTES }),
+    execute: async () => {
+      const loaded = await loadMillFlutes();
+      return { mill: "Kardus Mill", liveOverride: loaded.live, flutes: loaded.flutes };
+    },
   });
   actions.register({
     name: "quote_corrugated_box",
@@ -28,6 +31,9 @@ export function registerActions(actions) {
         quantity: { type: "integer", minimum: 1, maximum: 100000 },
       },
     },
-    execute: (args) => quoteCorrugatedBox(args),
+    execute: async (args) => {
+      const loaded = await loadMillFlutes();
+      return { ...quoteCorrugatedBox(args, loaded.flutes), liveOverride: loaded.live };
+    },
   });
 }

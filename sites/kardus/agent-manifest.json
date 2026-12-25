@@ -63,6 +63,6 @@
     "version": 1,
     "module": "./site-actions.js",
     "bridge": "./bridge/action-bridge.html",
-    "agentTools": ["inspect_box", "optimize_dim_cliff", "apply_box_spec", "commit_production_spec"]
+    "agentTools": ["inspect_box", "optimize_dim_cliff", "apply_box_spec", "commit_production_spec", "render_dieline_link"]
   }
 }
