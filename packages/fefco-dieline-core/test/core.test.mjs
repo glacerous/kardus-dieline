@@ -67,6 +67,16 @@ describe("fefco-dieline-core", () => {
     assert.ok(ok.includes("UNDER TIER CLIFF"));
   });
 
+  it("supports cutting-mat SVG theme while keeping default print-ready", () => {
+    const mat = generateFefcoSvg({ style: "0427", lMm: 168, wMm: 140, hMm: 100, flute: "E", theme: "mat" });
+    assert.ok(mat.svg.includes('data-theme="mat"'));
+    assert.ok(mat.svg.includes('stroke="#FFFFFF"'));
+    assert.ok(mat.svg.includes('stroke="#FFD400"'));
+    const paper = generateFefcoSvg({ style: "0427", lMm: 168, wMm: 140, hMm: 100, flute: "E" });
+    assert.ok(!paper.svg.includes('data-theme="mat"'));
+    assert.ok(paper.svg.includes('stroke="#C63D1F"'));
+  });
+
   it("runs 25-SKU benchmark with 100% valid geometry and sub-20ms median latency", () => {
     const bench = runBenchmark25();
     assert.equal(bench.summary.totalSkus, 25);

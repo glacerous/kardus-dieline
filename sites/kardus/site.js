@@ -1,7 +1,7 @@
 import { App } from "./js/app.js";
 
 export class AssistantMount {
-  static GREETING = "I inspect the live FEFCO dieline, consult Kardus Mill and Carrier Rates across origins, trim DIM-weight cliffs, and update the CAD canvas.";
+  static GREETING = "Drop box dimensions or click a prompt to check mill rates, carrier cliffs, and update the cutting mat.";
 
   static DIALOGS = {
     commit_production_spec: {

@@ -1,5 +1,5 @@
 export class AssistantMount {
-  static GREETING = "I quote corrugated board grades (E/B/C flute), kerf allowances, MOQ, and unit pricing directly from Kardus Mill.";
+  static GREETING = "Need E, B, or C flute rates, kerf specs, or a 500-box quote? Ask here.";
 
   static async start() {
     const status = document.querySelector("#assistant-status");

@@ -1,5 +1,5 @@
 export class AssistantMount {
-  static GREETING = "I evaluate volumetric DIM-weight cliffs and parcel rate tiers across USPS, UPS, DHL, JNE, and Pos Indonesia.";
+  static GREETING = "Enter box dimensions in mm to check DIM-weight cliffs across USPS, UPS, DHL, JNE, and Pos ID.";
 
   static async start() {
     const status = document.querySelector("#assistant-status");

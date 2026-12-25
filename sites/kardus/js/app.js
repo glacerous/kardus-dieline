@@ -5,10 +5,10 @@ import {
   computeDimWeight,
   generateDxf,
   generateFefcoSvg,
-  generateIsometricBoxSvg,
   optimizeBoxPareto,
   runBenchmark25,
 } from "./fefco-core.js";
+import { mountInteractiveBox3d } from "./box3d.js";
 import { registerWebMcpTools } from "./webmcp.js";
 
 const PEERS = [
@@ -106,20 +106,22 @@ async function sha256Hex(text) {
   return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, "0")).join("");
 }
 
+let box3d = null;
+
 function render() {
   const snap = currentSnapshot();
   const mount2d = document.querySelector("#dieline-mount");
   if (mount2d) {
-    mount2d.innerHTML = generateFefcoSvg({ ...state, ghostDims: state.ghostDims }).svg;
+    mount2d.innerHTML = generateFefcoSvg({ ...state, ghostDims: state.ghostDims, theme: "mat" }).svg;
   }
 
-  const mountIso = document.querySelector("#iso-mount");
-  if (mountIso) {
-    mountIso.innerHTML = generateIsometricBoxSvg({
+  if (box3d) {
+    box3d.update({
       lMm: state.lMm,
       wMm: state.wMm,
       hMm: state.hMm,
       flute: state.flute,
+      style: state.style,
       foldRatio: state.foldRatio,
       dimDriven: snap.dim.dimDriven,
       shaved: state.shaved,
@@ -470,6 +472,7 @@ function bindUi() {
 }
 
 if (typeof document !== "undefined") {
+  box3d = mountInteractiveBox3d(document.querySelector("#iso-mount"));
   bindUi();
   render();
   renderBenchmark();

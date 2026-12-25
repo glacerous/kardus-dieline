@@ -403,9 +403,52 @@ function buildGeometry({ style = "0427", lMm = 168, wMm = 140, hMm = 100, flute 
 export function generateFefcoSvg(spec) {
   const g = buildGeometry(spec);
   const nesting = computeSheetNesting(g.sheetW, g.sheetH);
+  const isMat = spec.theme === "mat";
   const pathD = g.cutPts.map(([x, y], i) => `${i === 0 ? "M" : "L"} ${x} ${y}`).join(" ") + " Z";
   const vbW = g.sheetW + g.pad * 2 + 16;
   const vbH = g.sheetH + g.pad * 2 + 40;
+
+  const p = isMat
+    ? {
+        frame: "#88C2B0",
+        frameOp: "0.45",
+        dim: "#DDF3EB",
+        witness: "#9BC4B7",
+        hatch: "#DDF3EB",
+        hatchOp: "0.12",
+        fill: "#F5C78E",
+        fillOp: "0.14",
+        cut: "#FFFFFF",
+        crease: "#FFD400",
+        label: "#EEF6F1",
+        ghost: "#FF5C39",
+        ghostOp: "0.14",
+        ghostText: "#FF856B",
+        tbBg: "#0B211D",
+        tbStroke: "#88C2B0",
+        tbBrand: "#FFD400",
+        tbText: "#EEF6F1",
+      }
+    : {
+        frame: "#111312",
+        frameOp: "0.28",
+        dim: "#111312",
+        witness: "#4A4D4B",
+        hatch: "#C7B9A0",
+        hatchOp: "0.4",
+        fill: "#E6DAC5",
+        fillOp: "0.46",
+        cut: "#C63D1F",
+        crease: "#1858A8",
+        label: "#111312",
+        ghost: "#C63D1F",
+        ghostOp: "0.06",
+        ghostText: "#C63D1F",
+        tbBg: "#FCFBF7",
+        tbStroke: "#111312",
+        tbBrand: "#C63D1F",
+        tbText: "#111312",
+      };
 
   let ghostSvg = "";
   if (spec.ghostDims && (spec.ghostDims.lMm !== Math.round(spec.lMm) || spec.ghostDims.wMm !== Math.round(spec.wMm) || spec.ghostDims.hMm !== Math.round(spec.hMm))) {
@@ -413,17 +456,17 @@ export function generateFefcoSvg(spec) {
     const gPath = gg.cutPts.map(([x, y], i) => `${i === 0 ? "M" : "L"} ${x} ${y}`).join(" ") + " Z";
     const dw = gg.sheetW - g.sheetW;
     const dh = gg.sheetH - g.sheetH;
-    ghostSvg = `<path d="${gPath}" fill="#B83A24" fill-opacity="0.06" stroke="#B83A24" stroke-width="1.25" stroke-dasharray="4 3"/>
-  <text x="${g.pad + g.sheetW / 2}" y="${g.pad + 18}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="#B83A24">TRIMMED ${dw > 0 ? `-${dw}W` : ""}${dh > 0 ? ` -${dh}H` : ""} mm</text>`;
+    ghostSvg = `<path d="${gPath}" fill="${p.ghost}" fill-opacity="${p.ghostOp}" stroke="${p.ghost}" stroke-width="1.25" stroke-dasharray="4 3"/>
+  <text x="${g.pad + g.sheetW / 2}" y="${g.pad + 18}" text-anchor="middle" font-family="Chivo Mono, ui-monospace, monospace" font-size="11" font-weight="600" fill="${p.ghostText}">TRIMMED ${dw > 0 ? `-${dw}W` : ""}${dh > 0 ? ` -${dh}H` : ""} mm</text>`;
   }
 
   const dimTopY = g.pad - 18;
   const dimLeftX = g.pad - 20;
   const creaseLines = g.creases
-    .map(([x1, y1, x2, y2]) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#1F568B" stroke-width="1.5" stroke-dasharray="6 4"/>`)
+    .map(([x1, y1, x2, y2]) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${p.crease}" stroke-width="1.5" stroke-dasharray="6 4"/>`)
     .join("\n  ");
   const texts = g.labels
-    .map(([x, y, t]) => `<text x="${x}" y="${y}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="#171A1C">${t}</text>`)
+    .map(([x, y, t]) => `<text x="${x}" y="${y}" text-anchor="middle" font-family="Chivo Mono, ui-monospace, monospace" font-size="11" font-weight="600" fill="${p.label}">${t}</text>`)
     .join("\n  ");
 
   const tbW = Math.min(350, Math.max(300, Math.round(vbW * 0.72)));
@@ -432,37 +475,37 @@ export function generateFefcoSvg(spec) {
   const tbY = vbH - tbH - 8;
   const tbSplit = Math.round(tbX + tbW * 0.27);
 
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${vbW} ${vbH}" data-fefco="${g.style}" data-valid="true">
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${vbW} ${vbH}" data-fefco="${g.style}" data-valid="true"${isMat ? ' data-theme="mat"' : ""}>
   <defs>
     <marker id="dimArr" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
-      <path d="M0,1 L8,4 L0,7 z" fill="#171A1C"/>
+      <path d="M0,1 L8,4 L0,7 z" fill="${p.dim}"/>
     </marker>
     <pattern id="kraftHatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-      <line x1="0" y1="0" x2="0" y2="8" stroke="#C7B9A0" stroke-width="0.9" stroke-opacity="0.4"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="${p.hatch}" stroke-width="0.9" stroke-opacity="${p.hatchOp}"/>
     </pattern>
   </defs>
   <!-- Architectural drawing frame & registration marks -->
-  <rect x="4" y="4" width="${vbW - 8}" height="${vbH - 8}" fill="none" stroke="#171A1C" stroke-width="0.8" stroke-opacity="0.28"/>
-  <path d="M4,14 H14 M10,4 V14 M${vbW - 14},14 H${vbW - 4} M${vbW - 10},4 V14 M4,${vbH - 14} H14 M10,${vbH - 14} V${vbH - 4}" stroke="#171A1C" stroke-width="0.9" stroke-opacity="0.45"/>
+  <rect x="4" y="4" width="${vbW - 8}" height="${vbH - 8}" fill="none" stroke="${p.frame}" stroke-width="0.8" stroke-opacity="${p.frameOp}"/>
+  <path d="M4,14 H14 M10,4 V14 M${vbW - 14},14 H${vbW - 4} M${vbW - 10},4 V14 M4,${vbH - 14} H14 M10,${vbH - 14} V${vbH - 4}" stroke="${p.frame}" stroke-width="0.9" stroke-opacity="${isMat ? "0.65" : "0.45"}"/>
   <!-- Blueprint witness lines & dimension arrows -->
-  <line x1="${g.pad}" y1="${g.pad - 6}" x2="${g.pad}" y2="${dimTopY - 4}" stroke="#525960" stroke-width="0.8"/>
-  <line x1="${g.pad + g.sheetW}" y1="${g.pad - 6}" x2="${g.pad + g.sheetW}" y2="${dimTopY - 4}" stroke="#525960" stroke-width="0.8"/>
-  <line x1="${g.pad}" y1="${dimTopY}" x2="${g.pad + g.sheetW}" y2="${dimTopY}" stroke="#171A1C" stroke-width="1" marker-start="url(#dimArr)" marker-end="url(#dimArr)"/>
-  <text x="${g.pad + g.sheetW / 2}" y="${dimTopY - 5}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="#171A1C">${g.sheetW} mm blank width</text>
-  <line x1="${g.pad - 6}" y1="${g.pad}" x2="${dimLeftX - 4}" y2="${g.pad}" stroke="#525960" stroke-width="0.8"/>
-  <line x1="${g.pad - 6}" y1="${g.pad + g.sheetH}" x2="${dimLeftX - 4}" y2="${g.pad + g.sheetH}" stroke="#525960" stroke-width="0.8"/>
-  <line x1="${dimLeftX}" y1="${g.pad}" x2="${dimLeftX}" y2="${g.pad + g.sheetH}" stroke="#171A1C" stroke-width="1" marker-start="url(#dimArr)" marker-end="url(#dimArr)"/>
-  <text x="${dimLeftX - 6}" y="${g.pad + g.sheetH / 2}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="#171A1C" transform="rotate(-90 ${dimLeftX - 6} ${g.pad + g.sheetH / 2})">${g.sheetH} mm</text>
+  <line x1="${g.pad}" y1="${g.pad - 6}" x2="${g.pad}" y2="${dimTopY - 4}" stroke="${p.witness}" stroke-width="0.8"/>
+  <line x1="${g.pad + g.sheetW}" y1="${g.pad - 6}" x2="${g.pad + g.sheetW}" y2="${dimTopY - 4}" stroke="${p.witness}" stroke-width="0.8"/>
+  <line x1="${g.pad}" y1="${dimTopY}" x2="${g.pad + g.sheetW}" y2="${dimTopY}" stroke="${p.dim}" stroke-width="1" marker-start="url(#dimArr)" marker-end="url(#dimArr)"/>
+  <text x="${g.pad + g.sheetW / 2}" y="${dimTopY - 5}" text-anchor="middle" font-family="Chivo Mono, ui-monospace, monospace" font-size="11" font-weight="600" fill="${p.dim}">${g.sheetW} mm blank width</text>
+  <line x1="${g.pad - 6}" y1="${g.pad}" x2="${dimLeftX - 4}" y2="${g.pad}" stroke="${p.witness}" stroke-width="0.8"/>
+  <line x1="${g.pad - 6}" y1="${g.pad + g.sheetH}" x2="${dimLeftX - 4}" y2="${g.pad + g.sheetH}" stroke="${p.witness}" stroke-width="0.8"/>
+  <line x1="${dimLeftX}" y1="${g.pad}" x2="${dimLeftX}" y2="${g.pad + g.sheetH}" stroke="${p.dim}" stroke-width="1" marker-start="url(#dimArr)" marker-end="url(#dimArr)"/>
+  <text x="${dimLeftX - 6}" y="${g.pad + g.sheetH / 2}" text-anchor="middle" font-family="Chivo Mono, ui-monospace, monospace" font-size="11" font-weight="600" fill="${p.dim}" transform="rotate(-90 ${dimLeftX - 6} ${g.pad + g.sheetH / 2})">${g.sheetH} mm</text>
   ${ghostSvg}
   <path d="${pathD}" fill="url(#kraftHatch)" stroke="none"/>
-  <path d="${pathD}" fill="#E6DAC5" fill-opacity="0.46" stroke="#B83A24" stroke-width="2.1" stroke-linejoin="miter"/>
+  <path d="${pathD}" fill="${p.fill}" fill-opacity="${p.fillOp}" stroke="${p.cut}" stroke-width="2.1" stroke-linejoin="miter"/>
   ${creaseLines}
   ${texts}
   <!-- 2-column ISO Engineering Title Block -->
-  <rect x="${tbX}" y="${tbY}" width="${tbW}" height="${tbH}" fill="#FCFBF7" stroke="#171A1C" stroke-width="1.1"/>
-  <line x1="${tbSplit}" y1="${tbY}" x2="${tbSplit}" y2="${tbY + tbH}" stroke="#171A1C" stroke-width="0.9"/>
-  <text x="${tbX + (tbSplit - tbX) / 2}" y="${tbY + 19}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600" fill="#B83A24">KARDUS CAD</text>
-  <text x="${tbSplit + (tbX + tbW - tbSplit) / 2}" y="${tbY + 19}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600" fill="#171A1C">FEFCO ${g.style} · ${g.flute}-FLUTE · ${nesting.perSheet}/SHT (${nesting.yieldPct}%)</text>
+  <rect x="${tbX}" y="${tbY}" width="${tbW}" height="${tbH}" fill="${p.tbBg}" stroke="${p.tbStroke}" stroke-width="1.1"/>
+  <line x1="${tbSplit}" y1="${tbY}" x2="${tbSplit}" y2="${tbY + tbH}" stroke="${p.tbStroke}" stroke-width="0.9"/>
+  <text x="${tbX + (tbSplit - tbX) / 2}" y="${tbY + 19}" text-anchor="middle" font-family="Chivo Mono, ui-monospace, monospace" font-size="9.5" font-weight="600" fill="${p.tbBrand}">KARDUS CAD</text>
+  <text x="${tbSplit + (tbX + tbW - tbSplit) / 2}" y="${tbY + 19}" text-anchor="middle" font-family="Chivo Mono, ui-monospace, monospace" font-size="9.5" font-weight="600" fill="${p.tbText}">FEFCO ${g.style} · ${g.flute}-FLUTE · ${nesting.perSheet}/SHT (${nesting.yieldPct}%)</text>
 </svg>`;
   return { valid: true, style: g.style, sheetWMm: g.sheetW, sheetHMm: g.sheetH, flute: g.flute, nesting, svg };
 }
@@ -625,8 +668,8 @@ export function generateIsometricBoxSvg({ lMm = 168, wMm = 140, hMm = 100, flute
   <!-- Engraved status bezel -->
   <rect x="82" y="8" width="176" height="22" fill="#171A1C" stroke="${tierColor}" stroke-width="1.3"/>
   <circle cx="96" cy="19" r="3.2" fill="${tierColor}"/>
-  <text x="176" y="22.5" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600" fill="#FCFBF7" letter-spacing="0.04em">${tierLabel}</text>
-  <text x="170" y="305" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="#525960">${Math.round(lMm)}×${Math.round(wMm)}×${Math.round(hMm)} mm · ${f.id}-flute (${f.thicknessMm} mm)</text>
+  <text x="176" y="22.5" text-anchor="middle" font-family="Chivo Mono, ui-monospace, monospace" font-size="9.5" font-weight="600" fill="#FCFBF7" letter-spacing="0.04em">${tierLabel}</text>
+  <text x="170" y="305" text-anchor="middle" font-family="Chivo Mono, ui-monospace, monospace" font-size="11" font-weight="600" fill="#525960">${Math.round(lMm)}×${Math.round(wMm)}×${Math.round(hMm)} mm · ${f.id}-flute (${f.thicknessMm} mm)</text>
 </svg>`;
 }
 
