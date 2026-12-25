@@ -19,6 +19,15 @@ export class App {
   };
 }
 
+function renderQuotePreview(flutes) {
+  const el = document.querySelector("#mill-quote-preview");
+  if (!el) return;
+  el.innerHTML = ["E", "B", "C"].map((id) => {
+    const q = quoteCorrugatedBox({ l_mm: 168, w_mm: 140, h_mm: 100, flute: id, quantity: 500 }, flutes);
+    return `<div class="qcell"><div class="k">${id}-Flute · 500× Mug Mailer</div><div class="v">$${q.unitUsd.toFixed(3)}/ea · $${q.totalUsd.toFixed(0)}</div></div>`;
+  }).join("");
+}
+
 async function renderCatalog() {
   const tbody = document.querySelector("#mill-tbody");
   const status = document.querySelector("#rule-status");
@@ -26,17 +35,18 @@ async function renderCatalog() {
   const loaded = await loadMillFlutes();
   tbody.innerHTML = loaded.flutes.map(
     (f) => `<tr>
-      <td>${f.label}</td>
+      <td><strong>${f.label}</strong></td>
       <td>${f.ect}</td>
       <td>${f.kerfMm} mm</td>
-      <td><input type="number" step="0.05" min="0.5" max="10" data-rate="${f.id}" value="${f.sheetRateUsdPerM2.toFixed(2)}" style="width:76px;font-family:inherit"/></td>
-      <td><input type="number" step="10" min="50" max="5000" data-moq="${f.id}" value="${f.minOrderQty}" style="width:76px;font-family:inherit"/></td>
+      <td><input type="number" step="0.05" min="0.5" max="10" data-rate="${f.id}" value="${f.sheetRateUsdPerM2.toFixed(2)}"/></td>
+      <td><input type="number" step="10" min="50" max="5000" data-moq="${f.id}" value="${f.minOrderQty}"/></td>
     </tr>`
   ).join("");
+  renderQuotePreview(loaded.flutes);
   if (status) {
     status.textContent = loaded.live
-      ? `Live override active (updated ${loaded.updatedAt}). Kardus reads this across origins on its next call.`
-      : "Showing default public mill rates. Edit and click Publish to test cross-origin rule updates.";
+      ? `LIVE OVERRIDE ACTIVE (${loaded.updatedAt.slice(0, 19)}Z) — Kardus Studio reads this across origins on its next call.`
+      : "Default public mill rates active. Edit & click Publish to push live rules across origins.";
   }
 }
 

@@ -180,6 +180,12 @@ function render() {
     btn.classList.toggle("active", btn.dataset.preset === state.id);
   });
 
+  const shaveBtn = document.querySelector("#btn-shave");
+  if (shaveBtn) {
+    const opt = optimizeBoxPareto(state);
+    shaveBtn.textContent = opt.canOptimize ? `Shave -${opt.trimMm} mm` : "Tier Optimal";
+  }
+
   const log = document.querySelector("#commit-log");
   if (log && state.lastCommit) {
     log.textContent = `Sealed ${state.lastCommit.sku} · ${state.lastCommit.dims} · sha256:${state.lastCommit.sha256.slice(0, 12)}`;
@@ -199,7 +205,7 @@ function renderBenchmark() {
     ["Valid CAD", `${s.dielineValidPct}%`, "ok"],
     ["Median Solver", `${s.medianSolverMs} ms`, ""],
   ]
-    .map(([k, v, cls]) => `<div class="metric"><div class="k">${k}</div><div class="v ${cls}">${v}</div></div>`)
+    .map(([k, v, cls]) => `<div class="rd"><span class="k">${k}</span><span class="v ${cls}">${v}</span></div>`)
     .join("");
 
   tbody.innerHTML = bench.rows

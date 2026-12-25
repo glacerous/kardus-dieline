@@ -404,8 +404,8 @@ export function generateFefcoSvg(spec) {
   const g = buildGeometry(spec);
   const nesting = computeSheetNesting(g.sheetW, g.sheetH);
   const pathD = g.cutPts.map(([x, y], i) => `${i === 0 ? "M" : "L"} ${x} ${y}`).join(" ") + " Z";
-  const vbW = g.sheetW + g.pad * 2 + 12;
-  const vbH = g.sheetH + g.pad * 2 + 34;
+  const vbW = g.sheetW + g.pad * 2 + 16;
+  const vbH = g.sheetH + g.pad * 2 + 40;
 
   let ghostSvg = "";
   if (spec.ghostDims && (spec.ghostDims.lMm !== Math.round(spec.lMm) || spec.ghostDims.wMm !== Math.round(spec.wMm) || spec.ghostDims.hMm !== Math.round(spec.hMm))) {
@@ -413,46 +413,56 @@ export function generateFefcoSvg(spec) {
     const gPath = gg.cutPts.map(([x, y], i) => `${i === 0 ? "M" : "L"} ${x} ${y}`).join(" ") + " Z";
     const dw = gg.sheetW - g.sheetW;
     const dh = gg.sheetH - g.sheetH;
-    ghostSvg = `<path d="${gPath}" fill="#B83A24" fill-opacity="0.06" stroke="#B83A24" stroke-width="1.2" stroke-dasharray="4 3"/>
+    ghostSvg = `<path d="${gPath}" fill="#B83A24" fill-opacity="0.06" stroke="#B83A24" stroke-width="1.25" stroke-dasharray="4 3"/>
   <text x="${g.pad + g.sheetW / 2}" y="${g.pad + 18}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="#B83A24">TRIMMED ${dw > 0 ? `-${dw}W` : ""}${dh > 0 ? ` -${dh}H` : ""} mm</text>`;
   }
 
   const dimTopY = g.pad - 18;
   const dimLeftX = g.pad - 20;
   const creaseLines = g.creases
-    .map(([x1, y1, x2, y2]) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#1F568B" stroke-width="1.4" stroke-dasharray="6 4"/>`)
+    .map(([x1, y1, x2, y2]) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#1F568B" stroke-width="1.5" stroke-dasharray="6 4"/>`)
     .join("\n  ");
   const texts = g.labels
     .map(([x, y, t]) => `<text x="${x}" y="${y}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="#171A1C">${t}</text>`)
     .join("\n  ");
 
-  const tbW = Math.min(290, Math.max(248, Math.round(vbW * 0.56)));
-  const tbH = 26;
-  const tbX = vbW - tbW - 8;
-  const tbY = vbH - tbH - 6;
+  const tbW = Math.min(350, Math.max(300, Math.round(vbW * 0.72)));
+  const tbH = 30;
+  const tbX = vbW - tbW - 10;
+  const tbY = vbH - tbH - 8;
+  const tbSplit = Math.round(tbX + tbW * 0.27);
 
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${vbW} ${vbH}" data-fefco="${g.style}" data-valid="true">
   <defs>
     <marker id="dimArr" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
-      <path d="M0,1 L8,4 L0,7 z" fill="#525960"/>
+      <path d="M0,1 L8,4 L0,7 z" fill="#171A1C"/>
     </marker>
+    <pattern id="kraftHatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#C7B9A0" stroke-width="0.9" stroke-opacity="0.4"/>
+    </pattern>
   </defs>
+  <!-- Architectural drawing frame & registration marks -->
+  <rect x="4" y="4" width="${vbW - 8}" height="${vbH - 8}" fill="none" stroke="#171A1C" stroke-width="0.8" stroke-opacity="0.28"/>
+  <path d="M4,14 H14 M10,4 V14 M${vbW - 14},14 H${vbW - 4} M${vbW - 10},4 V14 M4,${vbH - 14} H14 M10,${vbH - 14} V${vbH - 4}" stroke="#171A1C" stroke-width="0.9" stroke-opacity="0.45"/>
   <!-- Blueprint witness lines & dimension arrows -->
-  <line x1="${g.pad}" y1="${g.pad - 6}" x2="${g.pad}" y2="${dimTopY - 4}" stroke="#8B8578" stroke-width="0.8"/>
-  <line x1="${g.pad + g.sheetW}" y1="${g.pad - 6}" x2="${g.pad + g.sheetW}" y2="${dimTopY - 4}" stroke="#8B8578" stroke-width="0.8"/>
-  <line x1="${g.pad}" y1="${dimTopY}" x2="${g.pad + g.sheetW}" y2="${dimTopY}" stroke="#525960" stroke-width="1" marker-start="url(#dimArr)" marker-end="url(#dimArr)"/>
-  <text x="${g.pad + g.sheetW / 2}" y="${dimTopY - 5}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#525960">${g.sheetW} mm blank width</text>
-  <line x1="${g.pad - 6}" y1="${g.pad}" x2="${dimLeftX - 4}" y2="${g.pad}" stroke="#8B8578" stroke-width="0.8"/>
-  <line x1="${g.pad - 6}" y1="${g.pad + g.sheetH}" x2="${dimLeftX - 4}" y2="${g.pad + g.sheetH}" stroke="#8B8578" stroke-width="0.8"/>
-  <line x1="${dimLeftX}" y1="${g.pad}" x2="${dimLeftX}" y2="${g.pad + g.sheetH}" stroke="#525960" stroke-width="1" marker-start="url(#dimArr)" marker-end="url(#dimArr)"/>
-  <text x="${dimLeftX - 6}" y="${g.pad + g.sheetH / 2}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#525960" transform="rotate(-90 ${dimLeftX - 6} ${g.pad + g.sheetH / 2})">${g.sheetH} mm</text>
+  <line x1="${g.pad}" y1="${g.pad - 6}" x2="${g.pad}" y2="${dimTopY - 4}" stroke="#525960" stroke-width="0.8"/>
+  <line x1="${g.pad + g.sheetW}" y1="${g.pad - 6}" x2="${g.pad + g.sheetW}" y2="${dimTopY - 4}" stroke="#525960" stroke-width="0.8"/>
+  <line x1="${g.pad}" y1="${dimTopY}" x2="${g.pad + g.sheetW}" y2="${dimTopY}" stroke="#171A1C" stroke-width="1" marker-start="url(#dimArr)" marker-end="url(#dimArr)"/>
+  <text x="${g.pad + g.sheetW / 2}" y="${dimTopY - 5}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="#171A1C">${g.sheetW} mm blank width</text>
+  <line x1="${g.pad - 6}" y1="${g.pad}" x2="${dimLeftX - 4}" y2="${g.pad}" stroke="#525960" stroke-width="0.8"/>
+  <line x1="${g.pad - 6}" y1="${g.pad + g.sheetH}" x2="${dimLeftX - 4}" y2="${g.pad + g.sheetH}" stroke="#525960" stroke-width="0.8"/>
+  <line x1="${dimLeftX}" y1="${g.pad}" x2="${dimLeftX}" y2="${g.pad + g.sheetH}" stroke="#171A1C" stroke-width="1" marker-start="url(#dimArr)" marker-end="url(#dimArr)"/>
+  <text x="${dimLeftX - 6}" y="${g.pad + g.sheetH / 2}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="#171A1C" transform="rotate(-90 ${dimLeftX - 6} ${g.pad + g.sheetH / 2})">${g.sheetH} mm</text>
   ${ghostSvg}
-  <path d="${pathD}" fill="#EAE4D7" fill-opacity="0.58" stroke="#B83A24" stroke-width="2" stroke-linejoin="miter"/>
+  <path d="${pathD}" fill="url(#kraftHatch)" stroke="none"/>
+  <path d="${pathD}" fill="#E6DAC5" fill-opacity="0.46" stroke="#B83A24" stroke-width="2.1" stroke-linejoin="miter"/>
   ${creaseLines}
   ${texts}
-  <!-- Engineering Title Block -->
-  <rect x="${tbX}" y="${tbY}" width="${tbW}" height="${tbH}" fill="#FCFBF7" stroke="#525960" stroke-width="1"/>
-  <text x="${tbX + tbW / 2}" y="${tbY + 16.5}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="#171A1C">FEFCO ${g.style} · ${g.flute}-FLUTE · ${nesting.perSheet}/SHT (${nesting.yieldPct}%)</text>
+  <!-- 2-column ISO Engineering Title Block -->
+  <rect x="${tbX}" y="${tbY}" width="${tbW}" height="${tbH}" fill="#FCFBF7" stroke="#171A1C" stroke-width="1.1"/>
+  <line x1="${tbSplit}" y1="${tbY}" x2="${tbSplit}" y2="${tbY + tbH}" stroke="#171A1C" stroke-width="0.9"/>
+  <text x="${tbX + (tbSplit - tbX) / 2}" y="${tbY + 19}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600" fill="#B83A24">KARDUS CAD</text>
+  <text x="${tbSplit + (tbX + tbW - tbSplit) / 2}" y="${tbY + 19}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600" fill="#171A1C">FEFCO ${g.style} · ${g.flute}-FLUTE · ${nesting.perSheet}/SHT (${nesting.yieldPct}%)</text>
 </svg>`;
   return { valid: true, style: g.style, sheetWMm: g.sheetW, sheetHMm: g.sheetH, flute: g.flute, nesting, svg };
 }
@@ -479,23 +489,61 @@ export function generateDxf(spec) {
 }
 
 /**
- * Render a 2.5D isometric kraft carton SVG with folding dust flaps, lid tuck lip,
- * and a dashed volumetric carrier tier wireframe (red = over cliff, green = under cliff).
+ * Render an Anatomy-crafted 2.5D isometric kraft carton sitting on an anodized aluminum
+ * weigh-platen with corner socket screws, mm ruler ticks, corrugated flute edge-lip,
+ * isometric shipping stencil, hinged lid/dust flaps, and volumetric tier gauge rail.
  */
 export function generateIsometricBoxSvg({ lMm = 168, wMm = 140, hMm = 100, flute = "E", foldRatio = 1, dimDriven = false, shaved = false }) {
   const maxD = Math.max(lMm, wMm, hMm, 40);
-  const scale = 122 / maxD;
+  const scale = 112 / maxD;
   const L = lMm * scale;
   const W = wMm * scale;
   const H = hMm * scale;
   const r = Math.max(0, Math.min(1, Number(foldRatio)));
+  const f = FLUTES[flute] || FLUTES.E;
+  const wallT = Math.max(1.8, f.thicknessMm * 0.9);
 
   const iso = (x, y, z) => [
-    Math.round((165 + (x - y) * 0.866) * 10) / 10,
-    Math.round((166 + (x + y) * 0.5 - z) * 10) / 10,
+    Math.round((170 + (x - y) * 0.866) * 10) / 10,
+    Math.round((156 + (x + y) * 0.5 - z) * 10) / 10,
   ];
   const poly = (pts) => pts.map(([x, y]) => `${x},${y}`).join(" ");
 
+  // Anodized aluminum weigh-platen base under the carton
+  const px = 28;
+  const py = 28;
+  const pt = 14;
+  const b00 = iso(-px, -py, 0);
+  const bL0 = iso(L + px, -py, 0);
+  const bLW = iso(L + px, W + py, 0);
+  const b0W = iso(-px, W + py, 0);
+  const d00 = iso(-px, -py, -pt);
+  const dL0 = iso(L + px, -py, -pt);
+  const dLW = iso(L + px, W + py, -pt);
+  const d0W = iso(-px, W + py, -pt);
+
+  // Ruler tick marks along front-right platen bevel
+  const ticks = [];
+  for (let i = 1; i <= 11; i++) {
+    const frac = i / 12;
+    const tx = -px + (L + 2 * px) * frac;
+    const tTop = iso(tx, W + py, 0);
+    const tLen = i % 3 === 0 ? 7 : 4;
+    const tBot = iso(tx, W + py, -tLen);
+    ticks.push(`<line x1="${tTop[0]}" y1="${tTop[1]}" x2="${tBot[0]}" y2="${tBot[1]}" stroke="${i % 3 === 0 ? "#EAE4D7" : "#8B939B"}" stroke-width="${i % 3 === 0 ? 1.1 : 0.7}"/>`);
+  }
+
+  // 4 corner socket screws on top of the platen
+  const screws = [
+    iso(-px + 10, -py + 10, 0),
+    iso(L + px - 10, -py + 10, 0),
+    iso(L + px - 10, W + py - 10, 0),
+    iso(-px + 10, W + py - 10, 0),
+  ]
+    .map(([sx, sy]) => `<ellipse cx="${sx}" cy="${sy}" rx="3.2" ry="1.9" fill="#525960" stroke="#171A1C" stroke-width="0.7"/><circle cx="${sx}" cy="${sy}" r="0.9" fill="#171A1C"/>`)
+    .join("");
+
+  // Carton corners
   const p000 = iso(0, 0, 0);
   const pL00 = iso(L, 0, 0);
   const pLW0 = iso(L, W, 0);
@@ -505,29 +553,22 @@ export function generateIsometricBoxSvg({ lMm = 168, wMm = 140, hMm = 100, flute
   const pLWH = iso(L, W, H);
   const p0WH = iso(0, W, H);
 
-  // Volumetric tier wireframe envelope slightly outside box
-  const pad = 7;
-  const w000 = iso(-pad, -pad, -3);
-  const wL00 = iso(L + pad, -pad, -3);
-  const wLW0 = iso(L + pad, W + pad, -3);
-  const w0W0 = iso(-pad, W + pad, -3);
-  const w00H = iso(-pad, -pad, H + pad);
-  const wL0H = iso(L + pad, -pad, H + pad);
-  const wLWH = iso(L + pad, W + pad, H + pad);
-  const w0WH = iso(-pad, W + pad, H + pad);
+  // Carrier tier gauge bar + status accent
   const tierColor = shaved ? "#1F6E4A" : dimDriven ? "#B83A24" : "#1F6E4A";
   const tierLabel = shaved ? "UNDER TIER CLIFF" : dimDriven ? "OVER DIM CLIFF" : "ACTUAL WEIGHT TIER";
+  const gA = iso(-px + 6, W + py - 4, 0);
+  const gB = iso(L + px - 6, W + py - 4, 0);
 
   // Left & right dust flaps fold inward as foldRatio -> 1
-  const dustAng = (1 - r) * 1.15;
-  const dustLen = Math.min(W * 0.42, H * 0.5);
+  const dustAng = (1 - r) * 1.1;
+  const dustLen = Math.min(W * 0.42, H * 0.48);
   const lFlapTopA = iso(-dustLen * Math.sin(dustAng), 0, H + dustLen * Math.cos(dustAng));
   const lFlapTopB = iso(-dustLen * Math.sin(dustAng), W, H + dustLen * Math.cos(dustAng));
   const rFlapTopA = iso(L + dustLen * Math.sin(dustAng), 0, H + dustLen * Math.cos(dustAng));
   const rFlapTopB = iso(L + dustLen * Math.sin(dustAng), W, H + dustLen * Math.cos(dustAng));
 
   // Lid hinges along back-right edge (0,0,H) -> (L,0,H)
-  const angle = (1 - r) * 1.85;
+  const angle = (1 - r) * 1.78;
   const lidY = W * Math.cos(angle);
   const lidZ = H + W * Math.sin(angle);
   const pLidL = iso(0, lidY, lidZ);
@@ -539,29 +580,53 @@ export function generateIsometricBoxSvg({ lMm = 168, wMm = 140, hMm = 100, flute
   const pTuckL = iso(0, lidY + tuckLen * Math.cos(tuckAng), lidZ - tuckLen * Math.sin(tuckAng));
   const pTuckR = iso(L, lidY + tuckLen * Math.cos(tuckAng), lidZ - tuckLen * Math.sin(tuckAng));
 
-  const f = FLUTES[flute] || FLUTES.E;
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 302" data-iso="true" data-fold="${r.toFixed(2)}" data-tier-state="${shaved ? "ok" : dimDriven ? "cliff" : "ok"}">
-  <polygon points="${poly([p000, pL00, pLW0, p0W0])}" fill="#D5CCB9" fill-opacity="0.6" transform="translate(0,11)"/>
-  <!-- Volumetric tier wireframe -->
-  <polygon points="${poly([w00H, wL0H, wLWH, w0WH])}" fill="none" stroke="${tierColor}" stroke-width="1.2" stroke-dasharray="4 3" opacity="0.8"/>
-  <line x1="${w0W0[0]}" y1="${w0W0[1]}" x2="${w0WH[0]}" y2="${w0WH[1]}" stroke="${tierColor}" stroke-width="1" stroke-dasharray="4 3" opacity="0.6"/>
-  <line x1="${wLW0[0]}" y1="${wLW0[1]}" x2="${wLWH[0]}" y2="${wLWH[1]}" stroke="${tierColor}" stroke-width="1" stroke-dasharray="4 3" opacity="0.6"/>
-  <line x1="${wL00[0]}" y1="${wL00[1]}" x2="${wL0H[0]}" y2="${wL0H[1]}" stroke="${tierColor}" stroke-width="1" stroke-dasharray="4 3" opacity="0.6"/>
+  // Shipping stencil bars on front-right wall
+  const s1 = iso(L * 0.16, W, H * 0.62);
+  const s2 = iso(L * 0.48, W, H * 0.62);
+  const s3 = iso(L * 0.16, W, H * 0.44);
+  const s4 = iso(L * 0.36, W, H * 0.44);
+  const bBars = [0.64, 0.68, 0.72, 0.77, 0.81, 0.86].map((frac, idx) => {
+    const ba = iso(L * frac, W, H * 0.22);
+    const bb = iso(L * frac, W, H * 0.48);
+    return `<line x1="${ba[0]}" y1="${ba[1]}" x2="${bb[0]}" y2="${bb[1]}" stroke="#2B2118" stroke-opacity="0.58" stroke-width="${idx % 2 === 0 ? 1.8 : 1}"/>`;
+  }).join("");
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 318" data-iso="true" data-fold="${r.toFixed(2)}" data-tier-state="${shaved ? "ok" : dimDriven ? "cliff" : "ok"}">
+  <!-- Weigh-platen soft contact shadow -->
+  <polygon points="${poly([d00, dL0, dLW, d0W])}" fill="#171A1C" fill-opacity="0.14" transform="translate(0,10)"/>
+  <!-- Anodized aluminum weigh-platen base -->
+  <polygon points="${poly([b00, bL0, bLW, b0W])}" fill="#2F353B" stroke="#171A1C" stroke-width="1"/>
+  <polygon points="${poly([b0W, bLW, dLW, d0W])}" fill="#20252A" stroke="#171A1C" stroke-width="1"/>
+  <polygon points="${poly([bL0, bLW, dLW, dL0])}" fill="#171A1C" stroke="#0F1214" stroke-width="1"/>
+  ${ticks.join("")}
+  ${screws}
+  <!-- Status rail embedded in platen -->
+  <line x1="${gA[0]}" y1="${gA[1]}" x2="${gB[0]}" y2="${gB[1]}" stroke="${tierColor}" stroke-width="2.6" stroke-linecap="square"/>
+  <!-- Carton platen shadow -->
+  <polygon points="${poly([p000, pL00, pLW0, p0W0])}" fill="#111417" fill-opacity="0.32" transform="translate(3,5)"/>
   <!-- Interior & dust flaps -->
-  <polygon points="${poly([p00H, pL0H, pLWH, p0WH])}" fill="#7B5C38" stroke="#525960" stroke-width="0.8"/>
-  <polygon points="${poly([p00H, p0WH, lFlapTopB, lFlapTopA])}" fill="#C19A67" stroke="#525960" stroke-width="0.8"/>
-  <polygon points="${poly([pL0H, pLWH, rFlapTopB, rFlapTopA])}" fill="#A9804F" stroke="#525960" stroke-width="0.8"/>
-  <!-- Carton walls -->
-  <polygon points="${poly([p000, p0W0, p0WH, p00H])}" fill="#C9A472" stroke="#171A1C" stroke-width="1.1" stroke-linejoin="round"/>
-  <polygon points="${poly([p0W0, pLW0, pLWH, p0WH])}" fill="#AE8452" stroke="#171A1C" stroke-width="1.1" stroke-linejoin="round"/>
-  <polygon points="${poly([pL00, pLW0, pLWH, pL0H])}" fill="#997044" stroke="#171A1C" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="${poly([p00H, pL0H, pLWH, p0WH])}" fill="#6F5131" stroke="#3D2C1A" stroke-width="0.8"/>
+  <polygon points="${poly([p00H, p0WH, lFlapTopB, lFlapTopA])}" fill="#C19A67" stroke="#5E4429" stroke-width="0.9"/>
+  <polygon points="${poly([pL0H, pLWH, rFlapTopB, rFlapTopA])}" fill="#A9804F" stroke="#5E4429" stroke-width="0.9"/>
+  <!-- Carton walls with corrugated 4-tone kraft shading -->
+  <polygon points="${poly([p000, p0W0, p0WH, p00H])}" fill="#C9A472" stroke="#171A1C" stroke-width="1.15" stroke-linejoin="round"/>
+  <polygon points="${poly([p0W0, pLW0, pLWH, p0WH])}" fill="#B28955" stroke="#171A1C" stroke-width="1.15" stroke-linejoin="round"/>
+  <polygon points="${poly([pL00, pLW0, pLWH, pL0H])}" fill="#936B3F" stroke="#171A1C" stroke-width="1.15" stroke-linejoin="round"/>
+  <!-- Shipping stencil & barcode on front face -->
+  <line x1="${s1[0]}" y1="${s1[1]}" x2="${s2[0]}" y2="${s2[1]}" stroke="#2B2118" stroke-opacity="0.55" stroke-width="2"/>
+  <line x1="${s3[0]}" y1="${s3[1]}" x2="${s4[0]}" y2="${s4[1]}" stroke="#2B2118" stroke-opacity="0.4" stroke-width="1.3"/>
+  ${bBars}
+  <!-- Corrugated flute edge lip along open top rim -->
+  <line x1="${p0WH[0]}" y1="${p0WH[1]}" x2="${pLWH[0]}" y2="${pLWH[1]}" stroke="#DFC7A0" stroke-width="${wallT}" stroke-linecap="square" opacity="0.8"/>
   <!-- Hinged lid + front tuck lip -->
   <polygon points="${poly([p00H, pL0H, pLidR, pLidL])}" fill="#DFC7A0" stroke="#B83A24" stroke-width="1.2" stroke-linejoin="round"/>
-  <polygon points="${poly([pLidL, pLidR, pTuckR, pTuckL])}" fill="#D2B486" stroke="#B83A24" stroke-width="1" stroke-linejoin="round"/>
+  <polygon points="${poly([pLidL, pLidR, pTuckR, pTuckL])}" fill="#D2B486" stroke="#B83A24" stroke-width="1.05" stroke-linejoin="round"/>
   <line x1="${p00H[0]}" y1="${p00H[1]}" x2="${pL0H[0]}" y2="${pL0H[1]}" stroke="#1F568B" stroke-width="1.6" stroke-dasharray="4 3"/>
-  <rect x="86" y="6" width="158" height="20" fill="#FCFBF7" stroke="${tierColor}" stroke-width="1.2"/>
-  <text x="165" y="19.5" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600" fill="${tierColor}">${tierLabel}</text>
-  <text x="165" y="290" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="#525960">${Math.round(lMm)}×${Math.round(wMm)}×${Math.round(hMm)} mm · ${f.id}-flute (${f.thicknessMm} mm)</text>
+  <!-- Engraved status bezel -->
+  <rect x="82" y="8" width="176" height="22" fill="#171A1C" stroke="${tierColor}" stroke-width="1.3"/>
+  <circle cx="96" cy="19" r="3.2" fill="${tierColor}"/>
+  <text x="176" y="22.5" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600" fill="#FCFBF7" letter-spacing="0.04em">${tierLabel}</text>
+  <text x="170" y="305" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="#525960">${Math.round(lMm)}×${Math.round(wMm)}×${Math.round(hMm)} mm · ${f.id}-flute (${f.thicknessMm} mm)</text>
 </svg>`;
 }
 

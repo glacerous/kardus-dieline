@@ -5,43 +5,116 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Kardus Carrier Rates — DIM-Weight Divisors</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600&family=Space+Grotesk:wght@600;700&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" />
   <style>
-    :root { --bg:#F4F1EA; --surface:#FCFBF7; --ink:#171A1C; --muted:#525960; --border:#CFC7B8; --accent:#1F568B; }
-    * { box-sizing:border-box; }
-    body { margin:0; background:var(--bg); color:var(--ink); font-family:"IBM Plex Sans",sans-serif; padding:24px; }
-    h1 { font-family:"Space Grotesk",sans-serif; margin:0 0 6px; }
-    .sub { color:var(--muted); margin:0 0 18px; }
-    main { display:grid; grid-template-columns:1fr 380px; gap:20px; align-items:start; }
-    .card { background:var(--surface); border:1px solid var(--border); padding:16px; }
-    table { width:100%; border-collapse:collapse; font-family:"IBM Plex Mono",monospace; font-size:13px; font-variant-numeric:tabular-nums; }
-    th, td { text-align:left; padding:8px; border-bottom:1px solid var(--border); }
-    .actions { display:flex; gap:8px; margin-top:12px; align-items:center; flex-wrap:wrap; }
-    button { font-family:inherit; font-size:13px; padding:6px 12px; border:1px solid var(--border); background:var(--surface); cursor:pointer; }
-    .primary { background:var(--accent); color:#FCFBF7; border-color:var(--accent); font-weight:600; }
-    #rule-status { font-size:12px; color:var(--muted); margin:10px 0 0; }
-    #assistant-status { font-size:12px; color:var(--muted); margin:6px 0; }
-    @media (max-width:900px) { main { grid-template-columns:1fr; } }
+    :root {
+      --bg: #F3F6F9; --surface: #FAFBFD; --panel: #E6ECF2; --ink: #131B24; --muted: #4B5B6B;
+      --border: #C3CED9; --accent: #16324F; --cliff: #B83A24;
+      --ns-primary: #16324F; --ns-accent: #16324F; --ns-bg: #F3F6F9; --ns-panelbg: #FAFBFD;
+      --ns-fg: #131B24; --ns-muted: #4B5B6B; --ns-border: #C3CED9; --ns-msgbg: #EBF0F5;
+      --ns-user-bg: #131B24; --ns-user-fg: #FAFBFD; --ns-radius: 0px; --ns-font: "IBM Plex Sans", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: "IBM Plex Sans", sans-serif; }
+    .topbar {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+      padding: 0 20px; min-height: 50px; background: var(--surface); border-bottom: 1.5px solid var(--ink);
+    }
+    .brand { display: flex; align-items: baseline; gap: 10px; }
+    .brand h1 { font-family: "Space Grotesk", sans-serif; font-size: 19px; margin: 0; color: var(--accent); letter-spacing: 0.03em; }
+    .brand span { font-family: "IBM Plex Mono", monospace; font-size: 10.5px; color: var(--muted); }
+    nav { display: flex; gap: 6px; }
+    nav a {
+      font-family: "IBM Plex Mono", monospace; font-size: 11px; text-decoration: none;
+      color: var(--ink); border: 1px solid var(--border); padding: 4px 10px; background: var(--bg);
+    }
+    nav a:hover { border-color: var(--accent); color: var(--accent); }
+    main { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(330px, 385px); min-height: calc(100vh - 50px); }
+    .tariff-pane { border-right: 1.5px solid var(--ink); display: flex; flex-direction: column; }
+    .block { padding: 16px 20px; border-bottom: 1px solid var(--border); background: var(--surface); }
+    .block.paper { background: var(--bg); }
+    .block h2 { font-family: "Space Grotesk", sans-serif; font-size: 13px; text-transform: uppercase; letter-spacing: 0.05em; margin: 0 0 10px; color: var(--accent); }
+    .chart-svg { width: 100%; height: auto; display: block; background: var(--surface); border: 1px solid var(--border); }
+    table { width: 100%; border-collapse: collapse; font-family: "IBM Plex Mono", monospace; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+    th, td { text-align: left; padding: 9px 8px; border-bottom: 1px solid var(--border); }
+    th { font-size: 10px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); background: var(--bg); }
+    td input {
+      width: 86px; padding: 4px 6px; border: 1px solid var(--border); background: #FFFEFC;
+      color: var(--ink); font-family: "IBM Plex Mono", monospace; font-size: 12.5px; font-variant-numeric: tabular-nums;
+    }
+    td input:focus { outline: none; border-color: var(--accent); }
+    .actions { display: flex; gap: 8px; margin-top: 12px; align-items: center; flex-wrap: wrap; }
+    .btn-primary {
+      font-family: "IBM Plex Mono", monospace; font-size: 11.5px; font-weight: 600;
+      padding: 6px 14px; border: 1px solid var(--accent); background: var(--accent); color: #FAFBFD; cursor: pointer;
+    }
+    .btn-ghost {
+      font-family: "IBM Plex Mono", monospace; font-size: 11.5px;
+      padding: 6px 12px; border: 1px solid var(--border); background: transparent; color: var(--ink); cursor: pointer;
+    }
+    #rule-status { font-family: "IBM Plex Mono", monospace; font-size: 11px; color: var(--muted); margin: 10px 0 0; }
+    .assistant-pane { padding: 12px 14px; background: var(--panel); display: flex; flex-direction: column; gap: 6px; }
+    .aside-head { display: flex; justify-content: space-between; align-items: center; }
+    .aside-head h2 { font-family: "Space Grotesk", sans-serif; font-size: 13.5px; text-transform: uppercase; letter-spacing: 0.04em; margin: 0; }
+    .tag { font-family: "IBM Plex Mono", monospace; font-size: 9.5px; padding: 2px 6px; border: 1px solid var(--accent); color: var(--accent); background: var(--surface); font-weight: 600; }
+    #assistant-status { font-size: 11px; color: var(--muted); margin: 0; }
+    /* Full runtime reskin */
+    #agent-app { display: flex; flex-direction: column; gap: 6px; }
+    #agent-app .ns-header { border-bottom: 1.5px solid var(--ink) !important; padding: 4px 0 6px !important; }
+    #agent-app .ns-title { font-family: "Space Grotesk", sans-serif !important; font-size: 14px !important; }
+    #agent-app .ns-llmbadge, #agent-app .ns-llmbadge.pending, #agent-app .ns-llmbadge.real {
+      background: var(--surface) !important; color: var(--ink) !important; border: 1px solid var(--ink) !important;
+      border-radius: 0 !important; font-family: "IBM Plex Mono", monospace !important; font-size: 9.5px !important;
+      text-transform: uppercase !important; padding: 2px 6px !important;
+    }
+    #agent-app .ns-devtoggle { border-radius: 0 !important; font-family: "IBM Plex Mono", monospace !important; font-size: 10px !important; background: var(--surface) !important; }
+    #agent-app [data-ns-slot="chat"] > .ns-chat { min-height: 290px !important; max-height: 410px !important; border: 1px solid var(--ink) !important; border-radius: 0 !important; background: var(--surface) !important; }
+    #agent-app .ns-msg { border-radius: 0 !important; font-size: 12px !important; max-width: 96% !important; }
+    #agent-app .ns-msg.bot { background: var(--bg) !important; border-left: 2px solid var(--accent) !important; }
+    #agent-app .ns-msg.user { background: var(--ink) !important; color: var(--surface) !important; }
+    #agent-app #ns-input { border-radius: 0 !important; border: 1px solid var(--border) !important; font-size: 12px !important; }
+    #agent-app #ns-send { border-radius: 0 !important; background: var(--accent) !important; color: #FAFBFD !important; font-family: "IBM Plex Mono", monospace !important; font-size: 11px !important; text-transform: uppercase !important; }
+    #agent-app .ns-agents { border-radius: 0 !important; background: var(--surface) !important; border: 1px solid var(--border) !important; padding: 8px !important; }
+    #agent-app .ns-anode { border-radius: 0 !important; background: var(--bg) !important; border: 1px solid var(--border) !important; padding: 5px 8px !important; }
+    #agent-app .ns-aicon { display: none !important; }
+    #agent-app .ns-settings summary { font-family: "IBM Plex Mono", monospace !important; font-size: 10.5px !important; }
+    @media (max-width: 960px) { main { grid-template-columns: 1fr; } .tariff-pane { border-right: 0; border-bottom: 1.5px solid var(--ink); } }
   </style>
   <script type="module" src="./js/app.js"></script>
   <script type="module" src="./site.js"></script>
 </head>
 <body>
-  <h1>Kardus Carrier Rates</h1>
-  <p class="sub">Independent public volumetric divisors and DIM-weight billing cliffs (Open Agentic Web peer). <a href="https://kardus.azzaky.web.id/">Back to Kardus Studio</a></p>
+  <header class="topbar">
+    <div class="brand">
+      <h1>KARDUS CARRIER RATES</h1>
+      <span>INDEPENDENT VOLUMETRIC TARIFF TERMINAL · PEER 02</span>
+    </div>
+    <nav>
+      <a href="https://kardus.azzaky.web.id/">← Kardus Studio</a>
+      <a href="https://mill.azzaky.web.id/">Mill Spec ↗</a>
+    </nav>
+  </header>
   <main>
-    <section class="card">
-      <table>
-        <thead><tr><th>Carrier</th><th>Divisor (cm³/kg)</th><th>Step</th><th>Base</th><th>Per Step</th></tr></thead>
-        <tbody id="carrier-tbody"></tbody>
-      </table>
-      <div class="actions">
-        <button id="btn-save-carrier" type="button" class="primary">Publish Carrier Divisors</button>
-        <button id="btn-reset-carrier" type="button">Reset Defaults</button>
+    <section class="tariff-pane">
+      <div class="block paper">
+        <h2>Volumetric Billing-Cliff Staircase (DHL vs UPS Reference)</h2>
+        <div id="cliff-chart-mount"></div>
       </div>
-      <p id="rule-status">Loading carrier divisors...</p>
+      <div class="block">
+        <h2>Editable Carrier Divisor Schedule</h2>
+        <table>
+          <thead><tr><th>Carrier</th><th>Divisor (cm³/kg)</th><th>Step</th><th>Base</th><th>Per Step</th></tr></thead>
+          <tbody id="carrier-tbody"></tbody>
+        </table>
+        <div class="actions">
+          <button id="btn-save-carrier" type="button" class="btn-primary">Publish Carrier Divisors</button>
+          <button id="btn-reset-carrier" type="button" class="btn-ghost">Reset Defaults</button>
+        </div>
+        <p id="rule-status">Loading carrier divisors...</p>
+      </div>
     </section>
-    <section id="assistant" class="card">
+    <aside id="assistant" class="assistant-pane">
+      <div class="aside-head"><h2>Carrier Agent</h2><span class="tag">LIVE BRIDGE</span></div>
       <p id="assistant-status" role="status">Connecting carrier assistant...</p>
       <div id="agent-app">
         <div data-ns-slot="header"></div>
@@ -49,7 +122,7 @@
         <div data-ns-slot="agents"></div>
         <div data-ns-slot="settings"></div>
       </div>
-    </section>
+    </aside>
   </main>
 </body>
 </html>
