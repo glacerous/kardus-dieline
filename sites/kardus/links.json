@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "links": [
+    {
+      "url": "https://mill.azzaky.web.id/kardus_mill",
+      "label": "Kardus Mill",
+      "description": "Independent corrugated board grades, flute kerf allowances, MOQ, and quotes."
+    },
+    {
+      "url": "https://carrier.azzaky.web.id/kardus_carrier",
+      "label": "Kardus Carrier Rates",
+      "description": "Independent parcel carrier volumetric divisors and DIM-weight billing cliffs."
+    }
+  ]
+}

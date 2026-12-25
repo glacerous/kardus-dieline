@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kardus — FEFCO Dieline CAD &amp; DIM-Weight Cliff Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600&family=Space+Grotesk:wght@600;700&display=swap" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="module" src="./js/app.js"></script>
+  <script type="module" src="./site.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <h1>Kardus</h1>
+      <span>FEFCO dieline CAD &amp; DIM-weight cliff studio</span>
+    </div>
+    <div class="preset-bar">
+      <button type="button" class="btn" data-preset="ceramic-mug">Ceramic Mug</button>
+      <button type="button" class="btn" data-preset="cold-brew-12">Cold-Brew 12pk</button>
+      <button type="button" class="btn" data-preset="mech-keyboard">Keyboard Kit</button>
+      <button type="button" id="btn-shave" class="btn btn-primary">Shave Cliff</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <section class="canvas-pane" aria-label="Dieline workspace">
+      <div class="controls-row">
+        <div class="field"><label for="inp-l">L (mm)</label><input id="inp-l" type="number" min="40" max="1200" /></div>
+        <div class="field"><label for="inp-w">W (mm)</label><input id="inp-w" type="number" min="30" max="1000" /></div>
+        <div class="field"><label for="inp-h">H (mm)</label><input id="inp-h" type="number" min="20" max="1000" /></div>
+        <div class="field"><label for="inp-style">FEFCO</label><select id="inp-style"><option value="0427">0427 Mailer</option><option value="0201">0201 RSC</option></select></div>
+        <div class="field"><label for="inp-flute">Flute</label><select id="inp-flute"><option value="E">E (1.5 mm)</option><option value="B">B (3.0 mm)</option><option value="C">C (4.0 mm)</option></select></div>
+        <div class="field"><label for="inp-carrier">Carrier</label><select id="inp-carrier"><option value="usps">USPS</option><option value="ups">UPS</option><option value="dhl">DHL</option><option value="jne">JNE</option><option value="pos_id">Pos ID</option></select></div>
+      </div>
+
+      <div class="dieline-stage">
+        <div class="stage-header">
+          <span id="sheet-meta">FEFCO 0427 · E-Flute</span>
+          <span>Cut #B83A24 · Crease #1F568B</span>
+        </div>
+        <div id="dieline-mount"></div>
+      </div>
+
+      <div class="metrics-strip">
+        <div class="metric"><div class="k">DIM Weight</div><div id="m-dim" class="v">—</div></div>
+        <div class="metric"><div class="k">Billable Tier</div><div id="m-billable" class="v">—</div></div>
+        <div class="metric"><div class="k">Est. Rate</div><div id="m-cost" class="v">—</div></div>
+        <div class="metric"><div class="k">Trim to Drop Tier</div><div id="m-trim" class="v">—</div></div>
+      </div>
+    </section>
+
+    <aside id="assistant" class="assistant-pane" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Kardus Agent</h2>
+      <p id="assistant-status" role="status">Connecting assistant...</p>
+      <div id="commit-log"></div>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div data-ns-slot="chat"></div>
+        <div data-ns-slot="agents"></div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </aside>
+  </main>
+</body>
+</html>

@@ -1,0 +1,72 @@
+{
+  "brand": "Kardus",
+  "networks": [
+    {
+      "name": "kardus_studio",
+      "front_man": "kardus_studio_agent",
+      "hocon": "./kardus_studio.network.json",
+      "description": "Parametric FEFCO dieline CAD & DIM-weight cliff studio consulting independent mill and carrier agent peers.",
+      "tags": ["cad", "packaging", "fefco", "dim-weight"],
+      "sample_queries": [
+        "Inspect the current box and check if trimming mm drops a carrier billing tier.",
+        "Ask Kardus Mill to quote 500 E-flute boxes for the current dimensions.",
+        "Ask Kardus Carrier to evaluate DIM cliffs for the current box on DHL."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://router.azzaky.web.id/v1",
+    "publisher_funded": true,
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "https://mill.azzaky.web.id",
+    "https://carrier.azzaky.web.id"
+  ],
+  "peer_policy": {
+    "mode": "allowlist",
+    "deny_origins": [],
+    "note": "Calls independent corrugated mill and parcel carrier rate peers."
+  },
+  "agent_mcp": {
+    "protocol": "kardus-studio-agent-mcp/v1",
+    "network": "kardus_studio",
+    "front_man": "kardus_studio_agent",
+    "available": false,
+    "reason": "Static bundle; public reads are exposed through bridge/bridge-actions.js."
+  },
+  "theme": {
+    "primary": "#B83A24"
+  },
+  "linking": {
+    "protocol": "kardus-studio-link/v1",
+    "exports": [
+      {
+        "network": "kardus_studio",
+        "front_man": "kardus_studio_agent",
+        "aliases": ["kardus_studio", "kardus_studio_agent"],
+        "url": "kardus_studio"
+      }
+    ],
+    "imports": [
+      { "url": "https://mill.azzaky.web.id/kardus_mill", "label": "Kardus Mill" },
+      { "url": "https://carrier.azzaky.web.id/kardus_carrier", "label": "Kardus Carrier Rates" }
+    ],
+    "link_updates": { "mode": "browser-local" }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": ["inspect_box", "apply_box_spec", "commit_production_spec"]
+  }
+}

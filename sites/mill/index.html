@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kardus Mill — Corrugated Board Specs &amp; Quotes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600&family=Space+Grotesk:wght@600;700&display=swap" />
+  <style>
+    :root { --bg:#F4F1EA; --surface:#FCFBF7; --ink:#171A1C; --muted:#525960; --border:#CFC7B8; --accent:#B83A24; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--ink); font-family:"IBM Plex Sans",sans-serif; padding:24px; }
+    h1 { font-family:"Space Grotesk",sans-serif; margin:0 0 6px; }
+    .sub { color:var(--muted); margin:0 0 18px; }
+    main { display:grid; grid-template-columns:1fr 380px; gap:20px; align-items:start; }
+    .card { background:var(--surface); border:1px solid var(--border); padding:16px; }
+    table { width:100%; border-collapse:collapse; font-family:"IBM Plex Mono",monospace; font-size:13px; font-variant-numeric:tabular-nums; }
+    th, td { text-align:left; padding:8px; border-bottom:1px solid var(--border); }
+    #assistant-status { font-size:12px; color:var(--muted); margin:6px 0; }
+    @media (max-width:900px) { main { grid-template-columns:1fr; } }
+  </style>
+  <script type="module" src="./js/app.js"></script>
+  <script type="module" src="./site.js"></script>
+</head>
+<body>
+  <h1>Kardus Mill</h1>
+  <p class="sub">Independent corrugated board catalog, kerf allowances, and MOQ quotes (Open Agentic Web peer).</p>
+  <main>
+    <section class="card">
+      <table>
+        <thead><tr><th>Flute</th><th>Strength</th><th>Kerf</th><th>Sheet Rate</th><th>MOQ</th></tr></thead>
+        <tbody id="mill-tbody"></tbody>
+      </table>
+    </section>
+    <section id="assistant" class="card">
+      <p id="assistant-status" role="status">Connecting mill assistant...</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div data-ns-slot="chat"></div>
+        <div data-ns-slot="agents"></div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

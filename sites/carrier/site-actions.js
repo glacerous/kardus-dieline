@@ -1,0 +1,29 @@
+import { App } from "./js/app.js";
+
+export function registerActions(actions) {
+  actions.register({
+    name: "get_carrier_tariffs",
+    description: "Read public parcel carrier volumetric divisors (cm³/kg), billing step increments, and base rate schedules for USPS, UPS, DHL, JNE, and Pos Indonesia.",
+    effect: "read",
+    inputSchema: { type: "object", properties: {}, additionalProperties: false },
+    execute: () => App.page.getTariffs(),
+  });
+  actions.register({
+    name: "evaluate_dim_cliff",
+    description: "Compute dimensional weight, billable tier, estimated USD rate, and minimum mm trim needed to drop one billing tier.",
+    effect: "read",
+    inputSchema: {
+      type: "object",
+      additionalProperties: false,
+      required: ["l_mm", "w_mm", "h_mm", "weight_kg", "carrier_id"],
+      properties: {
+        l_mm: { type: "number", minimum: 10, maximum: 2000 },
+        w_mm: { type: "number", minimum: 10, maximum: 2000 },
+        h_mm: { type: "number", minimum: 10, maximum: 2000 },
+        weight_kg: { type: "number", minimum: 0.01, maximum: 100 },
+        carrier_id: { type: "string", enum: ["usps", "ups", "dhl", "jne", "pos_id"] },
+      },
+    },
+    execute: (args) => App.page.evaluate(args),
+  });
+}

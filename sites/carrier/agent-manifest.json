@@ -1,0 +1,65 @@
+{
+  "brand": "Kardus Carrier Rates",
+  "networks": [
+    {
+      "name": "kardus_carrier",
+      "front_man": "kardus_carrier_agent",
+      "hocon": "./kardus_carrier.network.json",
+      "description": "Independent parcel carrier DIM-weight divisor and billing-cliff calculator.",
+      "tags": ["shipping", "logistics", "dim-weight"],
+      "sample_queries": [
+        "Show the volumetric divisors for UPS, DHL, and JNE.",
+        "Evaluate DIM cliff for 356x220x100 mm at 1.1 kg on DHL."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://router.azzaky.web.id/v1",
+    "publisher_funded": true,
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Independent carrier rate peer; exposes read-only DIM evaluations via action bridge."
+  },
+  "agent_mcp": {
+    "protocol": "kardus-carrier-agent-mcp/v1",
+    "network": "kardus_carrier",
+    "front_man": "kardus_carrier_agent",
+    "available": false,
+    "reason": "Static bundle; public reads are exposed through bridge/bridge-actions.js."
+  },
+  "theme": {
+    "primary": "#1F568B"
+  },
+  "linking": {
+    "protocol": "kardus-carrier-link/v1",
+    "exports": [
+      {
+        "network": "kardus_carrier",
+        "front_man": "kardus_carrier_agent",
+        "aliases": ["kardus_carrier", "kardus_carrier_agent"],
+        "url": "kardus_carrier"
+      }
+    ],
+    "imports": [],
+    "link_updates": { "mode": "browser-local" }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": ["get_carrier_tariffs", "evaluate_dim_cliff"]
+  }
+}
