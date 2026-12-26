@@ -197,7 +197,8 @@
     #assistant-status { font-size: 11.5px; color: var(--muted); margin: 0 0 2px; }
 
     /* Strip ALL nested borders/boxes inside official WWAW runtime */
-    #agent-app { display: flex; flex-direction: column; gap: 8px; font-family: "BDO Grotesk", system-ui, sans-serif; }
+    #agent-app { display: flex; flex-direction: column; flex: 0 0 auto; gap: 8px; font-family: "BDO Grotesk", system-ui, sans-serif; }
+    #agent-app > [data-ns-slot] { flex: 0 0 auto; }
     #agent-app .ns-header { border-bottom: 1px solid var(--line) !important; padding: 0 0 8px !important; gap: 6px !important; }
     #agent-app .ns-title { font-family: "BDO Grotesk", system-ui, sans-serif !important; font-size: 14px !important; font-weight: 600 !important; letter-spacing: -0.02em !important; color: var(--cobalt) !important; }
     #agent-app .ns-llmbadge, #agent-app .ns-llmbadge.pending, #agent-app .ns-llmbadge.real, #agent-app .ns-llmbadge.mock, #agent-app .ns-devtoggle {
@@ -206,7 +207,7 @@
     }
     #agent-app .ns-llmbadge.real { color: var(--cobalt) !important; font-weight: 600 !important; }
     #agent-app [data-ns-slot="chat"] > .ns-chat {
-      min-height: 260px !important; max-height: 390px !important;
+      height: auto !important; min-height: 260px !important; max-height: 390px !important; overflow: hidden !important;
       border: 0 !important; border-radius: 0 !important; background: transparent !important;
     }
     #agent-app #ns-msgs { background: transparent !important; padding: 10px 0 !important; gap: 8px !important; }

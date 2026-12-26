@@ -253,6 +253,11 @@ function parseBatchInput(raw) {
   }
   if (!Array.isArray(rows) || rows.length === 0) throw new Error("No SKU rows found.");
   if (rows.length > 50) throw new Error("Maximum 50 SKUs per batch.");
+  for (const r of rows) {
+    if (!Number.isFinite(r.lMm) || r.lMm <= 0 || !Number.isFinite(r.wMm) || r.wMm <= 0 || !Number.isFinite(r.hMm) || r.hMm <= 0 || !Number.isFinite(r.actualKg) || r.actualKg <= 0) {
+      throw new Error(`Invalid dimensions or weight for SKU "${r.sku || "?"}" — expected sku,style,flute,l_mm,w_mm,h_mm,actual_kg,carrier_id.`);
+    }
+  }
   return rows;
 }
 

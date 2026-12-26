@@ -509,7 +509,8 @@ button, select, input, textarea { font-family: inherit; }
 #commit-log { font-size: 11px; color: var(--ok); min-height: 2px; word-break: break-all; }
 
 /* Official WWAW runtime reskin — ZERO nested boxes, ZERO borders, ZERO monospace */
-#agent-app { display: flex; flex-direction: column; gap: 8px; font-family: "BDO Grotesk", system-ui, sans-serif; color: var(--ink); }
+#agent-app { display: flex; flex-direction: column; flex: 0 0 auto; gap: 8px; font-family: "BDO Grotesk", system-ui, sans-serif; color: var(--ink); }
+#agent-app > [data-ns-slot] { flex: 0 0 auto; }
 #agent-app .ns-header {
   border-bottom: 1px solid var(--line) !important;
   padding: 0 0 8px !important;
@@ -533,8 +534,10 @@ button, select, input, textarea { font-family: inherit; }
 }
 #agent-app .ns-llmbadge.real { color: var(--ok-ink) !important; font-weight: 600 !important; }
 #agent-app [data-ns-slot="chat"] > .ns-chat {
+  height: auto !important;
   min-height: 250px !important;
   max-height: 390px !important;
+  overflow: hidden !important;
   border: 0 !important;
   border-radius: 0 !important;
   background: transparent !important;
